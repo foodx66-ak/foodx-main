@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの</title>
+<meta name="description" content="媒体の管理画面は表示回数やクリックを教えてくれますが、候補に入らなかった客、確かめる段階で去った客、来店後の利益は映りません。集客を「反応・来店・利益」の3つの段で測る考え方と、予約経路の記録表をまとめました。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの">
+<meta property="og:description" content="媒体の管理画面は表示回数やクリックを教えてくれますが、候補に入らなかった客、確かめる段階で去った客、来店後の利益は映りません。集客を「反応・来店・利益」の3つの段で測る考え方と、予約経路の記録表をまとめました。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/e3866b0c5e82.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの", "description": "媒体の管理画面は表示回数やクリックを教えてくれますが、候補に入らなかった客、確かめる段階で去った客、来店後の利益は映りません。集客を「反応・来店・利益」の3つの段で測る考え方と、予約経路の記録表をまとめました。", "image": "https://www.foodx.co.jp/assets/lab/e3866b0c5e82.png", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの</h1>
+    <div class="meta">公開日：2026年12月11日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/e3866b0c5e82.png" alt="集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの">
+    <p>Googleビジネスプロフィールやグルメサイトの管理画面を開くと、表示回数、電話の回数、ルート検索、サイトへのクリックなど、たくさんの数字が並びます。数字が増えていればうれしいものですが、「表示は増えたのに、店はそれほど忙しくなっていない」と感じたことはないでしょうか。</p>
+    <p>管理画面の数字は、客が店に「反応した」ことを示すものです。客が実際に来たか、その来店が利益になったかは、管理画面には映りません。この記事では、集客を来店と利益で測るための考え方を3つの段に整理し、明日から使える予約経路の記録表を付けました。シリーズ「経営の数字でみる」の入口になる記事です。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>媒体の管理画面の数字は「反応」まで。来店と利益は、予約台帳、レジ、会計にしかありません。</li>
+        <li>集客は「反応→来店→利益」の3つの段で測ります。どの段の数字かを分けて見ると、施策の良し悪しを取り違えにくくなります。</li>
+        <li>最初の一歩は、予約と来店の「経路」を1か月記録すること。それが施策を比べるときの基準になります。</li>
+      </ol>
+    </div>
+
+    <h2>管理画面に出る数字、出ない数字</h2>
+    <p>客が店を知ってから会計を終えるまでを順に並べ、それぞれの数字がどこで見えるかを表にしました。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>客の段階</th><th>数字の例</th><th>どこで見えるか</th></tr></thead>
+        <tbody>
+          <tr><td>AIに聞いたが、候補に入らなかった</td><td>―</td><td><strong>どこにも出ない</strong></td></tr>
+          <tr><td>見つけた（表示された）</td><td>表示回数、検索された語句</td><td>媒体の管理画面</td></tr>
+          <tr><td>反応した</td><td>電話、ルート検索、サイトへのクリック、予約ボタン</td><td>媒体の管理画面</td></tr>
+          <tr><td>確かめた結果、ほかの店にした</td><td>―</td><td><strong>どこにも出ない</strong></td></tr>
+          <tr><td>家族や友人に聞いて決めた</td><td>―</td><td>店で聞かないとわからない</td></tr>
+          <tr><td>来店した</td><td>来店組数、予約の経路、初めての客か</td><td>予約台帳、レジ、店での聞き取り</td></tr>
+          <tr><td>利益になった</td><td>客単価、原価、人件費、媒体費</td><td>レジと会計</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>管理画面が教えてくれるのは、表の上のほうの一部だけです。候補に入らなかった客と、確かめる段階で去った客は、どの管理画面にも数字として出てきません。反対に、店にとっていちばん大事な「来店」と「利益」は、店の手元の記録にしかありません。</p>
+
+    <h2>なぜ、管理画面の数字だけでは足りなくなったのか</h2>
+    <h3>検索は増えても、クリックは減っている</h3>
+    <p>Google検索の利用は伸び続けていて、検索の件数の前年比の伸び率は直近5年で最も高くなりました（Alphabet、2026年7〜9月期の決算）。一方で、米国ではGoogle検索の68.01%が、どのサイトもクリックされずに終わっています（SparkToro、2026年1〜4月、Googleアプリを含まない）。日本でも、AIによる概要が表示された検索では、検索1位のクリック率が62.7%下がりました（Ahrefs、2026年6月。2025年12月は38.0%減）。</p>
+    <p>答えが検索画面やAIの回答の中で完結するようになったため、クリックや閲覧の数は、店への関心の強さをそのまま表さなくなっています。</p>
+    <h3>数は少なくても、決める客が来る経路がある</h3>
+    <p>米国の小売サイトでは、AI経由の訪問は前年から62%増え、購入に至る割合はAI以外からの訪問より60%高くなっています（Adobe、2026年7月）。小売の数字なので飲食店にそのまま当てはまるわけではありませんが、「数は少ないけれど、決めてから来る客」がいる経路は、クリック数だけで比べると見落とします。</p>
+    <h3>管理画面の外で決まる来店がある</h3>
+    <p>日常の外食で店を探す手段として最も多かったのは「家族や友人に聞く」で45.2%でした（COLLINS、2026年3月報道）。何も調べずに行く人も29%います（SOEL、2026年9月）。紹介や常連の来店は、どの媒体の数字にも出てきませんが、店の売上を支えている大きな柱です。</p>
+
+    <h2>3つの段で測る：反応・来店・利益</h2>
+    <p>FooDXは、集客を次の3つの段に分けて測っています。どの段の数字かを分けて見るだけで、「数字は良いのに来店が増えない」という取り違えを防げます。</p>
+    <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+      <div class="step"><span class="no">1</span><p class="name">反応</p><p>表示回数、電話、ルート検索、クリック</p><p class="num">媒体の管理画面</p></div>
+      <div class="step"><span class="no">2</span><p class="name">来店</p><p>経路別の来店組数、初めての客か、その店を目当てに来たか</p><p class="num">予約台帳・聞き取り</p></div>
+      <div class="step"><span class="no">3</span><p class="name">利益</p><p>客単価、原価、人件費、媒体費</p><p class="num">レジ・会計</p></div>
+    </div>
+    <h3>段1：反応 ── 月に1回、同じ項目を記録する</h3>
+    <p>管理画面の数字は、毎月同じ日に同じ項目を書き写します。見るのは数字の大きさより、前の月からの変化です。媒体ごとに数字の定義が違うので、媒体どうしの数字を足したり比べたりはしません。</p>
+    <h3>段2：来店 ── 「どこから来たか」を記録する</h3>
+    <p>来店の段で見るのは、予約や来店が「どこから」来たかです。とくに大事なのは、通りがかりではなく、その店を目当てに来た客（目的来店）の数です。集客の施策が効いているかは、この数に最もよく表れます。記録の仕方は、次の章で紹介します。</p>
+    <h3>段3：利益 ── 経路ごとに「元が取れているか」を見る</h3>
+    <p>経路ごとの来店がわかれば、媒体にかけた費用が利益で取り戻せているかを計算できます。考え方を、記入例で示します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>記入例</th><th>計算</th></tr></thead>
+        <tbody>
+          <tr><td>1組あたりの会計</td><td>8,000円</td><td>レジの記録から</td></tr>
+          <tr><td>原価率</td><td>30%</td><td>会計の記録から</td></tr>
+          <tr><td>1組あたりの粗利</td><td>5,600円</td><td>8,000円 ×（1 − 30%）</td></tr>
+          <tr><td>その媒体の月の費用</td><td>30,000円</td><td>契約の金額</td></tr>
+          <tr><td>元を取るのに必要な来店</td><td>月6組</td><td>30,000円 ÷ 5,600円 ＝ 5.4 → 6組</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">金額と割合は、考え方を示すための記入例です。人件費などを含めた計算は、シリーズの別の記事で計算ツールとあわせて紹介します。</p>
+    <p>この例なら、管理画面の表示回数が何千回であっても、その媒体から月に6組来ていなければ、媒体費は利益で取り戻せていません。逆に、表示回数は少なくても、毎月確実に目的来店を連れてくる経路は、残す価値があります。</p>
+    <p>粗利だけでなく人件費やAIの費用まで含めて店の数字を見る考え方は、<a href="/lab/flr%E3%81%A8%E3%81%AF-%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E7%B5%8C%E5%96%B6%E6%8C%87%E6%A8%99%E3%81%ABai%E3%82%B3%E3%82%B9%E3%83%88a%E3%82%92%E8%B6%B3%E3%81%99flra%E3%81%AE%E6%8F%90%E8%A8%80">FLRAの記事</a>で紹介しています。</p>
+
+    <h2>記録表：予約と来店の経路を1か月つける</h2>
+    <p>来店と利益で測るための最初の一歩は、予約と来店の「経路」を記録することです。1か月続ければ、それが施策を比べるときの基準になります。次の表を、予約台帳の横やレジの近くに置いて使ってください。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>日付</th><th>組数・人数</th><th>予約の方法</th><th>知ったきっかけ</th><th>初めての来店か</th><th>会計</th></tr></thead>
+        <tbody>
+          <tr><td>12/12（例）</td><td>1組・2人</td><td>ネット予約</td><td>AI（ChatGPTなど）</td><td>初めて</td><td>レジの記録から</td></tr>
+          <tr><td>12/12（例）</td><td>1組・4人</td><td>電話</td><td>紹介</td><td>初めて</td><td>レジの記録から</td></tr>
+          <tr><td>12/13（例）</td><td>1組・1人</td><td>予約なし</td><td>常連</td><td>2回目以上</td><td>レジの記録から</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「予約の方法」と「知ったきっかけ」は、分けて書くのがこつです。たとえば、AIで店を知り、Googleマップで確かめて、電話で予約する客がいます。予約の方法だけを数えると、この客は「電話」になり、AIやGoogleマップの役割が見えなくなります。</p>
+    <ul>
+      <li><strong>予約の方法</strong>：電話、ネット予約（自店）、グルメサイト、Googleマップの予約ボタン、予約なし</li>
+      <li><strong>知ったきっかけ</strong>：Googleマップ、AI（ChatGPT、Geminiなど）、グルメサイト、SNS、紹介、通りがかり、常連</li>
+    </ul>
+    <p>知ったきっかけは、席に案内したあとや会計のときに「今日は何で当店を知っていただきましたか」と一言聞くだけで集まります。ネット予約のフォームに同じ質問の欄を足すのも手です。AI経由の来店は、いまのところ、こうして聞かないと数えられません。</p>
+
+    <h2>FooDXの見立て</h2>
+    <p>ここからは、集客の測り方についてのFooDXの見立てです。</p>
+    <ul>
+      <li><strong>施策の評価は、段2と段3でする。</strong>順位や表示回数は、施策が動いているかを確かめる途中の数字です。続けるかやめるかは、来店と利益で決めます。FooDXが成果を順位や表示回数だけで報告しないのは、このためです。</li>
+      <li><strong>まず1か月、基準を取る。</strong>施策を始める前に1か月記録しておくと、始めたあとと比べられます。前後の比べ方は、このシリーズで詳しく取り上げます。</li>
+      <li><strong>集客の4つの層も、最後は来店と利益につなぐ。</strong>AIの回答に出る割合（AIに見つけられる）、媒体の情報の一致率（確かめても崩れない）、予約の経路（そのまま予約できる）、再来店の割合（AIを通らない常連）。層ごとに途中の物差しは違いますが、行き着く先は同じです。</li>
+      <li><strong>集客の数字と会計の数字を、同じ表に並べる。</strong>FooDXの代表は日商簿記2級をもち、集客の数字を売上・原価・人件費といった会計の数字までつないで点検しています。媒体の担当者と経理が別々に見ていると、この2つはなかなかつながりません。</li>
+    </ul>
+
+    <h2>このシリーズで、次に出すもの</h2>
+    <p>シリーズ「経営の数字でみる」では、集客と経営の数字をつなぐ方法を、ツールや記入例つきで紹介していきます。</p>
+    <ul>
+      <li>FLRAを自店の数字で計算してみる（計算ツールつき）</li>
+      <li>集客施策の前後比較のやり方 ── 目的来店・予約経路・利益</li>
+      <li>飲食店の経営ダッシュボード、最初に置く5つの数字</li>
+      <li>媒体費の費用対効果を、利益で計算する（計算ツールつき）</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>媒体の管理画面は、客の反応を教えてくれる便利な道具です。けれど、店にとって大事な来店と利益は、管理画面の外にあります。反応・来店・利益の3つの段に分けて数字を見て、まずは1か月、予約と来店の経路を記録してみてください。それだけで、どの集客にお金と手間をかけるべきかが、ずっと見えやすくなります。</p>
+    <p>FooDXは、集客の数字を来店と利益までつなぎ、施策を続けるかやめるかの判断に伴走しています。Googleマップの集客を売上・利益で考える方法は、<a href="/lab/google%E3%83%9E%E3%83%83%E3%83%97%E3%81%A8%E9%9B%86%E5%AE%A2%E3%81%AE%E9%96%A2%E4%BF%82%E6%80%A7">こちらの記事</a>でも紹介しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>Alphabet 2026年7〜9月期 決算 <a href="https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm" target="_blank" rel="noopener">https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm</a></li>
+      <li>SparkToro 2026年調査 <a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener">https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/</a></li>
+      <li>Ahrefs AIによる概要と日本のクリック率（AISmiley） <a href="https://aismiley.co.jp/ai_news/ahrefs-ai-overviews-ctr-japan/" target="_blank" rel="noopener">https://aismiley.co.jp/ai_news/ahrefs-ai-overviews-ctr-japan/</a></li>
+      <li>Adobe AI Traffic Trends Report（2026年8月） <a href="https://business.adobe.com/assets/pdfs/resources/sdk/ai-traffic-trends-report-august-2026/ai-traffic-trends-report-2026-08-19.pdf" target="_blank" rel="noopener">https://business.adobe.com/assets/pdfs/resources/sdk/ai-traffic-trends-report-august-2026/ai-traffic-trends-report-2026-08-19.pdf</a></li>
+      <li>COLLINS 飲食店の選び方（Forbes JAPAN） <a href="https://forbesjapan.com/articles/detail/92799" target="_blank" rel="noopener">https://forbesjapan.com/articles/detail/92799</a></li>
+      <li>SOEL「飲食店の探し方調査2026」 <a href="https://prtimes.jp/main/html/rd/p/000000004.000190796.html" target="_blank" rel="noopener">https://prtimes.jp/main/html/rd/p/000000004.000190796.html</a></li>
+    </ol>
+    <p class="note">数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。SparkToroとAdobeは米国、Ahrefsの62.7%は日本のデータです。SOELの調査は、集客支援の事業者による自主調査です。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">いまの集客は、来店と利益につながっているか。使っている媒体と費用を話すと、どの数字から記録するかをAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-measure-hub&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-measure-hub&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/google%E3%83%9E%E3%83%83%E3%83%97%E3%81%A8%E9%9B%86%E5%AE%A2%E3%81%AE%E9%96%A2%E4%BF%82%E6%80%A7">
+          <img src="/assets/lab/144e516f0043.jpg" alt="Googleマップで飲食店の売上は変わる？集客から予約・来店までを経営数字で考える" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.12</span><span class="related-name">Googleマップで飲食店の売上は変わる？集客から予約・来店までを経営数字で考える</span></span>
+        </a>
+        <a class="related-card" href="/lab/flr%E3%81%A8%E3%81%AF-%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E7%B5%8C%E5%96%B6%E6%8C%87%E6%A8%99%E3%81%ABai%E3%82%B3%E3%82%B9%E3%83%88a%E3%82%92%E8%B6%B3%E3%81%99flra%E3%81%AE%E6%8F%90%E8%A8%80">
+          <img src="/assets/lab/f357b6e440eb.jpg" alt="FLからFLRへ、そしてFLRAへ ── 飲食店の経営指標に「A」を足すとき" loading="lazy">
+          <span class="body"><span class="related-date">2026.09.10</span><span class="related-name">FLからFLRへ、そしてFLRAへ ── 飲食店の経営指標に「A」を足すとき</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E6%8E%A2%E3%81%97%E3%81%AFai%E3%81%A7%E3%81%A9%E3%81%86%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%9F%E3%81%8B">
+          <img src="/assets/lab/b14d6574e0af.png" alt="飲食店探しはAIでどう変わったか ── 2026年の調査を1枚に整理" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.30</span><span class="related-name">飲食店探しはAIでどう変わったか ── 2026年の調査を1枚に整理</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-measure-hub&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-measure-hub&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
