@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</title>
+<meta name="description" content="Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた">
+<meta property="og:description" content="Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/323167d5c990.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた", "description": "Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。", "image": "https://www.foodx.co.jp/assets/lab/323167d5c990.png", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.draft-note{background:#FFF1F0;border:1px solid #F5C2BE;color:#A8322A;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;margin:0 0 24px;}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</h1>
+    <div class="meta">公開日：2026年12月9日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/323167d5c990.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた">
+    <div class="draft-note">【下書き】この記事は鈴木さんへの聞き取り待ちです。「【要確認】」の箇所は、回答をもとに書き換えます。</div>
+    <p>Googleマップに出る店の情報は、Googleビジネスプロフィールで管理しています。営業時間、電話番号、メニュー、写真、予約のリンク。項目が多いうえに、公式サイトやグルメサイトにも同じ情報が載っているので、どこかが古くなっていても気づきにくいものです。</p>
+    <p>そこで今回は、Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトの情報と突き合わせて点検してもらいました。どこまで任せられて、どこは人が決めたのかを、実際の進め方とあわせて紹介します。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>Googleビジネスプロフィールと公式サイト・グルメサイトの情報をClaudeに渡すと、項目ごとの突き合わせ表を作ってくれます。【要確認：見つかった食い違いの件数】</li>
+        <li>【要確認：いちばん効いた指摘を1行で】</li>
+        <li>どれが正しい情報かを決めるのと、直す作業そのものは、店の側に残しました。</li>
+      </ol>
+    </div>
+
+    <h2>やったこと</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>点検した店</td><td>【要確認：都内の串焼き店（店名は伏せる）／FooDX など】</td></tr>
+          <tr><td>点検した情報</td><td>Googleビジネスプロフィール、公式サイト、【要確認：グルメサイト・SNSのどれを使ったか】</td></tr>
+          <tr><td>AI</td><td>Claude</td></tr>
+          <tr><td>Claudeへの渡し方</td><td>【要確認：管理画面の文字を貼り付けた／画面の写真を渡した／URLを渡した など】</td></tr>
+          <tr><td>かかった時間</td><td>【要確認】</td></tr>
+          <tr><td>実施日</td><td>【要確認】</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>進め方：項目ごとの突き合わせ表をつくる</h2>
+    <p>Claudeに頼んだのは、次の流れです。【要確認：実際の流れと違う点があれば直す】</p>
+    <ol>
+      <li>Googleビジネスプロフィールの各項目（店名、カテゴリ、住所、電話番号、営業時間、特別営業時間、ウェブサイト、メニュー、予約のリンク、説明文、写真、最新情報）を書き出してもらいます。</li>
+      <li>公式サイトとグルメサイトの同じ項目を並べ、項目ごとに「一致」「食い違い」「片方にしかない」に分けた表にしてもらいます。</li>
+      <li>食い違いには、どちらが正しそうかの見立てと、その理由を書いてもらいます。決めつけられないものは「要確認」として残します。</li>
+      <li>直す順番を、客への影響が大きいもの（営業時間、電話、価格）から並べてもらいます。</li>
+    </ol>
+    <p>頼むときに使った文面は、次のとおりです。【要確認：実際に使った文面に差し替え】</p>
+    <pre class="code"><code>次の3つは、同じ飲食店の情報です。
+1. Googleビジネスプロフィール
+2. 公式サイト
+3. グルメサイト
+項目ごとに、一致／食い違い／片方にしかない に分けた表にしてください。
+食い違いには、どちらが正しそうかと、その理由を書いてください。
+判断できないものは「要確認」とし、何がわかれば決まるかを書いてください。
+最後に、直す順番を、客への影響が大きい順に並べてください。</code></pre>
+
+    <h2>見つかったこと</h2>
+    <p>【要確認：見つかった食い違い・抜けを、件数と種類で】</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>Claudeの指摘</th><th>どうしたか</th></tr></thead>
+        <tbody>
+          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
+          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
+          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">店名、住所、電話番号などがわかる部分は伏せて掲載します。</p>
+
+    <h2>楽だったところ</h2>
+    <p>【要確認：自分で（または人に頼んで）点検する場合と比べて、何が楽だったか。時間、気づけたこと、頼みやすさなど】</p>
+
+    <h2>任せなかったこと</h2>
+    <p>Claudeが作るのは、突き合わせ表と直す順番の案までです。次のことは、店の側で決めました。</p>
+    <ul>
+      <li><strong>どれが正しい情報か</strong>：今の営業時間や価格を知っているのは店です。Claudeは「どちらが正しそうか」の見立てを出しますが、決めるのは店です。</li>
+      <li><strong>直す作業</strong>：Googleビジネスプロフィールの編集は、店のアカウントで行います。【要確認：誰が、いつ直したか】</li>
+      <li><strong>説明文や写真の中身</strong>：店の雰囲気や、どんな客に来てほしいかは、店が決めることです。</li>
+    </ul>
+
+    <h2>飲食店がまねするなら</h2>
+    <ol>
+      <li>Googleビジネスプロフィールの管理画面で、各項目の内容を書き出します（文字をコピーするか、画面を撮ります）。</li>
+      <li>公式サイトと、掲載しているグルメサイトの店舗ページを用意します。</li>
+      <li>上の文面でClaudeに頼み、突き合わせ表を作ってもらいます。</li>
+      <li>「要確認」になった項目は、店で正しい情報を決めます。</li>
+      <li>客への影響が大きい順に、各媒体を直します。</li>
+      <li>月に1回、同じ手順で点検します。</li>
+    </ol>
+    <p>点検で集める情報には、店の電話番号や住所が含まれます。AIに渡す前に、使っているプランでデータがどう扱われるかを確かめておくと安心です。</p>
+
+    <h2>まとめ</h2>
+    <p>【要確認：体験から言えることを2〜3文で】</p>
+    <p>店の情報が媒体ごとに食い違っていないかは、客が店を確かめる段階で選ばれるかどうかを左右します。確かめる場所ごとに客が見ている項目は、<a href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">AIの次に客が見る場所</a>で整理しています。FooDXは、この点検をお店に合わせて仕組みにし、毎月回るようになるまで伴走しています。</p>
+
+    <p class="note">この記事は2026年12月時点の情報にもとづく、実際に試した内容の紹介です。各サービスの画面や項目名は変わることがあります。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">自分のお店の情報は、Googleマップと公式サイトで食い違っていないか。お店の状況を話すと、どこから点検するかをAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-gbp-check&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-gbp-check&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+          <img src="/assets/lab/0be5dfe8b039.png" alt="AIの次に客が見る場所 ──「確かめても崩れない店」の条件" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.07</span><span class="related-name">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/35a3c9d4efe9.png" alt="【やってみた】飲食店の日々の仕訳をClaudeに任せてみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】飲食店の日々の仕訳をClaudeに任せてみた</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">
+          <img src="/assets/lab/fc72b56eea54.png" alt="年末年始の営業時間を、AIとGoogleマップに正しく伝える手順" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.02</span><span class="related-name">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-gbp-check&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-gbp-check&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
