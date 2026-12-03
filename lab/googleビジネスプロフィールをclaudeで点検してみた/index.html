@@ -7,19 +7,19 @@
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</title>
-<meta name="description" content="Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。">
+<meta name="description" content="都内の串焼き店の情報を、Claudeに点検してもらいました。Googleマップ、グルメサイト、予約サイトの9項目を見比べると、電話番号と日曜の営業時間に食い違いが見つかり、祝日の表示の落とし穴もわかりました。進め方と、まねするときの手順を紹介します。">
 <link rel="canonical" href="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AIkata｜FooDX合同会社">
 <meta property="og:title" content="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた">
-<meta property="og:description" content="Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。">
+<meta property="og:description" content="都内の串焼き店の情報を、Claudeに点検してもらいました。Googleマップ、グルメサイト、予約サイトの9項目を見比べると、電話番号と日曜の営業時間に食い違いが見つかり、祝日の表示の落とし穴もわかりました。進め方と、まねするときの手順を紹介します。">
 <meta property="og:url" content="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
-<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/323167d5c990.png">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/477b6db74f75.png">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた", "description": "Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトと項目ごとに突き合わせて点検してみました。進め方、見つかった食い違い、任せなかったこと、まねするときの手順を紹介します。", "image": "https://www.foodx.co.jp/assets/lab/323167d5c990.png", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F"}, "inLanguage": "ja"}
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた", "description": "都内の串焼き店の情報を、Claudeに点検してもらいました。Googleマップ、グルメサイト、予約サイトの9項目を見比べると、電話番号と日曜の営業時間に食い違いが見つかり、祝日の表示の落とし穴もわかりました。進め方と、まねするときの手順を紹介します。", "image": "https://www.foodx.co.jp/assets/lab/477b6db74f75.png", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F"}, "inLanguage": "ja"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,6 @@ footer.site a:hover{color:#FFE100;}
 pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
 table.check td:first-child{text-align:center;width:3em;font-size:18px;}
 @media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
-.draft-note{background:#FFF1F0;border:1px solid #F5C2BE;color:#A8322A;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;margin:0 0 24px;}
 </style>
 <link rel="stylesheet" href="/assets/lab-cta.css">
 </head>
@@ -145,17 +144,16 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
   <article class="article">
     <h1>【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</h1>
     <div class="meta">公開日：2026年12月9日　｜　FooDX合同会社</div>
-    <img class="feat" src="/assets/lab/323167d5c990.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた">
-    <div class="draft-note">【下書き】この記事は鈴木さんへの聞き取り待ちです。「【要確認】」の箇所は、回答をもとに書き換えます。</div>
-    <p>Googleマップに出る店の情報は、Googleビジネスプロフィールで管理しています。営業時間、電話番号、メニュー、写真、予約のリンク。項目が多いうえに、公式サイトやグルメサイトにも同じ情報が載っているので、どこかが古くなっていても気づきにくいものです。</p>
-    <p>そこで今回は、Googleビジネスプロフィールの情報をClaudeに渡し、公式サイトやグルメサイトの情報と突き合わせて点検してもらいました。どこまで任せられて、どこは人が決めたのかを、実際の進め方とあわせて紹介します。</p>
+    <img class="feat" src="/assets/lab/477b6db74f75.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた">
+    <p>Googleマップに出る店の情報は、Googleビジネスプロフィールで管理しています。けれど同じ情報は、グルメサイトや予約サイトにも載っています。どこか1か所を変えたとき、ほかの場所まで直せているかは、意外と確かめていないものです。</p>
+    <p>そこで今回は、都内の串焼き店（店名は伏せます）の情報を、Claudeに点検してもらいました。Googleマップ、グルメサイト、予約サイトに載っている情報を項目ごとに見比べてもらい、私は質問に答えるだけ。結果は、自分では気づかなかった食い違いが見つかり、人に頼むより圧倒的に早く終わりました。</p>
 
     <div class="summary">
       <p class="summary-head">この記事の要点</p>
       <ol>
-        <li>Googleビジネスプロフィールと公式サイト・グルメサイトの情報をClaudeに渡すと、項目ごとの突き合わせ表を作ってくれます。【要確認：見つかった食い違いの件数】</li>
-        <li>【要確認：いちばん効いた指摘を1行で】</li>
-        <li>どれが正しい情報かを決めるのと、直す作業そのものは、店の側に残しました。</li>
+        <li>Claudeが4か所の公開情報を読み、9つの項目を見比べました。食い違いが2件、1か所にしか載っていない情報が3件ありました。</li>
+        <li>いちばん効いた指摘は電話番号です。12月1日に番号を変えたあと、グルメサイトの番号が古いままでした。</li>
+        <li>どれが正しいかを決めるのと、直す作業は店の側に残しました。Claudeは「どちらが正しいですか」と聞いてくれるので、答えるだけで直す作業の一覧ができました。</li>
       </ol>
     </div>
 
@@ -164,75 +162,97 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
       <table>
         <thead><tr><th>項目</th><th>内容</th></tr></thead>
         <tbody>
-          <tr><td>点検した店</td><td>【要確認：都内の串焼き店（店名は伏せる）／FooDX など】</td></tr>
-          <tr><td>点検した情報</td><td>Googleビジネスプロフィール、公式サイト、【要確認：グルメサイト・SNSのどれを使ったか】</td></tr>
+          <tr><td>点検した店</td><td>都内の串焼き店（店名は伏せます）</td></tr>
+          <tr><td>見比べた情報</td><td>Googleマップ（Googleビジネスプロフィール）、グルメサイト1つ、予約サイト2つ。どれも誰でも見られる公開ページです</td></tr>
           <tr><td>AI</td><td>Claude</td></tr>
-          <tr><td>Claudeへの渡し方</td><td>【要確認：管理画面の文字を貼り付けた／画面の写真を渡した／URLを渡した など】</td></tr>
-          <tr><td>かかった時間</td><td>【要確認】</td></tr>
-          <tr><td>実施日</td><td>【要確認】</td></tr>
+          <tr><td>店がしたこと</td><td>点検する店を伝え、Claudeの質問に答えただけ</td></tr>
+          <tr><td>実施日</td><td>2026年12月3日</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>進め方：項目ごとの突き合わせ表をつくる</h2>
-    <p>Claudeに頼んだのは、次の流れです。【要確認：実際の流れと違う点があれば直す】</p>
+    <h2>進め方：Claudeが読み、私は答えるだけ</h2>
     <ol>
-      <li>Googleビジネスプロフィールの各項目（店名、カテゴリ、住所、電話番号、営業時間、特別営業時間、ウェブサイト、メニュー、予約のリンク、説明文、写真、最新情報）を書き出してもらいます。</li>
-      <li>公式サイトとグルメサイトの同じ項目を並べ、項目ごとに「一致」「食い違い」「片方にしかない」に分けた表にしてもらいます。</li>
-      <li>食い違いには、どちらが正しそうかの見立てと、その理由を書いてもらいます。決めつけられないものは「要確認」として残します。</li>
-      <li>直す順番を、客への影響が大きいもの（営業時間、電話、価格）から並べてもらいます。</li>
+      <li>Claudeが、Googleマップと、店名で見つかるグルメサイト・予約サイトのページを読みます。</li>
+      <li>住所、電話番号、営業時間、ラストオーダー、定休日、予算、コース、公式サイトの9項目を、表に並べます。</li>
+      <li>項目ごとに「一致」「食い違い」「片方にしかない」に分け、お客さんへの影響が大きい順に、直す順番の案を出します。</li>
+      <li>どれが正しいかは、Claudeが店に質問します。私が答えると、どの媒体のどの欄を何に直すかの一覧になります。</li>
     </ol>
-    <p>頼むときに使った文面は、次のとおりです。【要確認：実際に使った文面に差し替え】</p>
-    <pre class="code"><code>次の3つは、同じ飲食店の情報です。
-1. Googleビジネスプロフィール
-2. 公式サイト
-3. グルメサイト
-項目ごとに、一致／食い違い／片方にしかない に分けた表にしてください。
-食い違いには、どちらが正しそうかと、その理由を書いてください。
-判断できないものは「要確認」とし、何がわかれば決まるかを書いてください。
-最後に、直す順番を、客への影響が大きい順に並べてください。</code></pre>
+    <p>途中で、検索で出てきたグルメサイトのページが、同じ地域の別の店のものだったことがありました。Claudeは住所と店名が合わないことに気づいて、そのページを点検から外しています。AIが店の情報を集めるときに、別の店と混ざることがある。この点検そのものが、その実例になりました。</p>
 
     <h2>見つかったこと</h2>
-    <p>【要確認：見つかった食い違い・抜けを、件数と種類で】</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>項目</th><th>Claudeの指摘</th><th>どうしたか</th></tr></thead>
+        <thead><tr><th>項目</th><th>見比べた結果</th><th>判定</th></tr></thead>
         <tbody>
-          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
-          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
-          <tr><td>【要確認】</td><td>【要確認】</td><td>【要確認】</td></tr>
+          <tr><td>住所</td><td>3か所とも同じ</td><td>一致</td></tr>
+          <tr><td>電話番号</td><td>Googleと予約サイトは新しい番号。グルメサイトだけ古い番号で、「電話受付は停止中」の注記も残っていた</td><td><strong>食い違い</strong></td></tr>
+          <tr><td>営業時間（月〜土）</td><td>Googleとグルメサイトで同じ</td><td>一致</td></tr>
+          <tr><td>営業時間（日）</td><td>Googleとグルメサイトで1時間ずれていた</td><td><strong>食い違い</strong></td></tr>
+          <tr><td>ラストオーダー</td><td>グルメサイトにしか載っていない</td><td>片方にしかない</td></tr>
+          <tr><td>定休日</td><td>Googleは毎日営業、グルメサイトは「不定休・予約カレンダーで確認」</td><td>片方にしかない</td></tr>
+          <tr><td>予算</td><td>グルメサイトと予約サイトでほぼ同じ</td><td>一致</td></tr>
+          <tr><td>コース</td><td>予約サイトにしか載っていない</td><td>片方にしかない</td></tr>
+          <tr><td>公式サイト</td><td>載せている場所と載せていない場所があり、リンク先も開けなかった</td><td>要確認</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">店名、住所、電話番号などがわかる部分は伏せて掲載します。</p>
+    <p class="note">店名、住所、電話番号、価格などは伏せて、判定の結果だけを載せています。</p>
+    <p>食い違いの原因は、私の答えですぐにわかりました。電話番号は12月1日に変えたばかりで、Googleと予約サイトは直していたものの、グルメサイトが古いままだったのです。古い番号を見たお客さんは、電話がつながらないか、「電話では予約できない店」だと受け取ってしまいます。日曜の営業時間は、Googleが正しく、グルメサイトが古い時間のままでした。</p>
+    <h3>質問に答えていて見つかった、祝日の落とし穴</h3>
+    <p>「日曜と祝日は同じ営業時間です」と答えたところ、Claudeがもう1つ指摘してくれました。Googleビジネスプロフィールの通常の営業時間は曜日ごとにしか決められないので、祝日の時間はそのままでは平日と同じに表示されてしまいます。祝日の時間を正しく出すには、祝日ごとに「特別営業時間」を入れる必要があります。年末年始の休業は入れていましたが、ふだんの祝日はまったく意識していませんでした。</p>
 
-    <h2>楽だったところ</h2>
-    <p>【要確認：自分で（または人に頼んで）点検する場合と比べて、何が楽だったか。時間、気づけたこと、頼みやすさなど】</p>
+    <h2>直す作業の一覧</h2>
+    <p>答えたあとに、Claudeがまとめてくれた一覧です。直すことは7つでした。</p>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>媒体</th><th>直すこと</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>グルメサイト</td><td>電話番号を新しい番号にする</td></tr>
+          <tr><td>□</td><td>グルメサイト</td><td>「電話受付は停止中」の注記を外す</td></tr>
+          <tr><td>□</td><td>グルメサイト</td><td>日・祝の営業時間を正しい時間にする</td></tr>
+          <tr><td>□</td><td>グルメサイト</td><td>日・祝のラストオーダーを正しい時間にする</td></tr>
+          <tr><td>□</td><td>Googleビジネスプロフィール</td><td>祝日ごとに特別営業時間を入れる（次は1月12日の成人の日）</td></tr>
+          <tr><td>□</td><td>Googleビジネスプロフィール</td><td>ラストオーダーを、説明文か「最新情報」の投稿で伝える</td></tr>
+          <tr><td>□</td><td>グルメサイト、予約サイト</td><td>年末年始の休業をお知らせに書き、予約の受付を止める</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>修正は、2日以内に自分で行います。</p>
+
+    <h2>楽だったところ：自分では気づかず、人に頼むより圧倒的に早い</h2>
+    <p>正直に言うと、どれも自分では気づいていませんでした。電話番号は直したつもりでしたし、祝日の表示は考えたこともありませんでした。</p>
+    <p>同じ点検を誰かに頼むとしたら、どのサイトのどの欄を見てほしいかを説明し、結果を表にまとめてもらい、わからないところを聞き返し……と、頼むだけでひと仕事です。Claudeは、店名を伝えれば自分でページを読みに行き、わからないことだけを質問してきます。こちらは答えるだけなので、人に頼むより圧倒的に早く終わりました。</p>
 
     <h2>任せなかったこと</h2>
-    <p>Claudeが作るのは、突き合わせ表と直す順番の案までです。次のことは、店の側で決めました。</p>
     <ul>
-      <li><strong>どれが正しい情報か</strong>：今の営業時間や価格を知っているのは店です。Claudeは「どちらが正しそうか」の見立てを出しますが、決めるのは店です。</li>
-      <li><strong>直す作業</strong>：Googleビジネスプロフィールの編集は、店のアカウントで行います。【要確認：誰が、いつ直したか】</li>
-      <li><strong>説明文や写真の中身</strong>：店の雰囲気や、どんな客に来てほしいかは、店が決めることです。</li>
+      <li><strong>どれが正しい情報か</strong>：今の電話番号や営業時間を知っているのは店です。Claudeは「どちらが正しいですか」と聞いてくるだけで、勝手に決めません。</li>
+      <li><strong>直す作業</strong>：Googleビジネスプロフィールやグルメサイトの編集は、店のアカウントで行います。</li>
+      <li><strong>管理画面の中の確認</strong>：特別営業時間の設定など、公開ページから見えないものは、店が管理画面を見て答えました。</li>
     </ul>
 
     <h2>飲食店がまねするなら</h2>
     <ol>
-      <li>Googleビジネスプロフィールの管理画面で、各項目の内容を書き出します（文字をコピーするか、画面を撮ります）。</li>
-      <li>公式サイトと、掲載しているグルメサイトの店舗ページを用意します。</li>
-      <li>上の文面でClaudeに頼み、突き合わせ表を作ってもらいます。</li>
-      <li>「要確認」になった項目は、店で正しい情報を決めます。</li>
-      <li>客への影響が大きい順に、各媒体を直します。</li>
-      <li>月に1回、同じ手順で点検します。</li>
+      <li>Claudeに、店名とエリアを伝えて「この店のGoogleマップ、グルメサイト、予約サイトの情報を見比べて」と頼みます。掲載しているサイトのURLがわかれば、一緒に渡すと確実です。</li>
+      <li>出てきた表で、別の店のページが混ざっていないかを確かめます。</li>
+      <li>「どちらが正しいですか」という質問に答えます。</li>
+      <li>直す作業の一覧ができたら、お客さんへの影響が大きいもの（電話、営業時間、価格）から直します。</li>
+      <li>電話番号や営業時間を変えたときと、月に1回、同じ点検をくり返します。</li>
     </ol>
-    <p>点検で集める情報には、店の電話番号や住所が含まれます。AIに渡す前に、使っているプランでデータがどう扱われるかを確かめておくと安心です。</p>
+    <p>頼むときの文面の例です。</p>
+    <pre class="code"><code>（店名・エリア）の飲食店の情報を点検してください。
+Googleマップ、グルメサイト、予約サイトに載っている情報を、
+住所・電話番号・営業時間・ラストオーダー・定休日・予算・コースごとに
+表で見比べ、一致／食い違い／片方にしかない に分けてください。
+どれが正しいか判断できないものは、私に質問してください。
+最後に、直す作業を、お客さんへの影響が大きい順に並べてください。</code></pre>
+    <p>点検する情報は、もともと公開されている店の情報です。それでも、管理画面の画面などを渡すときは、使っているプランでデータがどう扱われるかを確かめておくと安心です。</p>
 
-    <h2>まとめ</h2>
-    <p>【要確認：体験から言えることを2〜3文で】</p>
-    <p>店の情報が媒体ごとに食い違っていないかは、客が店を確かめる段階で選ばれるかどうかを左右します。確かめる場所ごとに客が見ている項目は、<a href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">AIの次に客が見る場所</a>で整理しています。FooDXは、この点検をお店に合わせて仕組みにし、毎月回るようになるまで伴走しています。</p>
+    <h2>まとめ：情報は「変えたとき」に崩れる</h2>
+    <p>今回の食い違いは、どれも「変えたとき」に生まれたものでした。電話番号を変えた、営業時間を変えた、そのときに直し忘れた1か所が残ります。祝日のように、設定の仕組みそのものに落とし穴があることもあります。</p>
+    <p>点検そのものはAIに任せられます。店に残るのは、正しい情報を決めることと、直すことだけです。客が店を確かめる場所ごとに見ている項目は、<a href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">AIの次に客が見る場所</a>で整理しています。FooDXは、この点検をお店に合わせて仕組みにし、毎月回るようになるまで伴走しています。</p>
 
-    <p class="note">この記事は2026年12月時点の情報にもとづく、実際に試した内容の紹介です。各サービスの画面や項目名は変わることがあります。</p>
+    <p class="note">この記事は2026年12月3日に実際に試した内容の紹介です。Googleビジネスプロフィールやグルメサイトの画面・項目名は変わることがあります。</p>
 
 <div class="cta-dual" data-cta="dual-mid">
   <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
@@ -242,7 +262,7 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
       <span class="cta-badge">迷っている方はこちら</span>
       <h3>AIに相談する</h3>
       <p class="cta-meta">10分・その場で整理／無料</p>
-      <p class="cta-desc">自分のお店の情報は、Googleマップと公式サイトで食い違っていないか。お店の状況を話すと、どこから点検するかをAIと一緒に整理します。</p>
+      <p class="cta-desc">自分のお店の情報は、Googleマップとグルメサイトで食い違っていないか。お店の状況を話すと、どこから点検するかをAIと一緒に整理します。</p>
       <ul>
         <li>メールで届く開始リンクから、10分の壁打ち</li>
         <li>話した内容のまとめをメールでお届け</li>
@@ -270,13 +290,13 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
           <img src="/assets/lab/0be5dfe8b039.png" alt="AIの次に客が見る場所 ──「確かめても崩れない店」の条件" loading="lazy">
           <span class="body"><span class="related-date">2026.12.07</span><span class="related-name">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</span></span>
         </a>
-        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
-          <img src="/assets/lab/35a3c9d4efe9.png" alt="【やってみた】飲食店の日々の仕訳をClaudeに任せてみた" loading="lazy">
-          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】飲食店の日々の仕訳をClaudeに任せてみた</span></span>
-        </a>
         <a class="related-card" href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">
           <img src="/assets/lab/fc72b56eea54.png" alt="年末年始の営業時間を、AIとGoogleマップに正しく伝える手順" loading="lazy">
           <span class="body"><span class="related-date">2026.12.02</span><span class="related-name">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/35a3c9d4efe9.png" alt="【やってみた】飲食店の日々の仕訳をClaudeに任せてみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】飲食店の日々の仕訳をClaudeに任せてみた</span></span>
         </a>
       </div>
     </section>
