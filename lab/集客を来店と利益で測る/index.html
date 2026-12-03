@@ -99,6 +99,8 @@ footer.site a:hover{color:#FFE100;}
 pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
 table.check td:first-child{text-align:center;width:3em;font-size:18px;}
 @media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
 </style>
 <link rel="stylesheet" href="/assets/lab-cta.css">
 </head>
@@ -186,7 +188,7 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
 
     <h2>3つの段で測る：反応・来店・利益</h2>
     <p>FooDXは、集客を次の3つの段に分けて測っています。どの段の数字かを分けて見るだけで、「数字は良いのに来店が増えない」という取り違えを防げます。</p>
-    <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+    <div class="flow three">
       <div class="step"><span class="no">1</span><p class="name">反応</p><p>表示回数、電話、ルート検索、クリック</p><p class="num">媒体の管理画面</p></div>
       <div class="step"><span class="no">2</span><p class="name">来店</p><p>経路別の来店組数、初めての客か、その店を目当てに来たか</p><p class="num">予約台帳・聞き取り</p></div>
       <div class="step"><span class="no">3</span><p class="name">利益</p><p>客単価、原価、人件費、媒体費</p><p class="num">レジ・会計</p></div>
