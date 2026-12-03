@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>AIの次に客が見る場所 ──「確かめても崩れない店」の条件</title>
+<meta name="description" content="AIで候補を知った客の多くは、Googleマップ、口コミ、SNS、公式サイトで確かめてから店を選びます。確かめる場所ごとに客が見ている項目と、「確かめても崩れない店」の5つの条件を、点検表つきで整理しました。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="AIの次に客が見る場所 ──「確かめても崩れない店」の条件">
+<meta property="og:description" content="AIで候補を知った客の多くは、Googleマップ、口コミ、SNS、公式サイトで確かめてから店を選びます。確かめる場所ごとに客が見ている項目と、「確かめても崩れない店」の5つの条件を、点検表つきで整理しました。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/0be5dfe8b039.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AIの次に客が見る場所 ──「確かめても崩れない店」の条件", "description": "AIで候補を知った客の多くは、Googleマップ、口コミ、SNS、公式サイトで確かめてから店を選びます。確かめる場所ごとに客が見ている項目と、「確かめても崩れない店」の5つの条件を、点検表つきで整理しました。", "image": "https://www.foodx.co.jp/assets/lab/0be5dfe8b039.png", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>AIの次に客が見る場所 ──「確かめても崩れない店」の条件</h1>
+    <div class="meta">公開日：2026年12月7日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/0be5dfe8b039.png" alt="AIの次に、客が確かめる場所 ──「確かめても崩れない店」の5つの条件">
+    <p>AIに「近くで落ち着いて飲める店」と聞くと、候補が3〜5店ほど返ってきます。けれど、多くの客はそこで店を決めません。候補をGoogleマップで開き、口コミを読み、SNSで写真を見て、ときには公式サイトでメニューを確かめてから、行く店を決めます。</p>
+    <p>この「確かめる」段階で、営業時間が違う、価格が古い、写真が何年も前のまま、といった食い違いが見つかると、その店は静かに候補から外れます。この記事では、客がAIの次に見る場所と、そこで見ている項目を整理し、「確かめても崩れない店」の条件を5つにまとめました。シリーズ「確かめても崩れない店」の入口になる記事です。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>AIで候補を知った客の多くは、行く前にほかの場所で確かめます。AIの情報だけで店を決めた人は約3割でした。</li>
+        <li>客が確かめる場所は、主にGoogleマップ、口コミ、SNS、公式サイトの4つ。場所ごとに見ている項目が違います。</li>
+        <li>崩れない店の条件は5つ。一致している、新しい、文字で読める、写真が今の店、口コミに中身と店の声がある、です。</li>
+      </ol>
+    </div>
+
+    <h2>客は、AIの答えをそのまま信じない</h2>
+    <p>AIの推薦はよく使われていますが、それだけで店を決める人は多くありません。いくつかの調査が、同じ傾向を示しています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>調査でわかったこと</th><th>数字</th><th>時点・出典</th></tr></thead>
+        <tbody>
+          <tr><td>AIの推薦を信頼している（5段階で4以上）</td><td>74%</td><td>2026年・Yext（米国）</td></tr>
+          <tr><td>AIの推薦をもとに行動する前に確かめる</td><td>93%以上（確かめる先はGoogle・Bing 53%、公式サイト49%）</td><td>2026年・Yext（米国）</td></tr>
+          <tr><td>AIを日常的に使い、飲食店選びにも使った人のうち、AIの情報だけで店を決めた人</td><td>約28%</td><td>2026年9月・訪日ラボ（n=483）</td></tr>
+          <tr><td>1軒の店を調べるときに見る媒体の数</td><td>平均2.41種類</td><td>2026年3月報道・COLLINS（Forbes JAPAN）</td></tr>
+          <tr><td>SNSで知った店を、Googleマップで検索し直す</td><td>76%（全体では54%）</td><td>2026年9月・SOEL（n=512）</td></tr>
+          <tr><td>Googleマップで見つけた店を、SNSで調べ直す</td><td>56%</td><td>2026年9月・SOEL</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>信頼はしているけれど、行く前には確かめる。これがいまの客の動き方です。AIは候補を絞る役で、最後の判断は、客が自分の目で確かめた情報で下されています。</p>
+
+    <h2>確かめる段階で、何が起きているか</h2>
+    <p>確かめた結果、情報が足りなかったり食い違っていたりすると、客は別の店に移ります。情報の不備で店を候補から外した経験がある人は、AIを飲食店選びに使う人で8割以上、使わない人でも7割以上いました（訪日ラボ、2026年9月）。Googleマップで店を調べたことがある人の36.0%は、情報が足りなければ別の店を選ぶと答えています（FINEXT、2026年2月、n=317）。</p>
+    <p>やっかいなのは、この段階で去った客が、どの媒体の管理画面にも数字として出てこないことです。店から見えるのは「なぜか予約が増えない」という結果だけです。だからこそ、客と同じ順番で自店の情報を見直す必要があります。</p>
+
+    <h2>客が確かめる4つの場所と、見ている項目</h2>
+    <p>FooDXが店の情報を点検するときの観点を、客が確かめる場所ごとに表にしました。「崩れるパターン」は、点検でよく見つかる食い違いの型です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>確かめる場所</th><th>客が見ていること</th><th>崩れるパターン</th><th>直す場所</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Googleマップ</strong>（Googleビジネスプロフィール）</td><td>今日開いているか、場所、価格帯、写真、予約や電話の方法</td><td>祝日や年末年始の時間が入っていない／移転前や閉店した店の情報が残っている／写真が古い</td><td>営業時間と特別営業時間、写真、予約リンク</td></tr>
+          <tr><td><strong>口コミ</strong>（Googleマップ、グルメサイト）</td><td>何がおいしいか、最近の評価、店の対応</td><td>最新の口コミが何か月も前／点数だけで中身がない／指摘に店の返信がない</td><td>口コミのお願いの仕方、返信</td></tr>
+          <tr><td><strong>SNS</strong>（Instagramなど）</td><td>今の料理と店内の雰囲気、いまも動いている店か</td><td>最後の投稿が数か月前／メニューや価格がマップと違う／プロフィール欄の営業時間が古い</td><td>プロフィール欄、投稿の頻度</td></tr>
+          <tr><td><strong>公式サイト</strong></td><td>メニューと価格、コースの中身、予約の条件、アクセス</td><td>メニューが画像だけ／価格が改定前のまま／古いお知らせが残っている</td><td>メニューを文字で載せる、お知らせの片づけ、構造化データ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>グルメサイトや予約サイトも、客が確かめる場所の1つです。上の4つと同じ観点で、店名・住所・電話・営業時間・価格・メニューがそろっているかを見ます。</p>
+
+    <h2>「確かめても崩れない店」の5つの条件</h2>
+    <p>4つの場所で起きる食い違いを、直す側から見ると、条件は5つにまとまります。</p>
+    <h3>1. 一致している</h3>
+    <p>店名、住所、電話番号、営業時間、価格、メニューが、どこを見ても同じです。1か所でも違うと、客は「どちらが正しいのか」と迷い、迷った店は選ばれにくくなります。年末年始の営業時間をそろえる手順は、<a href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">こちらの記事</a>で紹介しました。</p>
+    <h3>2. 新しい</h3>
+    <p>最近の写真、投稿、お知らせがあり、いまも営業していることが伝わります。反対に、終わったキャンペーンや古い休業のお知らせが残っていると、それ自体が食い違いになります。</p>
+    <h3>3. 文字で読める</h3>
+    <p>メニュー、価格、コースの中身、予約の条件を、画像だけでなく文字でも載せます。客が読みやすいだけでなく、AIや検索エンジンも読み取りやすくなります。</p>
+    <h3>4. 写真が今の店を映している</h3>
+    <p>来店の最後の決め手でいちばん多かったのは「料理や店内の写真」で19%でした（SOEL、2026年9月）。メニューや内装が変わったら、写真も入れ替えます。</p>
+    <h3>5. 口コミに中身があり、店の声がある</h3>
+    <p>最後の決め手として、口コミの内容（10%）は口コミの点数（8%）より多く挙がりました（SOEL、2026年9月）。料理名が入った具体的な口コミと、それに応える店の返信が、確かめに来た客の背中を押します。</p>
+
+    <h2>点検表：自店は崩れていないか</h2>
+    <p>まず、客と同じ順番で自店を見てみましょう。スマホで、Googleマップ→口コミ→SNS→公式サイトの順に開き、当てはまるものに印を付けます。</p>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>点検すること</th><th>条件</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>Googleマップ、公式サイト、グルメサイト、SNSで、営業時間と定休日が同じ</td><td>1 一致</td></tr>
+          <tr><td>□</td><td>電話番号と住所の書き方が、どこでも同じ（移転前の住所が残っていない）</td><td>1 一致</td></tr>
+          <tr><td>□</td><td>価格が、どこを見ても今の価格になっている</td><td>1 一致</td></tr>
+          <tr><td>□</td><td>祝日や年末年始の営業時間が、Googleビジネスプロフィールに入っている</td><td>2 新しい</td></tr>
+          <tr><td>□</td><td>終わったキャンペーンや古いお知らせが、公式サイトとSNSに残っていない</td><td>2 新しい</td></tr>
+          <tr><td>□</td><td>メニューと価格を、画像だけでなく文字でも載せている</td><td>3 文字で読める</td></tr>
+          <tr><td>□</td><td>コースの中身、人数、個室の有無、予約の方法が文字で書いてある</td><td>3 文字で読める</td></tr>
+          <tr><td>□</td><td>Googleマップの写真に、今のメニューと今の店内が入っている</td><td>4 写真</td></tr>
+          <tr><td>□</td><td>この3か月以内の口コミがあり、料理名の入ったものがある</td><td>5 口コミ</td></tr>
+          <tr><td>□</td><td>口コミ、とくに指摘のある口コミに、店から返信している</td><td>5 口コミ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>印が付かなかった項目が、客が確かめる段階でつまずいている場所の候補です。AIに自店がどう出ているかもあわせて確かめたい方は、<a href="/lab/%E8%87%AA%E5%BA%97%E3%81%8Cai%E3%81%AB%E5%87%BA%E3%82%8B%E3%81%8B5%E5%88%86%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B%E6%96%B9%E6%B3%95">質問テンプレートつきの記事</a>をどうぞ。</p>
+
+    <h2>FooDXの見立て：まず「一致」から、続けるのは「新しさ」</h2>
+    <p>ここからは、点検の考え方についてのFooDXの見立てです。</p>
+    <ul>
+      <li><strong>直す順番は、一致→文字→写真→口コミ。</strong>一致は、正しい情報を1枚にまとめ、各媒体に写せば終わります。効果が出るのも早いので、最初に手をつけます。写真と口コミは、続けて育てるものです。</li>
+      <li><strong>店の情報の「正本」を1枚つくる。</strong>媒体ごとに思い出しながら入力すると、どこかでずれます。店名、住所、電話、営業時間、価格、メニューを1枚の表にして、それを各媒体に写す形にすると、変更のたびに崩れにくくなります。</li>
+      <li><strong>崩れない店は、AIにも正しく伝わる。</strong>AIの回答も、こうした場所に載っている情報をもとに作られます。確かめる場所を整えることは、「AIに見つけられる」ための土台にもなります。</li>
+      <li><strong>当面の主役はGoogleマップ。</strong>米国でも、AIモードに移った検索は0.34%にとどまっています（SparkToro、2026年1〜4月）。AIの変化を追いつつ、まずはGoogleマップを中心に整えるのが、いま効いて、この先も効く順番です。</li>
+    </ul>
+
+    <h2>このシリーズで、次に出すもの</h2>
+    <p>シリーズ「確かめても崩れない店」では、この記事で挙げた条件を1つずつ掘り下げていきます。2027年1月から、次のテーマを順に公開する予定です。</p>
+    <ul>
+      <li>メニューと価格を画像だけで載せていませんか ── AIが読める載せ方</li>
+      <li>1軒の店の情報は何か所に載っているか ── 全部洗い出してみた</li>
+      <li>Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目</li>
+      <li>グルメサイトとGoogleの情報がずれる理由と、直す順番</li>
+      <li>料理名が入った口コミを増やすには ── お願いの仕方の例</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>AIは候補を絞り、客は確かめてから行きます。確かめる段階で崩れない店にするには、どこを見ても同じで、新しく、文字で読めて、今の写真があり、口コミに中身と店の声があること。どれも特別な技術は要りませんが、続けるには仕組みが要ります。</p>
+    <p>FooDXは、AIに見つけられ、確かめても崩れない店の情報づくりを、お店に合わせて伴走しています。AIで飲食店探しがどう変わったかは、<a href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E6%8E%A2%E3%81%97%E3%81%AFai%E3%81%A7%E3%81%A9%E3%81%86%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%9F%E3%81%8B">飲食店探しはAIでどう変わったか</a>で整理しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>Yext「AIへの信頼と意思決定」 <a href="https://www.yext.com/blog/7-data-backed-facts-on-ai-trust-and-consumer-decision-making-in-2026" target="_blank" rel="noopener">https://www.yext.com/blog/7-data-backed-facts-on-ai-trust-and-consumer-decision-making-in-2026</a></li>
+      <li>訪日ラボ「AIツールと飲食店選び」 <a href="https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/" target="_blank" rel="noopener">https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/</a></li>
+      <li>訪日ラボ「飲食店検索とAI活用」 <a href="https://honichi.com/news/2026/09/24/202609_survey_gourmet_search/" target="_blank" rel="noopener">https://honichi.com/news/2026/09/24/202609_survey_gourmet_search/</a></li>
+      <li>COLLINS 飲食店の選び方（Forbes JAPAN） <a href="https://forbesjapan.com/articles/detail/92799" target="_blank" rel="noopener">https://forbesjapan.com/articles/detail/92799</a></li>
+      <li>SOEL「飲食店の探し方調査2026」 <a href="https://prtimes.jp/main/html/rd/p/000000004.000190796.html" target="_blank" rel="noopener">https://prtimes.jp/main/html/rd/p/000000004.000190796.html</a></li>
+      <li>FINEXT Googleマップの利用実態調査（SYNCAD） <a href="https://syncad.jp/news/96818/" target="_blank" rel="noopener">https://syncad.jp/news/96818/</a></li>
+      <li>SparkToro 2026年調査 <a href="https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/" target="_blank" rel="noopener">https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/</a></li>
+    </ol>
+    <p class="note">数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。Yext、訪日ラボ、SOELの調査は、集客支援などを手がける事業者による自主調査です。訪日ラボの約28%は、AIを日常的に使う人に絞った数字で、国民全体の値ではありません。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">自分のお店は、客が確かめる場所のどこで崩れているか。お店の状況を話すと、どこから直すかをAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-verify-hub&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-verify-hub&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/%E8%87%AA%E5%BA%97%E3%81%8Cai%E3%81%AB%E5%87%BA%E3%82%8B%E3%81%8B5%E5%88%86%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B%E6%96%B9%E6%B3%95">
+          <img src="/assets/lab/03e3abec87fb.png" alt="自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.04</span><span class="related-name">自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">
+          <img src="/assets/lab/fc72b56eea54.png" alt="年末年始の営業時間を、AIとGoogleマップに正しく伝える手順" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.02</span><span class="related-name">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E6%8E%A2%E3%81%97%E3%81%AFai%E3%81%A7%E3%81%A9%E3%81%86%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%9F%E3%81%8B">
+          <img src="/assets/lab/b14d6574e0af.png" alt="飲食店探しはAIでどう変わったか ── 2026年の調査を1枚に整理" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.30</span><span class="related-name">飲食店探しはAIでどう変わったか ── 2026年の調査を1枚に整理</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-verify-hub&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-verify-hub&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
