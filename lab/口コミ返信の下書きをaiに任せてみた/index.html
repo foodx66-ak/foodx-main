@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>【やってみた】第4回 口コミ返信の下書きを、AIに任せてみた</title>
+<meta name="description" content="Googleマップの口コミへの返信は、店の顔として外に出る文章だからこそ、人に頼みにくく後回しになりがちです。都内の串焼き店で、返信の下書きをClaudeに任せてみました。返信の方針の例と、頼むときの文面つき。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/%E5%8F%A3%E3%82%B3%E3%83%9F%E8%BF%94%E4%BF%A1%E3%81%AE%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%82%92ai%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="【やってみた】第4回 口コミ返信の下書きを、AIに任せてみた">
+<meta property="og:description" content="Googleマップの口コミへの返信は、店の顔として外に出る文章だからこそ、人に頼みにくく後回しになりがちです。都内の串焼き店で、返信の下書きをClaudeに任せてみました。返信の方針の例と、頼むときの文面つき。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/%E5%8F%A3%E3%82%B3%E3%83%9F%E8%BF%94%E4%BF%A1%E3%81%AE%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%82%92ai%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/55c94676e77c.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【やってみた】第4回 口コミ返信の下書きを、AIに任せてみた", "description": "Googleマップの口コミへの返信は、店の顔として外に出る文章だからこそ、人に頼みにくく後回しになりがちです。都内の串焼き店で、返信の下書きをClaudeに任せてみました。返信の方針の例と、頼むときの文面つき。", "image": "https://www.foodx.co.jp/assets/lab/55c94676e77c.png", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/%E5%8F%A3%E3%82%B3%E3%83%9F%E8%BF%94%E4%BF%A1%E3%81%AE%E4%B8%8B%E6%9B%B8%E3%81%8D%E3%82%92ai%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+.todo{background:#FFF3B0;border:2px dashed #E0B400;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14.5px;}
+.todo-inline{background:#FFF3B0;}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <div class="todo"><strong>【下書き】</strong>黄色の枠は、鈴木さんへの聞き取り（PRの「質問3つ」）のあとに書き換えます。枠の中の数字・感想は仮のものです。公開前にすべて消します。</div>
+    <h1>【やってみた】第4回 口コミ返信の下書きを、AIに任せてみた</h1>
+    <div class="meta">公開日：2026年12月16日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/55c94676e77c.png" alt="【やってみた】第4回 口コミ返信の下書きを、AIに任せてみた">
+    <p>Googleマップの口コミに返信したほうがいいことは、わかっています。それでも、営業が終わってから1件ずつ文面を考えるのは気が重く、つい後回しになりがちです。うれしい口コミには毎回同じような言葉になってしまい、厳しい口コミには、どう書けば角が立たないかで手が止まります。</p>
+    <p>口コミへの返信は、お店の顔として外に出る文章です。だからこそ、誰かに「代わりに書いておいて」とは頼みにくい仕事でもあります。そこで今回は、都内の串焼き店（店名は伏せます）の口コミへの返信の下書きを、Claudeに任せてみました。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li class="todo-inline">【聞き取り待ち】○件の口コミで返信の下書きを作り、○件はほぼそのまま使えました。</li>
+        <li>最初に「返信の方針」を短く渡しておくと、下書きの口調がそろい、直す手間が減ります。</li>
+        <li>事実の確認、お詫びや対応の約束、投稿ボタンは、店の側に残しました。</li>
+      </ol>
+    </div>
+
+    <h2>やったこと</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>試した店</td><td>都内の串焼き店（店名は伏せます）</td></tr>
+          <tr><td>口コミ</td><td class="todo-inline">【聞き取り待ち】Googleマップの口コミ ○件（うれしい口コミ○件、厳しい口コミ○件、外国語○件）</td></tr>
+          <tr><td>AI</td><td>Claude</td></tr>
+          <tr><td>店がしたこと</td><td>返信の方針を伝え、下書きを読んで直し、投稿した</td></tr>
+          <tr><td>実施日</td><td class="todo-inline">【聞き取り待ち】2026年12月○日</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>進め方：方針を渡して、下書きを直すだけ</h2>
+    <ol>
+      <li>返信していない口コミの本文を、Claudeに渡します。口コミはもともと誰でも見られる公開の文章です。</li>
+      <li>店の「返信の方針」を伝えます（次の章）。</li>
+      <li>Claudeが、口コミごとに返信の下書きを作ります。</li>
+      <li>私が読み、事実と違うところや、店らしくない言い回しを直します。「もう少し短く」「ここは料理名を入れて」と頼めば、何度でも書き直してくれます。</li>
+      <li>直した文面を、Googleビジネスプロフィールから自分で投稿します。</li>
+    </ol>
+
+    <h2>最初に渡した「返信の方針」</h2>
+    <p>下書きの出来は、最初に渡す方針でほとんど決まります。<span class="todo-inline">（仮）</span>今回渡したのは、次のような短いメモです。</p>
+    <pre class="code"><code>・口調：です・ます。丁寧だが、かしこまりすぎない
+・長さ：うれしい口コミは3〜4文、厳しい口コミは5〜6文まで
+・口コミに出てきた料理名や場面には、具体的に触れる
+・お客様の名前や、来店日などの個人的なことは書かない
+・厳しい口コミには、言い訳をせず、事実を確かめてから書く
+・値引き、無料、返金などの約束は書かない（必要なら店が決める）
+・最後は「またのお越しをお待ちしております」で終わらせない
+　（毎回同じ結びにしない）</code></pre>
+    <p class="todo-inline">【聞き取り待ち】実際に渡した方針と違うところがあれば、ここを差し替えます。</p>
+
+    <h2>やってみた結果</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>口コミの種類</th><th>下書きの出来</th><th>直したところ</th></tr></thead>
+        <tbody>
+          <tr><td>うれしい口コミ（料理名あり）</td><td class="todo-inline">【聞き取り待ち】</td><td class="todo-inline">【聞き取り待ち】</td></tr>
+          <tr><td>うれしい口コミ（短い・星だけに近い）</td><td class="todo-inline">【聞き取り待ち】</td><td class="todo-inline">【聞き取り待ち】</td></tr>
+          <tr><td>厳しい口コミ（待ち時間・接客など）</td><td class="todo-inline">【聞き取り待ち】</td><td class="todo-inline">【聞き取り待ち】</td></tr>
+          <tr><td>外国語の口コミ</td><td class="todo-inline">【聞き取り待ち】</td><td class="todo-inline">【聞き取り待ち】</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">口コミの本文と返信は、お店とお客様が特定されないように言い換えて載せています。</p>
+    <div class="todo">【聞き取り待ち】下書きの例を1つ、言い換えて載せます（口コミの要旨 → Claudeの下書き → 直した後）。</div>
+
+    <h2>楽だったところ：言い方を気にせず、何度でも頼める</h2>
+    <div class="todo">【聞き取り待ち】これまで返信でいちばん気が重かった点と、AIに頼んで変わったこと。かかった時間の前後（例：1件○分 → ○分）。</div>
+    <p class="todo-inline">（仮・聞き取りで確かめる）口コミの返信を誰かに頼むとしたら、店の考え方を説明し、できた文面を読んで、直してほしいところを角が立たないように伝える必要があります。Claudeには、言い方を気にせず「もっと短く」「ここは違う」と何度でも頼めますし、営業が終わった夜中でもかまいません。頼むこと自体の気疲れがないのが、いちばん大きな違いでした。</p>
+
+    <h2>任せなかったこと</h2>
+    <ul>
+      <li><strong>事実の確認</strong>：本当にお待たせしたのか、その日に何があったのかを知っているのは店です。Claudeは、口コミに書かれたことしか知りません。</li>
+      <li><strong>お詫びや対応の約束</strong>：何をどこまでお詫びするか、次からどう変えるかは、店が決めます。</li>
+      <li><strong>投稿</strong>：投稿は、店のアカウントから自分で行います。</li>
+    </ul>
+    <div class="todo">【聞き取り待ち】ほかに任せなかったこと・任せたくないと感じたことがあれば足します。</div>
+
+    <h2>口コミと返信は、お客さんにどう読まれているか</h2>
+    <p>来店の最後の決め手を聞いた調査では、「口コミの内容」が10%、「口コミの点数」が8%でした（SOEL、2026年9月）。点数よりも、何が書かれているかが見られています。返信は、店がその口コミをどう受け止めたかを、これから来るお客さんに見せる場所でもあります。</p>
+    <p>口コミへの返信がAIにどう読まれているかは、このLabで別の回に調べる予定です。</p>
+
+    <h2>飲食店がまねするなら</h2>
+    <ol>
+      <li>返信の方針を、上の例を参考に5〜8行で書きます。一度書けば、毎回使い回せます。</li>
+      <li>返信していない口コミを、まとめてClaudeに渡します。</li>
+      <li>下書きを読み、事実と違うところ、店らしくないところを直します。</li>
+      <li>厳しい口コミは、その日のことを確かめてから投稿します。</li>
+      <li>週に1回など、返信する日を決めておくと、たまりにくくなります。</li>
+    </ol>
+    <p>頼むときの文面の例です。</p>
+    <pre class="code"><code>飲食店のGoogleマップの口コミに返信する下書きを作ってください。
+次の「返信の方針」に沿って、口コミごとに1つずつ書いてください。
+口コミに書かれていない事実は足さないでください。
+厳しい口コミで、事実を確かめる必要があるところは、
+下書きとは別に「店が確かめること」として書き出してください。
+
+【返信の方針】
+（ここに方針を貼る）
+
+【口コミ】
+1.（口コミの本文）
+2.（口コミの本文）</code></pre>
+    <p>口コミは公開されている文章ですが、お客様の名前や予約の情報など、口コミにない個人的な情報はAIに渡さないようにしましょう。</p>
+
+    <h2>まとめ：返信のハードルは「書くこと」より「頼むこと」</h2>
+    <div class="todo">【聞き取り待ち】鈴木さんの実感でまとめを書き直します。</div>
+    <p>口コミの返信は、1件ずつ考えると重い仕事ですが、方針を一度決めてしまえば、下書きはAIに任せられます。店に残るのは、事実を確かめることと、店としての気持ちを最後に乗せることだけです。お店の情報そのものをAIで点検した回は、<a href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</a>で紹介しています。FooDXは、こうした「人に頼みにくい仕事」をAIに移し、毎週回るようになるまで伴走しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>SOEL「飲食店の探し方調査2026」 <a href="https://prtimes.jp/main/html/rd/p/000000004.000190796.html" target="_blank" rel="noopener">https://prtimes.jp/main/html/rd/p/000000004.000190796.html</a></li>
+    </ol>
+    <p class="note">数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。SOELの調査は、集客支援の事業者による自主調査です。この記事は<span class="todo-inline">【聞き取り待ち】2026年12月○日</span>に実際に試した内容の紹介です。Googleビジネスプロフィールの画面や項目名は変わることがあります。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">口コミの返信のように、気が重くて後回しになっている仕事はありませんか。お店の状況を話すと、AIに任せられる仕事と、その始め方を一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-review-reply&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-review-reply&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/477b6db74f75.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.09</span><span class="related-name">【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</span></span>
+        </a>
+        <a class="related-card" href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+          <img src="/assets/lab/0be5dfe8b039.png" alt="AIの次に客が見る場所 ──「確かめても崩れない店」の条件" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.07</span><span class="related-name">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/35a3c9d4efe9.png" alt="【やってみた】飲食店の日々の仕訳をClaudeに任せてみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】飲食店の日々の仕訳をClaudeに任せてみた</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-review-reply&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-review-reply&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
