@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>FLRAを自店の数字で計算してみる（計算ツールつき）</title>
+<meta name="description" content="食材費・人件費・家賃にAIやシステムの利用料を足した「FLRA」を、自店の月の数字で計算できるツールを用意しました。4つの比率と合計に加え、Aが増えた分だけ人件費の割合が下がっているか（投資か、二重コストか）まで1画面で確かめられます。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/flra%E3%82%92%E8%87%AA%E5%BA%97%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="FLRAを自店の数字で計算してみる（計算ツールつき）">
+<meta property="og:description" content="食材費・人件費・家賃にAIやシステムの利用料を足した「FLRA」を、自店の月の数字で計算できるツールを用意しました。4つの比率と合計に加え、Aが増えた分だけ人件費の割合が下がっているか（投資か、二重コストか）まで1画面で確かめられます。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/flra%E3%82%92%E8%87%AA%E5%BA%97%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/8a201bf6e5d6.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "FLRAを自店の数字で計算してみる（計算ツールつき）", "description": "食材費・人件費・家賃にAIやシステムの利用料を足した「FLRA」を、自店の月の数字で計算できるツールを用意しました。4つの比率と合計に加え、Aが増えた分だけ人件費の割合が下がっているか（投資か、二重コストか）まで1画面で確かめられます。", "image": "https://www.foodx.co.jp/assets/lab/8a201bf6e5d6.png", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/flra%E3%82%92%E8%87%AA%E5%BA%97%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+.tool{background:#F1F1ED;border:1px solid #e2e2dc;border-radius:16px;padding:22px 22px 14px;margin:8px 0 28px;}
+.tool-head{font-weight:900;font-size:17px;margin:6px 0 4px !important;}
+.tool-note{font-size:13px;color:#666;margin:0 0 14px !important;}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin:0 0 16px;}
+.tool-grid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#444;}
+.tool-grid input{font:inherit;font-size:16px;font-weight:400;padding:9px 11px;border:1px solid #d6d6cf;border-radius:10px;background:#fff;width:100%;text-align:right;}
+.tool-grid input:focus{outline:2px solid #FFE100;border-color:#1A1A1A;}
+.tool-more{margin:0 0 16px;background:#fff;border:1px solid #e2e2dc;border-radius:12px;padding:10px 14px 2px;}
+.tool-more summary{cursor:pointer;font-weight:700;font-size:14px;margin:0 0 8px;}
+.bar{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:6px 0 8px;background:#E8E8E2;}
+.bar span{display:block;height:100%;}
+.bar-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:#555;margin:0 0 14px;}
+.bar-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;}
+.article table.res{background:#fff;min-width:0;}
+.article table.res td:nth-child(n+2),.article table.res th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;}
+.article table.res tr.sum td{font-weight:700;background:#FFFBE0;}
+.verdict{background:#fff;border:2px solid #1A1A1A;border-radius:12px;padding:12px 16px;margin:0 0 8px;font-size:14.5px;line-height:1.8;}
+.verdict strong{font-size:17px;}
+table.rec td{height:2.6em;}
+@media (max-width:600px){.tool-grid{grid-template-columns:1fr 1fr;}.tool{padding:18px 14px 10px;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>FLRAを自店の数字で計算してみる（計算ツールつき）</h1>
+    <div class="meta">公開日：2026年12月21日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/8a201bf6e5d6.png" alt="FLRAを自店の数字で計算してみる（計算ツールつき）">
+    <p>食材費（F）、人件費（L）、家賃（R）の3つが売上に占める割合を見るFLR比率は、飲食店の経営でいちばんよく使われる物差しの一つです。FooDXは、ここにAIやシステムの利用料（A）を足した「FLRA」で店の数字を見ることを<a href="/lab/flr%E3%81%A8%E3%81%AF-%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E7%B5%8C%E5%96%B6%E6%8C%87%E6%A8%99%E3%81%ABai%E3%82%B3%E3%82%B9%E3%83%88a%E3%82%92%E8%B6%B3%E3%81%99flra%E3%81%AE%E6%8F%90%E8%A8%80">提言の記事</a>で紹介しました。</p>
+    <p>この記事は、その続きです。自店の月の数字を入れるだけでFLRAを計算できるツールを用意しました。4つの比率と合計に加えて、Aが増えた分だけLの割合が下がっているか（AとLの関係）まで、1画面で確かめられます。シリーズ「経営の数字でみる」の1本です。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>FLRAは、食材費・人件費・家賃・AI関連費の4つが売上に占める割合です。下の計算ツールに月の数字を入れると、すぐに出ます。</li>
+        <li>見るべきは合計だけではありません。Aが増えたときにLの割合が下がっているかで、AIの費用が「投資」になっているかがわかります。</li>
+        <li>まずは直近の1か月と、3か月前（またはAIを入れる前）の1か月を並べてみてください。</li>
+      </ol>
+    </div>
+
+    <h2>FLRAの4つの数字</h2>
+    <p>計算の前に、それぞれの数字に何を入れるかをそろえておきます。毎月同じ決まりで入れることが、いちばん大切です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>記号</th><th>入れるもの</th><th>入れ方のこつ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>F</strong> 食材費</td><td>食材・飲料の仕入れ</td><td>月末に在庫を数え、「月初の在庫＋仕入れ−月末の在庫」で計算すると正確です</td></tr>
+          <tr><td><strong>L</strong> 人件費</td><td>給与、アルバイト代、賞与の月割り、社会保険料の会社負担分、店舗に入る派遣や業務委託</td><td>支払った月ではなく、働いた月に入れます。会社の場合、店主の役員報酬も含めます</td></tr>
+          <tr><td><strong>R</strong> 家賃</td><td>家賃、共益費・管理費、店舗用の駐車場や倉庫</td><td>契約の金額をそのまま入れます</td></tr>
+          <tr><td><strong>A</strong> AI関連費</td><td>生成AIの月額、予約台帳・レジ・シフト・会計などのクラウドサービスの利用料、AI電話予約、従量課金の利用料</td><td>電話回線やWi-Fiは入れず、通信費のままにします。年払いは12で割って月にならします</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>水道光熱費、広告宣伝費（グルメサイトなどの媒体費）、消耗品、決済の手数料などは、FLRAには入れず「その他」として残ります。売上から4つを引いた残りが、その他の経費と利益の取り分です。</p>
+    <p class="note">AIの費用を帳簿のうえでどう分けるか（勘定科目の決め方）は、このシリーズの次の記事「AIの費用はどの勘定科目か」で取り上げます。</p>
+
+    <h2>計算ツール：自店のFLRAを出す</h2>
+    <p>月の数字（税抜き）を入れてください。最初に入っているのは、使い方を示すための架空の記入例です。下の「比べる月」に3か月前やAIを入れる前の数字を入れると、AとLの関係も判定します。</p>
+    <div class="tool" id="flraTool">
+      <p class="tool-head">今月の数字</p>
+      <p class="tool-note">入力した内容は、このページの中だけで計算します。どこにも送信されません。単位は円です。</p>
+      <div class="tool-grid">
+        <label>売上<input type="text" inputmode="numeric" id="fSales" value="1,000,000"></label>
+        <label>F 食材費<input type="text" inputmode="numeric" id="fF" value="300,000"></label>
+        <label>L 人件費<input type="text" inputmode="numeric" id="fL" value="300,000"></label>
+        <label>R 家賃<input type="text" inputmode="numeric" id="fR" value="100,000"></label>
+        <label>A AI関連費<input type="text" inputmode="numeric" id="fA" value="20,000"></label>
+      </div>
+      <details class="tool-more">
+        <summary>店主が給与を取っていない場合（個人のお店など）</summary>
+        <p class="tool-note">個人事業の店主の働きは、帳簿の人件費に出てきません。そのままだとLが実際より低く見えるので、目安を今月と比べる月の両方のLに足して計算します。</p>
+        <div class="tool-grid">
+          <label>店主が店で働く時間（月）<input type="text" inputmode="numeric" id="fOwnerH" placeholder="例：240"></label>
+          <label>時給の目安<input type="text" inputmode="numeric" id="fOwnerW" placeholder="例：1,500"></label>
+        </div>
+      </details>
+      <p class="tool-head">比べる月（3か月前、またはAIを入れる前）</p>
+      <div class="tool-grid">
+        <label>売上<input type="text" inputmode="numeric" id="pSales" value="1,000,000"></label>
+        <label>L 人件費<input type="text" inputmode="numeric" id="pL" value="310,000"></label>
+        <label>A AI関連費<input type="text" inputmode="numeric" id="pA" value="10,000"></label>
+      </div>
+      <div class="bar" id="fBar" aria-hidden="true"></div>
+      <div class="bar-legend"><span><i style="background:#1A1A1A"></i>F</span><span><i style="background:#BA7517"></i>L</span><span><i style="background:#8A8A84"></i>R</span><span><i style="background:#6D28D9"></i>A</span><span><i style="background:#E8E8E2"></i>その他と利益</span></div>
+      <div class="table-scroll">
+        <table class="res">
+          <thead><tr><th>項目</th><th>今月</th><th>比べる月</th></tr></thead>
+          <tbody id="fRes"></tbody>
+        </table>
+      </div>
+      <div class="verdict" id="fVerdict"></div>
+    </div>
+
+    <h2>結果の読み方</h2>
+    <h3>1. 合計は「FLRが70%以下」を手がかりに</h3>
+    <p>FLR比率は、70%以下がひとつの目安とされています（マネーフォワード クラウド、2026年4月更新）。FLRAはそこにAを足したものなので、Aを入れた分だけ合計が上がるのは自然なことです。FLRAの合計には、まだ広く使われている目安はありません。FooDXは、合計の大きさよりも、次の「AとLの関係」と、月ごとの動きを見ることをおすすめしています。</p>
+    <h3>2. AとLの関係で、AIの費用の意味がわかる</h3>
+    <p>AIの費用は、人がしていた作業の一部を引き受けるための支出です。ですから、Aの割合が増えたときに、Lの割合がどう動いたかを見ます。計算ツールは、比べる月との差（割合のポイント差）で次のように判定します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>A（AI関連費）</th><th>L（人件費）</th><th>判定</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>増えた</td><td>下がった</td><td><strong>投資</strong></td><td>AIに移した作業の分、人の時間が別の仕事に回っています</td></tr>
+          <tr><td>増えた</td><td>変わらない・上がった</td><td><strong>二重コスト</strong></td><td>AIを入れたものの、作業が人の手から外れていません。いちばん見直したい形です</td></tr>
+          <tr><td>変わらない</td><td>上がった</td><td><strong>人件費の上昇</strong></td><td>賃上げなどの影響を、置き換えの手立てがないまま受けています</td></tr>
+          <tr><td>変わらない・下がった</td><td>変わらない・下がった</td><td><strong>大きな変化なし</strong></td><td>今の形を続けながら、月ごとの動きを見ます</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">計算ツールは、割合の差が0.5ポイント未満のときを「変わらない」としています。売上の大きい月・小さい月で割合はぶれるので、1か月だけで決めつけず、数か月続けて見てください。</p>
+    <h3>3. 12か月を1枚に並べる</h3>
+    <p>いちばん役に立つのは、毎月の結果を1枚の表に並べていくことです。LとAの割合を折れ線にすると、2本の線が近づいているのか、並んで上がっているのかが一目でわかります。</p>
+    <div class="table-scroll">
+      <table class="rec">
+        <thead><tr><th>月</th><th>売上</th><th>F率</th><th>L率</th><th>R率</th><th>A率</th><th>FLRA</th><th>その月にしたこと</th></tr></thead>
+        <tbody>
+          <tr><td>1月</td><td></td><td></td><td></td><td></td><td></td><td></td><td>例：シフト作成をAIに移した</td></tr>
+          <tr><td>2月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>3月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>右端の「その月にしたこと」がこつです。AIを入れた、スタッフが増えた、メニューの値段を変えた、といった出来事を書いておくと、数字が動いた理由をあとから追えます。</p>
+
+    <h2>正しく計算するための3つの注意</h2>
+    <ul>
+      <li><strong>給与は「働いた月」に入れる。</strong>支払った月で入れると、月ごとのLがずれます。FooDXが日々の仕訳をAIで点検したときも、8月分の給与が別の月に計上されていたずれが見つかりました（<a href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">やってみた第1回</a>）。こうしたずれがあると、AとLの関係を正しく読めません。</li>
+      <li><strong>税抜きでそろえる。</strong>売上と費用で税込み・税抜きが混ざると、割合が数%ずれます。</li>
+      <li><strong>年払いは月にならす。</strong>年に一度払うAIやクラウドサービスの利用料をその月にまとめて入れると、Aがその月だけ跳ね上がります。</li>
+    </ul>
+
+    <h2>FooDXの見立て</h2>
+    <p>ここからは、FLRAの使い方についてのFooDXの見立てです。</p>
+    <ul>
+      <li><strong>Aは、これから増えていく数字です。</strong>生成AIを使う人は、12〜69歳で直近1か月に使った人が38%から60%（速報値）に増えました（ビデオリサーチ、2025年4〜6月と2026年4〜6月の比較）。お店の業務でも、予約、シフト、仕訳、口コミの返信と、AIが関わる場面は増えています。Aを「その他」に埋もれさせたままにしないことが、最初の一歩です。</li>
+      <li><strong>AIを入れる前に「外す作業」を決める。</strong>二重コストになりやすいのは、AIを入れただけで、どの作業を誰の手から外すかを決めていないときです。「シフトの初稿づくりを、月に何時間、店長の手から外す」のように、先に決めておきます。</li>
+      <li><strong>Lを下げること自体を目的にしない。</strong>AIに作業を任せて生まれた時間は、接客や育成、商品づくりなど、人にしかできない仕事に回すのが本来の形です。Lの割合が変わらなくても、売上や客単価が上がってL率が下がる形も、立派な「投資」です。</li>
+      <li><strong>集客の数字ともつなぐ。</strong>媒体費はFLRAの外の「その他」に入りますが、集客の成果は最後は来店と利益に表れます。集客を利益で測る考え方は、<a href="/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">集客を「来店と利益」で測る</a>で紹介しています。</li>
+    </ul>
+    <p>FooDXの代表は日商簿記2級をもち、会計の数字の入れ方（どの月に、どの科目で入れるか）から、FLRAの読み方までを一緒に点検しています。計算そのものはツールでできても、「この数字はどの月の、何の費用か」をそろえるところで、多くのお店がつまずくからです。</p>
+
+    <h2>まとめ</h2>
+    <p>FLRAは、食材費・人件費・家賃に、AIやシステムの利用料を足して店の数字を見る物差しです。合計の大きさだけでなく、Aが増えたときにLの割合が下がっているかを見ると、AIの費用が投資になっているか、二重コストになっているかがわかります。まずは計算ツールに、今月と3か月前の数字を入れてみてください。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>マネーフォワード クラウド「FLR比率が高いと何が問題？飲食店の適正値の目安や改善方法」（2026年4月1日更新） <a href="https://biz.moneyforward.com/restaurant/basic/2012/" target="_blank" rel="noopener">https://biz.moneyforward.com/restaurant/basic/2012/</a></li>
+      <li>ビデオリサーチ 生成AI利用率（北海道新聞） <a href="https://www.hokkaido-np.co.jp/article/1368394/" target="_blank" rel="noopener">https://www.hokkaido-np.co.jp/article/1368394/</a></li>
+    </ol>
+    <p class="note">生成AIの利用率は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。計算ツールの記入例は、使い方を示すための架空の数字です。この記事は2026年12月時点の情報をもとにしており、個別の税務・会計の判断ではありません。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">FLRAを出してみたけれど、どこから手をつけるか迷う。使っているサービスや人の配置を話すと、AIに移せる作業と、見直す費用をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-flra-calc&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-flra-calc&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/flr%E3%81%A8%E3%81%AF-%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E7%B5%8C%E5%96%B6%E6%8C%87%E6%A8%99%E3%81%ABai%E3%82%B3%E3%82%B9%E3%83%88a%E3%82%92%E8%B6%B3%E3%81%99flra%E3%81%AE%E6%8F%90%E8%A8%80">
+          <img src="/assets/lab/7198bd42cd90.jpg" alt="FLからFLRへ、そしてFLRAへ ── 飲食店の経営指標に「A」を足すとき" loading="lazy">
+          <span class="body"><span class="related-date">2026.09.10</span><span class="related-name">FLからFLRへ、そしてFLRAへ ── 飲食店の経営指標に「A」を足すとき</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">
+          <img src="/assets/lab/e3866b0c5e82.png" alt="集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.11</span><span class="related-name">集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E6%97%A5%E3%80%85%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/35a3c9d4efe9.png" alt="【やってみた】飲食店の日々の仕訳をClaudeに任せてみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】飲食店の日々の仕訳をClaudeに任せてみた</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-flra-calc&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-flra-calc&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  function num(id){var el=document.getElementById(id);if(!el)return 0;var t=(el.value||'').replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});var n=parseFloat(t);return isFinite(n)&&n>0?n:0;}
+  function pct(x){return (Math.round(x*10)/10).toFixed(1)+'%';}
+  function render(){
+    var S=num('fSales'),F=num('fF'),L=num('fL'),R=num('fR'),A=num('fA');
+    var owner=num('fOwnerH')*num('fOwnerW');var L2=L+owner;
+    var pS=num('pSales'),pL=num('pL'),pA=num('pA');
+    var res=document.getElementById('fRes'),bar=document.getElementById('fBar'),ver=document.getElementById('fVerdict');
+    if(!S){res.innerHTML='<tr><td colspan="3">売上を入れてください</td></tr>';bar.innerHTML='';ver.innerHTML='';return;}
+    var f=F/S*100,l=L2/S*100,r=R/S*100,a=A/S*100;
+    var pl=pS?(pL+owner)/pS*100:null,pa=pS?pA/pS*100:null;
+    var rows=[['F 食材費',f,null],['L 人件費'+(owner?'（店主の分を含む）':''),l,pl],['R 家賃',r,null],['A AI関連費',a,pa],['FL',f+l,null,1],['FLR',f+l+r,null,1],['FLRA',f+l+r+a,null,1],['その他の経費と利益',100-(f+l+r+a),null]];
+    res.innerHTML=rows.map(function(x){return '<tr'+(x[3]?' class="sum"':'')+'><td>'+x[0]+'</td><td>'+pct(x[1])+'</td><td>'+(x[2]===null?'―':pct(x[2]))+'</td></tr>';}).join('');
+    var parts=[[f,'#1A1A1A'],[l,'#BA7517'],[r,'#8A8A84'],[a,'#6D28D9']],tot=0;
+    bar.innerHTML=parts.map(function(p){var w=Math.max(0,Math.min(100-tot,p[0]));tot+=w;return '<span style="width:'+w+'%;background:'+p[1]+'"></span>';}).join('');
+    var msg='';
+    if(pl===null){msg='比べる月の売上を入れると、AとLの関係を判定します。';}
+    else{
+      var dA=a-pa,dL=l-pl,th=0.5;
+      var aUp=dA>=th,aDown=dA<=-th,lUp=dL>=th,lDown=dL<=-th;
+      var d='（A '+(dA>=0?'+':'')+dA.toFixed(1)+'ポイント、L '+(dL>=0?'+':'')+dL.toFixed(1)+'ポイント）';
+      if(aUp&&lDown)msg='<strong>投資</strong>'+d+'<br>Aが増えた分、Lの割合が下がっています。AIに移した作業の分、人の時間が別の仕事に回っている形です。';
+      else if(aUp)msg='<strong>二重コスト</strong>'+d+'<br>Aが増えたのに、Lの割合が下がっていません。AIに移したはずの作業が、まだ人の手に残っていないかを確かめてみてください。';
+      else if(lUp)msg='<strong>人件費の上昇</strong>'+d+'<br>Aは変わらず、Lの割合が上がっています。賃上げなどの影響を受けている形です。AIに移せる作業がないか、検討する余地があります。';
+      else msg='<strong>大きな変化なし</strong>'+d+'<br>AもLも大きくは動いていません。月ごとの動きを続けて見ていきましょう。';
+    }
+    ver.innerHTML=msg;
+  }
+  ['fSales','fF','fL','fR','fA','fOwnerH','fOwnerW','pSales','pL','pA'].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',render);el.addEventListener('blur',function(){var n=num(id);el.value=n?n.toLocaleString('ja-JP'):'';render();});}});
+  render();
+})();
+</script>
+</body>
+</html>
