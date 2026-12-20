@@ -1,0 +1,64 @@
+/* 飲食店ツールの説明ページ（/tools/*）*/
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.8;overflow-x:hidden;}
+.tp{max-width:1080px;margin:0 auto;padding:0 24px;}
+.tp-crumb{font-size:13px;color:#888;margin:28px 0 0;}
+.tp-crumb a{color:#888;text-decoration:none;}
+.tp-crumb a:hover{color:#1A1A1A;}
+.tp-hero{padding:28px 0 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;}
+.tp-cat{display:inline-block;font-size:13px;font-weight:700;color:#BA7517;margin:0 0 10px;}
+.tp-hero h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-0.02em;margin:0 0 16px;}
+.tp-lead{font-size:17px;line-height:1.9;color:#444;margin:0 0 24px;}
+.tp-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;}
+.tp-btn.pri{background:#FFE100;color:#1A1A1A;}
+.tp-btn.pri:hover{background:#ffea4d;}
+.tp-btn.sec{background:#fff;color:#1A1A1A;border:1px solid #DDD;}
+.tp-btn.sec:hover{border-color:#1A1A1A;}
+.tp-note{font-size:13px;color:#777;margin:12px 0 0;}
+.tp-card{background:#fff;border:1px solid #E8E8E2;border-radius:22px;padding:26px 28px;}
+.tp-price{display:grid;gap:10px;}
+.tp-price .k{font-size:13px;color:#777;}
+.tp-price .v{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:800;font-size:40px;line-height:1.1;}
+.tp-price .v small{font-size:15px;font-weight:700;margin-left:4px;font-family:'Noto Sans JP',sans-serif;}
+.tp-price .sub{font-size:14px;color:#555;line-height:1.8;}
+.tp-price table{width:100%;border-collapse:collapse;font-size:14px;}
+.tp-price td{padding:8px 0;border-top:1px solid #F0F0EA;}
+.tp-price td:last-child{text-align:right;font-weight:700;font-family:'Inter','Noto Sans JP',sans-serif;}
+.tp-sec{padding:48px 0;border-top:1px solid #ECECE6;}
+.tp-sec h2{font-weight:900;font-size:clamp(24px,3.2vw,32px);letter-spacing:-0.01em;margin:0 0 24px;}
+.tp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.tp-grid .tp-card h3{font-size:17px;margin:0 0 8px;line-height:1.5;}
+.tp-grid .tp-card p{margin:0;font-size:15px;color:#444;line-height:1.85;}
+.tp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;}
+.tp-steps li{counter-increment:s;background:#fff;border:1px solid #E8E8E2;border-radius:22px;padding:24px 26px;}
+.tp-steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:#1A1A1A;color:#FFE100;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;margin-bottom:12px;}
+.tp-steps b{display:block;font-size:17px;margin-bottom:6px;}
+.tp-steps span{display:block;font-size:15px;color:#444;line-height:1.85;}
+.tp-faq{display:grid;gap:10px;}
+.tp-faq details{background:#fff;border:1px solid #E8E8E2;border-radius:16px;padding:0 22px;}
+.tp-faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px;}
+.tp-faq summary::-webkit-details-marker{display:none;}
+.tp-faq summary::after{content:"+";font-family:'Inter',sans-serif;font-size:22px;line-height:1;color:#888;}
+.tp-faq details[open] summary::after{content:"−";}
+.tp-faq p{margin:0 0 18px;font-size:15px;color:#444;line-height:1.9;}
+.tp-end{margin:16px 0 64px;background:#1A1A1A;color:#fff;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.tp-end h2{margin:0;font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.5;}
+.tp-end p{margin:6px 0 0;color:#BBB;font-size:14px;}
+.tp-end .tp-btn.sec{background:transparent;color:#fff;border-color:#555;}
+.tp-end .tp-btn.sec:hover{border-color:#fff;}
+.tp-rel{display:flex;gap:10px;flex-wrap:wrap;}
+.tp-rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid #DDD;color:#1A1A1A;text-decoration:none;font-weight:700;font-size:14px;}
+.tp-rel a:hover{border-color:#1A1A1A;}
+@media (max-width:860px){
+  .tp-hero{grid-template-columns:1fr;gap:24px;padding-bottom:32px;}
+  .tp-grid,.tp-steps{grid-template-columns:1fr;}
+}
+@media (max-width:600px){
+  .tp{padding:0 18px;}
+  .tp-lead{font-size:16px;}
+  .tp-btn{width:100%;}
+  .tp-end{padding:28px 22px;}
+  .tp-sec{padding:40px 0;}
+}

@@ -74,6 +74,36 @@
       "source": "/pricing",
       "destination": "/pricing/",
       "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/pricing/",
+      "permanent": false
+    },
+    {
+      "source": "/tools/",
+      "destination": "/pricing/",
+      "permanent": false
+    },
+    {
+      "source": "/tools/google-review-reply",
+      "destination": "/tools/google-review-reply/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/shift",
+      "destination": "/tools/shift/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/evaluation-interview",
+      "destination": "/tools/evaluation-interview/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/flra",
+      "destination": "/tools/flra/",
+      "permanent": true
     }
   ],
   "rewrites": [

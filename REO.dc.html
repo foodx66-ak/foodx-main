@@ -72,27 +72,74 @@ body{margin:0;}
   <div class="fx-header-in">
     <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
     <nav class="fx-nav" aria-label="メインメニュー">
-      <a href="/#how">しくみ</a>
-      <a href="/#tools">飲食店ツール</a>
+      <details class="fx-tools">
+        <summary>ツール<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="fx-mega"><div class="fx-mega-in">
+          <div class="fx-mega-grid">
+          <div class="fx-mega-col"><p class="fx-mega-h">集客・口コミ</p>
+            <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM7 8h10M7 12h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">人・シフト</p>
+            <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+            <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">売上・数字</p>
+            <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">お金・支払い</p>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">仕入・メニュー</p>
+            <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+            <a class="fx-mi" href="/contact"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">衛生・記録</p>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">HACCPの記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></span>
+          </div>
+          </div>
+          <div class="fx-mega-foot">
+            <a href="/pricing/">すべてのツールと料金を見る →</a>
+            <a href="/kabeuchi/">どれを使うか、AIに相談する（無料） →</a>
+            <span>「準備中」は、使えるようになった時点でお知らせします</span>
+          </div>
+        </div></div>
+      </details>
       <a href="/pricing/">料金</a>
+      <a href="/pricing/#plans">伴走プラン</a>
       <a href="/lab/">Lab</a>
-      <a href="/kabeuchi/">AIに相談</a>
-      <a href="/about">会社概要</a>
-      <a href="/contact">お問い合わせ</a>
     </nav>
     <div class="fx-actions">
       <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
-      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=reo_header">無料で始める</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=reo_header">無料ではじめる</a>
       <details class="fx-menu">
         <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="fx-drawer">
-          <a href="/#how">しくみ</a>
-          <a href="/#tools">飲食店ツール</a>
+          <details class="fx-drawer-tools" open>
+            <summary>ツール<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="fx-drawer-list">
+              <p class="fx-mega-h">集客・口コミ</p>
+              <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+              <p class="fx-mega-h">人・シフト</p>
+              <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+              <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+              <p class="fx-mega-h">売上・数字</p>
+              <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+              <p class="fx-mega-h">お金・支払い</p>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+              <p class="fx-mega-h">仕入・メニュー</p>
+              <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+              <a class="fx-mi" href="/contact"><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+              <p class="fx-mega-h">衛生・記録</p>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">HACCPの記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></span>
+            </div>
+          </details>
           <a href="/pricing/">料金</a>
+          <a href="/pricing/#plans">伴走プラン</a>
           <a href="/lab/">Lab</a>
-          <a href="/kabeuchi/">AIに相談</a>
-          <a href="/about">会社概要</a>
-          <a href="/contact">お問い合わせ</a>
           <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
         </div>
       </details>
@@ -213,19 +260,55 @@ body{margin:0;}
   <!-- fx:footer -->
 <div class="fx-footer" role="contentinfo">
   <div class="fx-footer-in">
-    <div class="fx-footer-top">
-      <div class="fx-footer-brand">
-        <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
-        <p>飲食店の経営の相方。相談は無料、飲食店ツールは使った分だけ。</p>
-        <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=reo_footer">無料で始める</a>
-      </div>
-      <div class="fx-footer-cols">
+    <div class="fx-footer-grid">
         <div>
-          <p class="fx-footer-h">AIkata</p>
+          <p class="fx-footer-h">集客・口コミ</p>
           <ul>
-            <li><a href="/#how">しくみ</a></li>
-            <li><a href="/#tools">飲食店ツール</a></li>
+            <li><a href="/tools/google-review-reply/">Googleマップ クチコミ返信</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">人・シフト</p>
+          <ul>
+            <li><a href="/tools/shift/">シフト</a></li>
+            <li><a href="/tools/evaluation-interview/">評価面談シート</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">売上・数字</p>
+          <ul>
+            <li><a href="/tools/flra/">FLRAチェック</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">お金・支払い</p>
+          <ul>
+            <li><span class="fx-soon">資金繰り表（準備中）</span></li>
+            <li><span class="fx-soon">家賃・固定費の支払予定（準備中）</span></li>
+            <li><span class="fx-soon">光熱費の記録（準備中）</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">仕入・メニュー</p>
+          <ul>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+            <li><a href="/contact">発注・在庫係</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">衛生・記録</p>
+          <ul>
+            <li><span class="fx-soon">HACCPの記録（準備中）</span></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-grid fx-footer-grid2">
+        <div>
+          <p class="fx-footer-h">はじめる</p>
+          <ul>
             <li><a href="/pricing/">料金</a></li>
+            <li><a href="/pricing/#plans">伴走プラン</a></li>
+            <li><a href="https://app.foodx.co.jp/signup?from=reo_footer">無料ではじめる</a></li>
             <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
           </ul>
         </div>
@@ -234,6 +317,12 @@ body{margin:0;}
           <ul>
             <li><a href="/lab/">Lab（提言・実践知）</a></li>
             <li><a href="/kabeuchi/">AIに相談</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
             <li><a href="/contact">お問い合わせ</a></li>
           </ul>
         </div>
@@ -242,21 +331,21 @@ body{margin:0;}
           <ul>
             <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
             <li><a href="/reo">予約体験最適化（REO）</a></li>
-            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
           </ul>
         </div>
         <div>
-          <p class="fx-footer-h">会社</p>
+          <p class="fx-footer-h">規約・ポリシー</p>
           <ul>
-            <li><a href="/about">会社概要</a></li>
             <li><a href="/terms">利用規約</a></li>
             <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
             <li><a href="/privacy/">プライバシーポリシー</a></li>
           </ul>
         </div>
-      </div>
     </div>
-    <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
+    <div class="fx-footer-bottom">
+      <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+      <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
+    </div>
   </div>
 </div>
 <!-- /fx:footer -->

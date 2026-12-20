@@ -45,12 +45,17 @@ function kindOf(rel) {
     terms: ["terms", null],
     tokushoho: ["tokushoho", null],
   };
+  if (top === "tools") {
+    const slug = rel.split(sep)[1];
+    return slug && slug !== "index.html" ? [`tool_${slug.replace(/\W+/g, "_")}`, `/tools/${slug}/`] : ["tools", null];
+  }
   return map[top] ?? [top.replace(/\W+/g, "_").toLowerCase(), null];
 }
 
 function build(part, from, current) {
   let s = part.replaceAll("{{from}}", from);
-  if (current) s = s.replaceAll(`<a href="${current}">`, `<a href="${current}" aria-current="page">`);
+  if (current) s = s.replaceAll(`href="${current}"`, `href="${current}" aria-current="page"`);
+  if (current && current.startsWith("/tools/")) s = s.replace('<details class="fx-tools">', '<details class="fx-tools is-current">');
   return s;
 }
 
