@@ -40,21 +40,43 @@
   .policy th{border-bottom:none;}
 }
 </style>
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a href="/" class="brand"><img src="/assets/foodx-logo.png" alt="FooDX"><span>つくる・食する人々に共通の笑顔を</span></a>
-    <nav>
-      <a href="/">AIkata</a>
-      <a href="/google-profile">集客支援</a>
-      <a href="/reo">REO</a>
-      <a href="/grease-ozonizer">グリストラップ</a>
+<!-- fx:header -->
+<div class="fx-header" role="banner">
+  <div class="fx-header-in">
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <nav class="fx-nav" aria-label="メインメニュー">
+      <a href="/#how">しくみ</a>
+      <a href="/#tools">飲食店ツール</a>
+      <a href="/pricing/">料金</a>
       <a href="/lab/">Lab</a>
+      <a href="/kabeuchi/">AIに相談</a>
       <a href="/about">会社概要</a>
+      <a href="/contact">お問い合わせ</a>
     </nav>
+    <div class="fx-actions">
+      <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=tokushoho_header">無料で始める</a>
+      <details class="fx-menu">
+        <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="fx-drawer">
+          <a href="/#how">しくみ</a>
+          <a href="/#tools">飲食店ツール</a>
+          <a href="/pricing/">料金</a>
+          <a href="/lab/">Lab</a>
+          <a href="/kabeuchi/">AIに相談</a>
+          <a href="/about">会社概要</a>
+          <a href="/contact">お問い合わせ</a>
+          <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
+        </div>
+      </details>
+    </div>
   </div>
-</header>
+</div>
+<!-- /fx:header -->
 
 <main class="policy">
   <h1>特定商取引法に基づく表記</h1>
@@ -65,29 +87,56 @@
   <p class="meta">最終更新日：2026年12月20日</p>
 </main>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="fcols">
-      <div class="fabout"><img src="/assets/foodx-logo-white.png" alt="FooDX"><p>食業界のAX推進支援カンパニー。</p></div>
-      <div><ul>
-        <li><a href="/">AIkata</a></li>
-        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
-        <li><a href="/reo">予約体験最適化（REO）</a></li>
-        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
-      </ul></div>
-      <div><ul>
-        <li><a href="/lab/">Lab</a></li>
-        <li><a href="/about">会社概要</a></li>
-        <li><a href="/contact">お問い合わせ</a></li>
-        <li><a href="/privacy/">プライバシーポリシー</a></li>
-        <li><a href="/pricing/">料金</a></li>
-        <li><a href="/terms">利用規約</a></li>
-        <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
-      </ul></div>
+<!-- fx:footer -->
+<div class="fx-footer" role="contentinfo">
+  <div class="fx-footer-in">
+    <div class="fx-footer-top">
+      <div class="fx-footer-brand">
+        <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+        <p>飲食店の経営の相方。相談は無料、飲食店ツールは使った分だけ。</p>
+        <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=tokushoho_footer">無料で始める</a>
+      </div>
+      <div class="fx-footer-cols">
+        <div>
+          <p class="fx-footer-h">AIkata</p>
+          <ul>
+            <li><a href="/#how">しくみ</a></li>
+            <li><a href="/#tools">飲食店ツール</a></li>
+            <li><a href="/pricing/">料金</a></li>
+            <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">読む・相談する</p>
+          <ul>
+            <li><a href="/lab/">Lab（提言・実践知）</a></li>
+            <li><a href="/kabeuchi/">AIに相談</a></li>
+            <li><a href="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">そのほかのサービス</p>
+          <ul>
+            <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+            <li><a href="/reo">予約体験最適化（REO）</a></li>
+            <li><a href="/grease-ozonizer">グリストラップ清掃自動化装置</a></li>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
+            <li><a href="/terms">利用規約</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <p class="copy">運営サイト：<a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener" style="color:#aaa;text-decoration:underline;text-underline-offset:3px;">仕入レイティング</a>（飲食店のための仕入れ先比較）</p>
-    <p class="copy" style="margin-top:8px;">©FooDX, LLC. All Rights Reserved.</p>
+    <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
   </div>
-</footer>
+</div>
+<!-- /fx:footer -->
 </body>
 </html>

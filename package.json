@@ -8,7 +8,8 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test lib/kabeuchi/*.test.js automation/kabeuchi/news-format.test.mjs"
+    "test": "node --test lib/kabeuchi/*.test.js automation/kabeuchi/news-format.test.mjs",
+    "chrome": "node scripts/chrome.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",

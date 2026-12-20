@@ -21,7 +21,7 @@ Next.js 等へ移植する際の「見た目・コピー・構成・配色の正
 | `diagnosis-themes.js` | 診断のテーマ定義（20件・**暫定**） | — |
 | `assets/` | ロゴ画像（透過版／白文字版） | — |
 
-全ページ共通：ヘッダー／フッターで相互リンク。基調色 `#FFE100`、ダーク `#1A1A1A`、フォントは Noto Sans JP + Inter。
+全ページ共通：ヘッダー／フッターは `partials/` が正解で、`npm run chrome` で全ページに流し込む（2026-12〜。詳しくは claude/blog/00-記事デプロイ手順.md）。基調色 `#FFE100`、ダーク `#1A1A1A`、フォントは Noto Sans JP + Inter。
 
 ---
 

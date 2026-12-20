@@ -101,45 +101,43 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
 @media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
 </style>
 <link rel="stylesheet" href="/assets/lab-cta.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
 </head>
 <body>
-<!-- ===== UTILITY BAR ===== -->
-<div style="background:#1A1A1A;color:#cfcfcf;">
-  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
-    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
-    <nav style="display:flex;align-items:center;gap:22px;">
-      <div class="util-drop" tabindex="0" style="outline:none;">
-        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
-        <div class="util-drop-menu">
-          <a href="/google-profile">集客支援</a>
-          <a href="/reo">予約体験最適化（REO）</a>
-          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
-        </div>
-      </div>
-      <a href="/lab/" class="util-link current">Lab</a>
-      <a href="/about" class="util-link">会社概要</a>
-      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
-      <a href="/contact" class="util-link">お問い合わせ</a>
+<!-- fx:header -->
+<div class="fx-header" role="banner">
+  <div class="fx-header-in">
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <nav class="fx-nav" aria-label="メインメニュー">
+      <a href="/#how">しくみ</a>
+      <a href="/#tools">飲食店ツール</a>
+      <a href="/pricing/">料金</a>
+      <a href="/lab/" aria-current="page">Lab</a>
+      <a href="/kabeuchi/">AIに相談</a>
+      <a href="/about">会社概要</a>
+      <a href="/contact">お問い合わせ</a>
     </nav>
+    <div class="fx-actions">
+      <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=lab_header">無料で始める</a>
+      <details class="fx-menu">
+        <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="fx-drawer">
+          <a href="/#how">しくみ</a>
+          <a href="/#tools">飲食店ツール</a>
+          <a href="/pricing/">料金</a>
+          <a href="/lab/" aria-current="page">Lab</a>
+          <a href="/kabeuchi/">AIに相談</a>
+          <a href="/about">会社概要</a>
+          <a href="/contact">お問い合わせ</a>
+          <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
-<header class="site">
-  <div class="wrap">
-    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
-      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
-      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
-    </a>
-    <nav>
-      <a href="/#problems">課題</a>
-      <a href="/#features">対応領域</a>
-      <a href="/#process">導入の流れ</a>
-      <a href="/#pricing">料金</a>
-      <a href="/contact">お問い合わせ</a>
-      <a href="/#diagnosis">無料診断</a>
-      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
-    </nav>
-  </div>
-</header>
+<!-- /fx:header -->
 <main class="wrap">
   <article class="article">
     <h1>AIの次に客が見る場所 ──「確かめても崩れない店」の条件</h1>
@@ -317,25 +315,56 @@ table.check td:first-child{text-align:center;width:3em;font-size:18px;}
   </article>
 
 </main>
-<footer class="site">
-  <div class="wrap">
-    <div class="fcols">
-      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
-      <div><ul>
-        <li><a href="/">AIkata（経営OS）</a></li>
-        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
-        <li><a href="/reo">予約体験最適化（REO）</a></li>
-        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
-      </ul></div>
-      <div><ul>
-        <li><a href="/kabeuchi/">AIに相談</a></li>
-        <li><a href="/lab/">Lab</a></li>
-        <li><a href="/about">会社概要</a></li>
-        <li><a href="/contact">お問い合わせ</a></li>
-      </ul></div>
+<!-- fx:footer -->
+<div class="fx-footer" role="contentinfo">
+  <div class="fx-footer-in">
+    <div class="fx-footer-top">
+      <div class="fx-footer-brand">
+        <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+        <p>飲食店の経営の相方。相談は無料、飲食店ツールは使った分だけ。</p>
+        <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=lab_footer">無料で始める</a>
+      </div>
+      <div class="fx-footer-cols">
+        <div>
+          <p class="fx-footer-h">AIkata</p>
+          <ul>
+            <li><a href="/#how">しくみ</a></li>
+            <li><a href="/#tools">飲食店ツール</a></li>
+            <li><a href="/pricing/">料金</a></li>
+            <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">読む・相談する</p>
+          <ul>
+            <li><a href="/lab/" aria-current="page">Lab（提言・実践知）</a></li>
+            <li><a href="/kabeuchi/">AIに相談</a></li>
+            <li><a href="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">そのほかのサービス</p>
+          <ul>
+            <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+            <li><a href="/reo">予約体験最適化（REO）</a></li>
+            <li><a href="/grease-ozonizer">グリストラップ清掃自動化装置</a></li>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
+            <li><a href="/terms">利用規約</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+    <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
   </div>
-</footer>
+</div>
+<!-- /fx:footer -->
 </body>
 </html>
