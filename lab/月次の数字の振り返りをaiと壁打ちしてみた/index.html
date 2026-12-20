@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>【やってみた】第5回 月次の数字の振り返りを、AIと壁打ちしてみた</title>
+<meta name="description" content="月末に締めた数字を、AIとの壁打ちで振り返りました。FLRAの4つの比率と増減を渡し、答えではなく「確かめるべき問い」を出してもらって、次の一手を1つ決めるまで。そのまま使える質問の型つきです。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/%E6%9C%88%E6%AC%A1%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%AE%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E3%82%92ai%E3%81%A8%E5%A3%81%E6%89%93%E3%81%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="【やってみた】第5回 月次の数字の振り返りを、AIと壁打ちしてみた">
+<meta property="og:description" content="月末に締めた数字を、AIとの壁打ちで振り返りました。FLRAの4つの比率と増減を渡し、答えではなく「確かめるべき問い」を出してもらって、次の一手を1つ決めるまで。そのまま使える質問の型つきです。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/%E6%9C%88%E6%AC%A1%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%AE%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E3%82%92ai%E3%81%A8%E5%A3%81%E6%89%93%E3%81%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/16ee32d56d28.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "【やってみた】第5回 月次の数字の振り返りを、AIと壁打ちしてみた", "description": "月末に締めた数字を、AIとの壁打ちで振り返りました。FLRAの4つの比率と増減を渡し、答えではなく「確かめるべき問い」を出してもらって、次の一手を1つ決めるまで。そのまま使える質問の型つきです。", "image": "https://www.foodx.co.jp/assets/lab/16ee32d56d28.png", "datePublished": "2027-01-08", "dateModified": "2027-01-08", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/%E6%9C%88%E6%AC%A1%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%AE%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E3%82%92ai%E3%81%A8%E5%A3%81%E6%89%93%E3%81%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+.todo{background:#FFF3B0;border:2px dashed #E0B800;border-radius:8px;padding:6px 10px;}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>【やってみた】第5回 月次の数字の振り返りを、AIと壁打ちしてみた</h1>
+    <div class="meta">公開日：2027年1月8日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/16ee32d56d28.png" alt="【やってみた】第5回 月次の数字の振り返りを、AIと壁打ちしてみた">
+    <p class="todo">【下書き】黄色の枠は、鈴木さんへの聞き取りのあとで書き換える箇所です。公開前にすべて消します。</p>
+    <p>月末に数字を締めても、その数字をじっくり見返す時間はなかなか取れません。売上が上がったのか下がったのかはわかっても、「なぜそうなったか」「来月は何を変えるか」まで考える前に、次の月が始まってしまいます。</p>
+    <p class="todo">【聞き取り】これまでの月次の振り返りのやり方（誰と、どれくらいの時間で、何が負担だったか）を、鈴木さんの言葉で2〜3文。</p>
+    <p>そこで今回は、月次の数字の振り返りを、AI（Claude）と壁打ちしながらやってみました。「やってみた」シリーズの第5回です。数字そのものを計算させるのではなく、数字を見ながら問いを出してもらい、次の一手を決めるところまでを一緒に進めています。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>見たのは、FLRA（食材費・人件費・家賃・AIの費用）の4つの比率と、その前の月からの増減です。記事では金額は出さず、比率と増減の向きで書きます。</li>
+        <li class="todo">【聞き取り】壁打ちで出てきた問い・気づきの中で、いちばん大きかったもの（1文）。</li>
+        <li class="todo">【聞き取り】それを受けて決めた次の一手（1文）。</li>
+      </ol>
+    </div>
+
+    <h2>やったこと</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>振り返った月</td><td class="todo">【聞き取り】○年○月分</td></tr>
+          <tr><td>対象</td><td class="todo">【聞き取り】FooDX自社／串焼き店（店名は伏せる）のどちらか</td></tr>
+          <tr><td>渡した数字</td><td class="todo">【聞き取り】会計ソフトの月次推移から、売上・食材費・人件費・家賃・AIの費用を比率にして渡した、など</td></tr>
+          <tr><td>使ったツール</td><td>Claude</td></tr>
+          <tr><td>かかった時間</td><td class="todo">【聞き取り】○分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>FLRAは、飲食店の経営指標として使われてきたFLR（食材費・人件費・家賃）に、AIの費用（A）を足したFooDXの提言です。考え方は<a href="/lab/flr%E3%81%A8%E3%81%AF-%E9%A3%B2%E9%A3%9F%E5%BA%97%E3%81%AE%E7%B5%8C%E5%96%B6%E6%8C%87%E6%A8%99%E3%81%ABai%E3%82%B3%E3%82%B9%E3%83%88a%E3%82%92%E8%B6%B3%E3%81%99flra%E3%81%AE%E6%8F%90%E8%A8%80">FLからFLRへ、そしてFLRAへ</a>、自店の数字での計算は<a href="/lab/flra%E3%82%92%E8%87%AA%E5%BA%97%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">FLRAを自店の数字で計算してみる</a>で紹介しています。</p>
+
+    <h2>壁打ちの進め方</h2>
+    <p>AIに最初から「分析して」と頼むと、一般論の指摘が並びがちです。今回は、次の順で進めました。</p>
+    <ol>
+      <li>数字を渡す前に、店の状況（業態、席数の規模感、その月にあった出来事）を短く伝える</li>
+      <li>4つの比率と、前の月・前の年の同じ月からの増減を渡す</li>
+      <li>「答え」ではなく「確かめるべき問い」を出してもらう</li>
+      <li>問いのうち、店で確かめられるものを選び、事実を足して返す</li>
+      <li>最後に、来月やることを1つだけ決める</li>
+    </ol>
+    <p class="todo">【聞き取り】実際の進め方がこの順と違ったところがあれば、そのとおりに直します。</p>
+
+    <h2>実際のやり取り（言い換え）</h2>
+    <p class="todo">【聞き取り】Claudeが出した問いの例を2〜3個と、それに鈴木さんがどう答えたか。金額・店が特定される情報は言い換えます。</p>
+
+    <h2>わかったこと</h2>
+    <p class="todo">【聞き取り】自分だけでは出なかった問い・気づきは何だったか。数字を見る時間はどう変わったか。</p>
+    <p class="todo">【聞き取り】人に頼むときとの違い（例：営業後の夜でも、言い方を気にせず何度でも聞き直せた、など）。あれば1〜2文。</p>
+
+    <h2>決めた次の一手と、その確かめ方</h2>
+    <p class="todo">【聞き取り】来月やることを1つ。それを翌月のどの数字で確かめるか。</p>
+
+    <h2>任せなかったこと</h2>
+    <ul>
+      <li>数字が正しいかどうかの確認。会計の数字を締めて確かめたのは、日商簿記2級をもつ私です。AIに渡したのは、確かめたあとの数字です。</li>
+      <li>次の一手を決めること。AIは問いと選択肢を出しますが、どれをやるかは店が決めます。</li>
+      <li>税務の判断。Claudeは税理士ではありません。税金にかかわる判断は、税理士に確認します。</li>
+    </ul>
+
+    <h2>飲食店がまねするなら：壁打ちの質問の型</h2>
+    <p>次の5つの問いを、数字と一緒にAIに渡してみてください。金額を出したくない場合は、売上を100としたときの比率で渡しても、壁打ちはできます。</p>
+    <pre class="code">あなたは飲食店の経営の壁打ち相手です。答えを決めつけず、
+店が確かめるべき問いを出してください。
+
+【店の状況】（業態、席数の規模、今月あった出来事を2〜3行で）
+【今月の数字】売上を100としたとき、食材費○、人件費○、家賃○、AIの費用○
+【前の月・前の年の同じ月】（同じ形で）
+
+1. 前の月と比べて、いちばん大きく動いた比率はどれですか。
+2. その動きの理由として考えられることを3つ挙げてください。
+3. そのうち、店の記録（予約台帳、シフト、仕入れの伝票）で確かめられるのはどれですか。
+4. 来月、1つだけ変えるとしたら、何を変えると効果を確かめやすいですか。
+5. その効果は、来月のどの数字を見れば確かめられますか。</pre>
+    <p>ポイントは、最後に「1つだけ」決めることです。気づきがたくさん出ても、全部はできません。1つに絞ると、翌月にその効果を数字で確かめられます。</p>
+
+    <h2>まとめ</h2>
+    <p class="todo">【聞き取り後に仕上げ】月次の振り返りを、AIとの壁打ちで「数字を見る時間」から「次の一手を決める時間」に変えられたか。2〜3文で。</p>
+    <p>FooDXは、集客と経営の数字をつなげて、来店と利益で確かめることに伴走しています。月次の数字の見方に迷ったら、まずはAIとの壁打ちから試してみてください。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">月次の数字のどこから見ればよいか。いまの数字の締め方や、気になっている比率を話すと、振り返りの進め方をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-monthly-review&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-monthly-review&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/flra%E3%82%92%E8%87%AA%E5%BA%97%E3%81%AE%E6%95%B0%E5%AD%97%E3%81%A7%E8%A8%88%E7%AE%97%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B">
+          <img src="/assets/lab/8a201bf6e5d6.png" alt="FLRAを自店の数字で計算してみる（計算ツールつき）" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.21</span><span class="related-name">FLRAを自店の数字で計算してみる（計算ツールつき）</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E6%B1%BA%E7%AE%97%E3%81%BE%E3%81%A7%E3%81%AE%E4%BB%95%E8%A8%B3%E3%82%92claude%E3%81%AB%E4%BB%BB%E3%81%9B%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/9a8c6676388c.png" alt="【やってみた】第2回 決算までの仕訳が3週間→3時間に。小さな会社の決算をClaudeに任せてみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.11.24</span><span class="related-name">【やってみた】第2回 決算までの仕訳が3週間→3時間に。小さな会社の決算をClaudeに任せてみた</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">
+          <img src="/assets/lab/e3866b0c5e82.png" alt="集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.11</span><span class="related-name">集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-monthly-review&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-monthly-review&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
