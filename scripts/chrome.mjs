@@ -15,7 +15,7 @@ const header = readFileSync(join(ROOT, "partials/header.html"), "utf8").trim();
 const footer = readFileSync(join(ROOT, "partials/footer.html"), "utf8").trim();
 
 // 流し込まないもの（埋め込み用の部品・下書き・開発用）
-const SKIP = new Set(["AIkataDiagnosis.dc.html"]);
+const SKIP = new Set(["AIkataDiagnosis.dc.html", "GreaseOzonizer.dc.html"]); // グリストラップは2026-12に終了（トップへ転送）
 const SKIP_DIRS = new Set([".git", "node_modules", "partials", "scripts", "api", "lib", "automation", "assets", "uploads", "claude", ".vercel"]);
 
 function pages(dir = ROOT) {
@@ -38,7 +38,6 @@ function kindOf(rel) {
     "Contact.dc.html": ["contact", "/contact"],
     "GoogleProfile.dc.html": ["google_profile", null],
     "REO.dc.html": ["reo", null],
-    "GreaseOzonizer.dc.html": ["grease", null],
     lab: ["lab", "/lab/"],
     kabeuchi: ["kabeuchi", "/kabeuchi/"],
     pricing: ["pricing", "/pricing/"],
