@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>メニューと価格を画像だけで載せていませんか ── AIが読める載せ方</title>
+<meta name="description" content="AIはメニューの画像を読めるのか。架空のメニュー12品で実測すると、画像を直接渡せば4種類とも全品を読めた一方、画像だけのページを文字として読むと0品でした。実測の結果と、AIが読める載せ方の5つの手順をまとめました。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%A8%E4%BE%A1%E6%A0%BC%E3%82%92%E7%94%BB%E5%83%8F%E3%81%A0%E3%81%91%E3%81%A7%E8%BC%89%E3%81%9B%E3%81%A6%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="メニューと価格を画像だけで載せていませんか ── AIが読める載せ方">
+<meta property="og:description" content="AIはメニューの画像を読めるのか。架空のメニュー12品で実測すると、画像を直接渡せば4種類とも全品を読めた一方、画像だけのページを文字として読むと0品でした。実測の結果と、AIが読める載せ方の5つの手順をまとめました。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%A8%E4%BE%A1%E6%A0%BC%E3%82%92%E7%94%BB%E5%83%8F%E3%81%A0%E3%81%91%E3%81%A7%E8%BC%89%E3%81%9B%E3%81%A6%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/0bd2d3f7dabc.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "メニューと価格を画像だけで載せていませんか ── AIが読める載せ方", "description": "AIはメニューの画像を読めるのか。架空のメニュー12品で実測すると、画像を直接渡せば4種類とも全品を読めた一方、画像だけのページを文字として読むと0品でした。実測の結果と、AIが読める載せ方の5つの手順をまとめました。", "image": "https://www.foodx.co.jp/assets/lab/0bd2d3f7dabc.png", "datePublished": "2027-01-06", "dateModified": "2027-01-06", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC%E3%81%A8%E4%BE%A1%E6%A0%BC%E3%82%92%E7%94%BB%E5%83%8F%E3%81%A0%E3%81%91%E3%81%A7%E8%BC%89%E3%81%9B%E3%81%A6%E3%81%84%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+</head>
+<body>
+<!-- ===== UTILITY BAR ===== -->
+<div style="background:#1A1A1A;color:#cfcfcf;">
+  <div class="util-bar-inner" style="max-width:1180px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;justify-content:space-between;">
+    <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:0.02em;">運営：<a href="/about" style="color:var(--accent,#FFE100);font-weight:700;text-decoration:none;">FooDX, LLC.</a><span style="color:#666;">（フーディックス合同会社）</span></span>
+    <nav style="display:flex;align-items:center;gap:22px;">
+      <div class="util-drop" tabindex="0" style="outline:none;">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#e5e5e5;cursor:pointer;">その他のサービス<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+        <div class="util-drop-menu">
+          <a href="/google-profile">集客支援</a>
+          <a href="/reo">予約体験最適化（REO）</a>
+          <a href="/grease-ozonizer">グリストラップ清掃自動化装置</a>
+        </div>
+      </div>
+      <a href="/lab/" class="util-link current">Lab</a>
+      <a href="/about" class="util-link">会社概要</a>
+      <a href="/kabeuchi/" class="util-link util-ai">AIに相談</a>
+      <a href="/contact" class="util-link">お問い合わせ</a>
+    </nav>
+  </div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a href="/" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#1A1A1A;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--accent,#FFE100);border-radius:999px;font-family:'Inter',sans-serif;font-weight:700;font-size:12px;color:#1A1A1A;">AI</span>
+      <span style="font-weight:900;font-size:22px;letter-spacing:-0.02em;">AIkata</span>
+    </a>
+    <nav>
+      <a href="/#problems">課題</a>
+      <a href="/#features">対応領域</a>
+      <a href="/#process">導入の流れ</a>
+      <a href="/#pricing">料金</a>
+      <a href="/contact">お問い合わせ</a>
+      <a href="/#diagnosis">無料診断</a>
+      <a class="cta-nav" href="/kabeuchi/">AIに相談</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>メニューと価格を画像だけで載せていませんか ── AIが読める載せ方</h1>
+    <div class="meta">公開日：2027年1月6日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/0bd2d3f7dabc.png" alt="メニューと価格を画像だけで載せていませんか ── AIが読める載せ方">
+    <p>公式サイトのメニューを、写真やデザインした画像だけで載せているお店は多いと思います。見た目はきれいで、作るのも手軽です。では、AIはその画像を読めるのでしょうか。「AIは画像の中の文字を読めない」と言われることもありますが、本当にそうなのか。FooDXで、架空のメニューを使って実測しました。</p>
+    <p>結果から言うと、画像そのものを渡せば、AIはほぼ正確に読めました。差がついたのは、ページを「文字として」読む仕組みのほうです。この記事では、実測の方法と結果、そこからわかる「AIが読める載せ方」を整理します。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>メニュー画像4種類（活字・黒板風・斜めに撮った紙・縦書きの漢数字）をAIに直接渡すと、4種類とも12品すべての品名と価格を読めました。</li>
+        <li>一方、ページを文字として取り出すと、画像だけのページからは12品のうち0品しか取り出せませんでした。文字で載せたページは12品すべてです。</li>
+        <li>差は「AIが読めるか」ではなく「画像を見に行くか」です。文字でも載せておけば、読まれるかどうかをAIの仕組みに任せずに済みます。</li>
+      </ol>
+    </div>
+
+    <h2>なぜメニューと価格が大事なのか</h2>
+    <p>AIに店を聞く人は、「3,000円くらいで」「一人でも入りやすい」のように、予算や料理の条件を文章で伝えます。AIが候補を挙げるとき、価格や料理名が読み取れない店は、条件に合うかどうかを判断する材料が足りません。</p>
+    <p>AIが挙げた店を、客は別の場所で確かめます。情報の不備で店を候補から外した経験は、AIを飲食店選びに使う人で8割以上、使わない人でも7割以上ありました（訪日ラボ、2026年9月）。Googleマップで店を調べたことがある人に聞いた調査では、情報が不足していれば別の店を選ぶと答えた人が36.0%でした（FINEXT、2026年2月）。メニューと価格は、AIに見つけられるためにも、確かめても崩れないためにも欠かせない情報です。</p>
+
+    <h2>実測1：画像をAIに直接渡すと、読めたか</h2>
+    <p>架空の居酒屋のメニュー（12品と、税込の表記・お通しの注記）を作り、見た目の違う画像を4種類用意しました。お店で実際に見かける形を選んでいます。</p>
+    <figure>
+      <img src="/assets/lab/a912cc80a559.png" alt="実測に使った4種類のメニュー画像。活字、黒板風、斜めに撮った紙、縦書き・漢数字" loading="lazy">
+      <figcaption>実測に使った4種類の画像（いずれもFooDXが作った架空のメニュー）</figcaption>
+    </figure>
+    <p>それぞれの画像を、答えを知らないAI（Claude）に1枚ずつ別々に渡し、「品名と価格を見えたとおりに書き出す。自信がないところはそう書く」と頼みました。品名と価格の組が合っていれば正解として数えています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>画像</th><th>品名と価格が合った数</th><th>注記（税込・お通し）</th><th>AIのコメント</th></tr></thead>
+        <tbody>
+          <tr><td>① 活字（サイトに載せる画像）</td><td>12／12品</td><td>2／2</td><td>迷った箇所なし</td></tr>
+          <tr><td>② 黒板風（手書き風の文字）</td><td>12／12品</td><td>2／2</td><td>迷った箇所なし</td></tr>
+          <tr><td>③ 斜めに撮った紙のメニュー</td><td>12／12品</td><td>2／2</td><td>1品（390円）は「380円との見分けに少し自信がない」</td></tr>
+          <tr><td>④ 縦書き・漢数字</td><td>12／12品</td><td>2／2</td><td>漢数字を位取りで読んだ（一二八〇＝1,280円）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>4種類とも、すべての品名と価格を読めました。小さく斜めに写った紙のメニューでは、1品だけ数字の見分けに自信がないと答えています。写真のメニューは、撮り方しだいで読み違いの余地が残ることがわかります。</p>
+
+    <h2>実測2：ページを文字として読むと、何が残るか</h2>
+    <p>次に、同じメニューを載せた5種類のテストページを作り、ページから文字として取り出せる品名と価格を数えました。取り出し方は3つです。</p>
+    <ul>
+      <li><strong>本文の文字</strong>：ブラウザで表示したページの本文の文字。画像の中は含みません。</li>
+      <li><strong>Markdownに変換</strong>：ページのHTMLを文章の形（Markdown）に変換したもの。AIがWebページを読み込むときに使われることがある形で、画像の代替テキスト（alt）は文字として残ります。</li>
+      <li><strong>構造化データ</strong>：ページに埋め込んだ、機械が読むための決まった形式のデータ（schema.orgのMenu）。</li>
+    </ul>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>テストページ</th><th>本文の文字</th><th>Markdownに変換</th><th>構造化データ</th></tr></thead>
+        <tbody>
+          <tr><td>P1 画像だけ（代替テキストなし）</td><td>0／12品</td><td>0／12品</td><td>なし</td></tr>
+          <tr><td>P2 画像＋代替テキスト「メニュー」</td><td>0／12品</td><td>0／12品</td><td>なし</td></tr>
+          <tr><td>P3 画像＋代替テキストに全品と価格</td><td>0／12品</td><td>12／12品</td><td>なし</td></tr>
+          <tr><td>P4 文字（表）で載せる</td><td>12／12品</td><td>12／12品</td><td>なし</td></tr>
+          <tr><td>P5 文字（表）＋構造化データ</td><td>12／12品</td><td>12／12品</td><td>12／12品</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>画像だけのページ（P1・P2）は、どの取り出し方でも0品でした。代替テキストに「メニュー」と書くだけでは、中身は伝わりません。代替テキストに全品と価格を書くと（P3）、Markdownに変換したときには12品とも残りますが、本文の文字には出てきません。文字で載せたページ（P4・P5）は、どの取り出し方でも12品とも残りました。</p>
+
+    <h2>2つの実測からわかること</h2>
+    <p>AIは、画像を渡されれば読めます。けれど、AIや検索の仕組みが、ページの画像を毎回開いて中の文字まで読んでいるかどうかは、各社が詳しく公表していません。Googleは、画像の内容を理解するときに、代替テキストを最も重要な情報として、画像解析やページの内容と合わせて使うと説明しています（Google検索セントラル）。</p>
+    <p>つまり、画像だけで載せたメニューは「読まれるかもしれない」状態です。文字でも載せておけば、品名と価格は、どの読み方でも確実に残ります。読まれるかどうかを、AIの仕組みに任せずに済むということです。</p>
+
+    <h2>AIが読める載せ方：5つの手順</h2>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>手順</th><th>やること</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>1. 公式サイトに文字で載せる</td><td>品名・価格・税込か税抜か・量（何個、何人前）を、表や箇条書きの文字で載せる。デザインした画像は、その上や横に残してかまわない</td></tr>
+          <tr><td>□</td><td>2. 画像の代替テキストを書く</td><td>メニュー画像には、代表的な品名と価格帯を代替テキストに書く（例：「冬のお品書き。刺身三種盛り1,280円、だし巻き玉子580円など」）</td></tr>
+          <tr><td>□</td><td>3. Googleビジネスプロフィールにも文字で</td><td>メニューの写真だけでなく、メニューの項目として品名と価格を登録する</td></tr>
+          <tr><td>□</td><td>4. 構造化データを入れる</td><td>公式サイトに、メニューの構造化データ（schema.orgのMenu）を入れる。実装例は別の記事で紹介予定</td></tr>
+          <tr><td>□</td><td>5. 価格を変えたら、全部を同じ日に直す</td><td>公式サイト、Googleビジネスプロフィール、グルメサイト、SNSの固定投稿。どこか1つが古いと、確かめた客に食い違いとして見つかる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>手順1が一番の近道です。メニュー表をすでに画像で作っているなら、その元のデータ（文字）をそのまま貼るだけで済むことも多いです。写真のメニューしかない場合は、AIに画像を渡して文字に起こしてもらい、店の人が確かめてから載せる方法もあります。今回の実測のとおり、AIは画像のメニューをかなり正確に読めるので、書き起こしの手間は大きく減ります。ただし、数字の読み違いがないかは、必ず店で確かめてください。</p>
+
+    <h2>実測の方法と限界</h2>
+    <ul>
+      <li>実施日：2026年12月20日。実施：FooDX（自主調査）。</li>
+      <li>メニュー：FooDXが作った架空の居酒屋のメニュー（12品と注記2つ）。実在の店のメニューではありません。</li>
+      <li>実測1：画像4種類を、答えを知らないClaude（Anthropic、2026年12月時点）に1枚ずつ別の会話で渡し、品名と価格の書き出しを頼みました。ChatGPT、Gemini、GoogleのAIモードでは試していません。</li>
+      <li>実測2：テストページ5種類から、ブラウザで表示した本文の文字、HTMLをMarkdownに変換した文字（変換にはhtml2textを使用）、構造化データを取り出し、品名と価格の組を数えました。</li>
+      <li>限界：実際の検索で、AIが店のページの画像まで見に行くかどうかは測っていません。メニュー1つ・AI1社での結果なので、傾向として読んでください。</li>
+    </ul>
+
+    <h2>FooDXの見立て</h2>
+    <ul>
+      <li><strong>「AIは画像を読めない」は言い過ぎで、「読まれる保証がない」が正確です。</strong>AIが画像を読む力は月単位で上がっています。それでも、仕組みがいつ画像を見に行くかは店が決められません。文字で載せるのは、AIの進み方に左右されない備えです。</li>
+      <li><strong>メニューは「確かめても崩れない」の中心です。</strong>価格や料理名の食い違いは、確かめた客が店を候補から外す理由になります。載せ方より先に、どこに何を載せているかの一覧をつくり、価格を変えた日に全部を直せる状態にしておくことをおすすめします。</li>
+      <li><strong>画像は捨てなくてよい。</strong>写真やデザインは、来店の最後の決め手になります。画像はそのまま残し、同じ内容を文字でも載せる。両方を持つのがいちばん強い載せ方です。</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>AIは、メニューの画像を渡されれば読めました。けれど、ページを文字として読む仕組みでは、画像だけのメニューは何も残りませんでした。メニューと価格は、画像だけでなく文字でも載せる。まずは公式サイトとGoogleビジネスプロフィールの2か所から、手順の表に印を付けてみてください。</p>
+    <p>自店がAIに出るかどうかを確かめる方法は、<a href="/lab/%E8%87%AA%E5%BA%97%E3%81%8Cai%E3%81%AB%E5%87%BA%E3%82%8B%E3%81%8B5%E5%88%86%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B%E6%96%B9%E6%B3%95">自店がAIに出るか、5分で確かめる方法</a>で紹介しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>訪日ラボ AIツールと飲食店選び <a href="https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/" target="_blank" rel="noopener">https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/</a></li>
+      <li>FINEXT Googleマップの利用実態調査（SYNCAD） <a href="https://syncad.jp/news/96818/" target="_blank" rel="noopener">https://syncad.jp/news/96818/</a></li>
+      <li>Google検索セントラル「Google 画像検索 SEO ベスト プラクティス」 <a href="https://developers.google.com/search/docs/appearance/google-images?hl=ja" target="_blank" rel="noopener">https://developers.google.com/search/docs/appearance/google-images?hl=ja</a></li>
+    </ol>
+    <p class="note">訪日ラボとFINEXTの数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。訪日ラボはAIを日常的に使う人などに絞った調査、FINEXTはGoogleマップで店を調べたことがある全国20〜60代に絞った調査で、国民全体の値ではありません。訪日ラボは集客支援の事業者による自主調査です。実測1・2はFooDXの自主調査です。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">メニューと価格を、どこに、どう載せ直すか。いまの公式サイトやGoogleマップの状態を話すと、手をつける順番をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-menu-text&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-menu-text&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+          <img src="/assets/lab/0be5dfe8b039.png" alt="AIの次に客が見る場所 ──「確かめても崩れない店」の条件" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.07</span><span class="related-name">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E8%87%AA%E5%BA%97%E3%81%8Cai%E3%81%AB%E5%87%BA%E3%82%8B%E3%81%8B5%E5%88%86%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B%E6%96%B9%E6%B3%95">
+          <img src="/assets/lab/03e3abec87fb.png" alt="自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.04</span><span class="related-name">自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）</span></span>
+        </a>
+        <a class="related-card" href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/477b6db74f75.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.09</span><span class="related-name">【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-menu-text&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-menu-text&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+
+  </article>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div style="max-width:280px;"><img src="/assets/foodx-logo-white.png" alt="FooDX" style="height:26px;"><p style="font-size:13px;color:#777;line-height:1.8;margin:12px 0 0;">食業界のAX推進支援カンパニー。</p></div>
+      <div><ul>
+        <li><a href="/">AIkata（経営OS）</a></li>
+        <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+        <li><a href="/reo">予約体験最適化（REO）</a></li>
+        <li><a href="/grease-ozonizer">グリストラップ自動化</a></li>
+      </ul></div>
+      <div><ul>
+        <li><a href="/kabeuchi/">AIに相談</a></li>
+        <li><a href="/lab/">Lab</a></li>
+        <li><a href="/about">会社概要</a></li>
+        <li><a href="/contact">お問い合わせ</a></li>
+      </ul></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:12px;color:#555;">©FooDX, LLC. All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
