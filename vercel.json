@@ -64,6 +64,11 @@
       "source": "/tokushoho",
       "destination": "/tokushoho/",
       "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/",
+      "permanent": true
     }
   ],
   "rewrites": [
