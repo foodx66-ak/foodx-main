@@ -104,6 +104,11 @@
       "source": "/tools/flra",
       "destination": "/tools/flra/",
       "permanent": true
+    },
+    {
+      "source": "/tools/haccp",
+      "destination": "/tools/haccp/",
+      "permanent": true
     }
   ],
   "rewrites": [
