@@ -253,7 +253,8 @@ body{margin:0;}
   .hd-c{top:50px;}
   .hd-c b{font-size:56px;}
   .hd-l{width:270px;}
-  .hd-p{padding:16px 16px 18px;}
+  .hd-p{padding:16px 16px 18px;display:none;}
+  .hd[data-step="0"] .p0,.hd[data-step="1"] .p1,.hd[data-step="2"] .p2,.hd[data-step="3"] .p3{display:flex;}
   .hd .hd-f{margin-top:10px;font-size:15.5px;}
   .hero-b{justify-items:stretch;gap:18px;text-align:center;}
   .hero-lead{max-width:none;}
@@ -791,6 +792,7 @@ class Component extends DCLogic {
       const root = document.getElementById('hero-demo');
       const again = btn.getAttribute('data-hd') === 're';
       const step = again ? 0 : Number(btn.getAttribute('data-hd')) + 1;
+      if (again) root.querySelectorAll('[data-hd-r]').forEach((x) => { x.textContent = ''; });
       if (!again) root.querySelectorAll('[data-hd-r="' + (step - 1) + '"]').forEach((x) => { x.textContent = btn.getAttribute('data-r'); });
       root.setAttribute('data-step', String(step));
       const next = root.querySelector('.p' + step + ' [tabindex="-1"]');
