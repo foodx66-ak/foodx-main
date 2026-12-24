@@ -167,74 +167,99 @@ body{margin:0;}
   .util-drop-menu{left:0;right:auto;}
 }
 /* ===== Hero（2026-11 ファーストビュー：絵を画面の高さに合わせる） ===== */
-.hero{position:relative;padding:0;background:#FFFDF0;}
-.hero-fit{display:flex;flex-direction:column;height:calc(100vh - 106px);height:calc(100svh - 106px);min-height:500px;}
-.hero-copy{flex:none;width:100%;max-width:1180px;margin:0 auto;padding:clamp(20px,4vh,56px) 24px clamp(12px,2.4vh,28px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,20px);text-align:center;}
-.hero-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#9A6012;}
-.hero-title{margin:0;font-weight:900;font-size:clamp(32px,min(5vw,7vh),72px);line-height:1.12;letter-spacing:-0.03em;}
-.hero-title .nw{white-space:nowrap;}
-@media (min-width:641px){.hero-br{display:none;}}
-.hero-mark{text-decoration:underline;text-decoration-color:var(--accent,#FFE100);text-decoration-thickness:10px;text-underline-offset:4px;text-decoration-skip-ink:none;}
-.hero-lead{margin:0;max-width:760px;font-size:clamp(15px,min(1.4vw,2.2vh),18px);line-height:1.9;color:#555;text-wrap:pretty;}
-.hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.hero{position:relative;padding:0;background:#1A1A1A;color:#fff;}
+.hero .nb,.hd .nb{display:inline-block;}
+.hero-2{max-width:1240px;margin:0 auto;min-height:calc(100svh - 106px);padding:clamp(24px,4.5vh,56px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"a d" "b d";column-gap:clamp(28px,4vw,64px);row-gap:20px;align-content:center;box-sizing:border-box;}
+.hero-a{grid-area:a;align-self:end;}
+.hero-b{grid-area:b;align-self:start;display:grid;gap:22px;justify-items:start;}
+.hero-eyebrow{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent,#FFE100);}
+.hero-title{margin:0;font-weight:900;font-size:clamp(44px,min(6.1vw,11.5vh),84px);line-height:1.14;letter-spacing:-0.03em;white-space:nowrap;}
+.hero-mark{display:inline-block;background:var(--accent,#FFE100);color:#1A1A1A;border-radius:.14em;padding:0 .14em;letter-spacing:0;}
+.hero-try{margin:22px 0 0;font-size:clamp(20px,2.1vw,30px);font-weight:900;line-height:1.5;}
+.hero-try u{text-decoration-color:var(--accent,#FFE100);text-decoration-thickness:5px;text-underline-offset:7px;text-decoration-skip-ink:none;}
+.hero-lead{margin:0;max-width:600px;font-size:clamp(15px,1.3vw,17px);line-height:1.95;font-weight:500;color:#EDEDE8;}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;box-sizing:border-box;}
 .hero-btn--primary{background:var(--accent,#FFE100);color:#1A1A1A;}
 .hero-btn--primary:hover{background:#ffea4d;}
-.hero-btn--secondary{background:#fff;color:#1A1A1A;border:1.5px solid #1A1A1A;}
-.hero-btn--secondary:hover{background:#F1F1ED;}
-.hero-art{flex:1 1 auto;min-height:160px;display:flex;align-items:flex-end;justify-content:center;padding:0 clamp(0px,2vw,24px);}
-.hero-img{display:block;height:100%;width:auto;max-width:min(100%,1600px);object-fit:contain;object-position:50% 100%;}
-.hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding:20px 24px 36px;font-size:13px;color:#555;}
+.hero-btn--secondary{background:transparent;color:#fff;border:1.5px solid #fff;}
+.hero-btn--secondary:hover{background:#333;}
+.hero .hero-note{color:#C9C9C2;font-weight:500;font-size:13px;line-height:1.8;}
+/* 見本の画面（data-step で1枚ずつ進む） */
+.hd{grid-area:d;align-self:center;justify-self:center;width:100%;max-width:470px;background:#fff;color:#1A1A1A;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #3A3A3A,0 26px 90px rgba(255,225,0,.2);}
+.hd p,.hd ul{margin:0;}
+.hd-m{position:relative;background:#262626;color:#fff;padding:18px 20px 12px;}
+.hd-g{display:block;width:min(270px,70%);height:auto;margin:0 auto;overflow:visible;}
+.hd-s{fill:none;stroke:#FF8A00;stroke-width:17;stroke-linecap:round;transition:stroke .35s;}
+.hd[data-step="0"] .s0,.hd[data-step="1"] .s1,.hd[data-step="2"] .s2{animation:hdOn 1.4s ease-in-out infinite;}
+@keyframes hdOn{50%{stroke:#FFC27A;}}
+.hd[data-step="1"] .s0,.hd[data-step="2"] .s0,.hd[data-step="2"] .s1,.hd[data-step="3"] .hd-s{stroke:#3CCB5A;}
+.hd-n{fill:#fff;transform-origin:130px 112px;transform:rotate(30deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1);}
+.hd[data-step="1"] .hd-n{transform:rotate(90deg);}
+.hd[data-step="2"] .hd-n{transform:rotate(150deg);}
+.hd[data-step="3"] .hd-n{transform:rotate(180deg);}
+.hd-c{position:absolute;left:0;right:0;top:62px;text-align:center;font-weight:900;color:var(--accent,#FFE100);line-height:1;}
+.hd-c .hd-k{display:block;font-size:13px;color:#fff;margin-bottom:2px;}
+.hd-c b{display:none;font-size:66px;font-weight:900;font-variant-numeric:tabular-nums;}
+.hd-c small{font-size:22px;margin-left:3px;}
+.hd[data-step="0"] .n0,.hd[data-step="1"] .n1,.hd[data-step="2"] .n2,.hd[data-step="3"] .n3{display:inline-block;animation:hdIn .35s cubic-bezier(.2,.9,.2,1);}
+.hd[data-step="3"] .hd-c{color:#6FE287;}
+.hd-l{display:flex;justify-content:space-between;width:min(320px,84%);margin:8px auto 0 !important;font-size:14px;font-weight:700;color:#FFB45E;}
+.hd-l span{flex:1;text-align:center;transition:color .35s;}
+.hd[data-step="1"] .l0,.hd[data-step="2"] .l0,.hd[data-step="2"] .l1,.hd[data-step="3"] .hd-l span{color:#8BE79C;}
+.hd-w{display:grid;}
+.hd-p{grid-area:1/1;visibility:hidden;padding:20px 22px 22px;display:flex;flex-direction:column;}
+.hd[data-step="0"] .p0,.hd[data-step="1"] .p1,.hd[data-step="2"] .p2,.hd[data-step="3"] .p3{visibility:visible;animation:hdIn .38s cubic-bezier(.2,.9,.2,1);}
+@keyframes hdIn{from{transform:translateY(20px);opacity:0;}}
+.hd .hd-r{font-size:14px;font-weight:700;line-height:1.6;color:#0F6B25;background:#EDF9EF;border-radius:12px;padding:8px 12px 8px 34px;margin:0 0 14px;position:relative;}
+.hd-r::before,.hd-o li::before{content:"";position:absolute;left:12px;top:.8em;width:11px;height:6px;border-left:3px solid #1E9E3A;border-bottom:3px solid #1E9E3A;transform:rotate(-45deg);}
+.hd-j{display:flex;align-items:center;}
+.hd-j span{font-size:15px;font-weight:900;border:2.5px solid #1A1A1A;border-radius:12px;padding:6px 14px;white-space:nowrap;}
+.hd-j i{flex:0 1 64px;height:9px;border-block:2.5px solid #1A1A1A;background:repeating-linear-gradient(90deg,#FF8A00 0 8px,#fff 8px 18px);animation:hdRun .7s linear infinite;}
+@keyframes hdRun{to{background-position:18px 0;}}
+.hd .hd-f{list-style:none;padding:0;margin:14px 0 0;font-size:16px;line-height:1.8;font-weight:500;}
+.hd-f b{font-weight:900;color:#B4380A;font-size:1.12em;}
+.hd .hd-q{margin:10px 0 0;font-size:clamp(23px,2.1vw,28px);font-weight:900;line-height:1.42;outline:none;}
+.hd-a{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:auto;padding-top:18px;}
+.hd-a button{font:inherit;font-size:17px;font-weight:900;min-height:60px;padding:6px 8px;border-radius:18px;border:3px solid #1A1A1A;background:#fff;color:#1A1A1A;cursor:pointer;}
+.hd-a button:first-child{background:#1A1A1A;color:var(--accent,#FFE100);}
+.hd-a button:hover{background:#F1F1ED;}
+.hd-a button:first-child:hover{background:#3A3A3A;}
+.hd[data-step="0"] .p0 .hd-a button:first-child{animation:hdPulse 1.7s ease-in-out infinite;}
+@keyframes hdPulse{50%{box-shadow:0 0 0 9px rgba(255,138,0,.35);}}
+.hd .hd-e{font-size:27px;font-weight:900;line-height:1.4;text-align:center;outline:none;}
+.hd .hd-o{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px;font-size:14.5px;line-height:1.6;font-weight:700;}
+.hd-o li{position:relative;padding:9px 12px 9px 36px;background:#EDF9EF;border-radius:12px;color:#0F6B25;}
+.hd-go{background:var(--accent,#FFE100);color:#1A1A1A;margin-top:auto;}
+.hd-go:hover{background:#ffea4d;}
+.hd-re{align-self:center;font:inherit;font-size:14px;font-weight:700;color:#555;background:none;border:0;padding:12px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.hero a:focus-visible,.hd button:focus-visible{outline:4px solid #5B8CFF;outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){.hd *{animation:none !important;transition:none !important;}}
+.hero-proof{background:#FFFDF0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding:18px 24px;font-size:13px;color:#555;}
 .hero-proof b{color:#1A1A1A;font-weight:900;font-size:15px;margin-right:.6em;}
 .hero-band{background:#1A1A1A;}
 .hero-band p{max-width:1180px;margin:0 auto;padding:16px 24px;font-size:15px;font-weight:700;color:#fff;text-align:center;}
-/* 縦長の画面（タブレットの縦向きなど）：高さ合わせをやめ、絵を横幅いっぱいに */
-@media (max-aspect-ratio: 1/1){
-  .hero-fit{height:auto;min-height:0;}
-  .hero-art{flex:none;padding:8px 24px 0;}
-  .hero-img{width:100%;height:auto;max-width:1200px;}
-}
-/* スマホ：余白と読みやすさ優先。絵は切り抜かず全体を見せる */
-@media (max-width: 760px){
-  .hero-fit{height:auto;min-height:0;}
-  .hero-copy{
-    padding:40px 24px 28px;
-    gap:20px;
-    align-items:stretch;
-  }
-  .hero-eyebrow{font-size:12px;letter-spacing:.06em;line-height:1.5;}
-  .hero-title{
-    font-size:clamp(26px,7vw,34px);
-    line-height:1.3;
-    letter-spacing:-0.02em;
-  }
-  .hero-mark{text-decoration-thickness:6px;text-underline-offset:3px;}
-  .hero-lead{
-    font-size:15px;
-    line-height:1.9;
-    text-align:center;
-    max-width:100%;
-  }
-  .hero-ctas{flex-direction:column;gap:10px;width:100%;}
-  .hero-btn{width:100%;padding:15px 18px;font-size:15px;}
-  .hero-art{flex:none;padding:4px 12px 0;}
-  .hero-img{
-    width:100%;
-    height:auto;
-    max-width:100%;
-    object-fit:contain;
-    object-position:50% 100%;
-  }
-  .hero-proof{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:10px;
-    padding:24px 22px 28px;
-    font-size:13.5px;
-    line-height:1.55;
-  }
-  .hero-proof b{display:inline-block;min-width:4.5em;margin-right:.5em;}
-  .hero-band p{padding:14px 22px;font-size:14px;line-height:1.65;text-align:left;}
+/* タブレットの縦・スマホ：見出し → 見本 → 説明とボタン */
+@media (max-width:900px){
+  .hero-2{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "d" "b";min-height:0;padding:22px 16px 34px;row-gap:22px;}
+  .hero-a{text-align:center;}
+  .hero-eyebrow{font-size:12px;letter-spacing:.06em;margin-bottom:8px;}
+  .hero-title{font-size:clamp(36px,12.2vw,84px);}
+  .hero-try{margin-top:12px;font-size:clamp(18px,5.1vw,28px);}
+  .hero-try u{text-decoration-thickness:4px;text-underline-offset:5px;}
+  .hd{width:calc(100% - 16px);border-radius:28px;}
+  .hd-m{padding:14px 16px 10px;}
+  .hd-g{width:220px;}
+  .hd-c{top:46px;}
+  .hd-c b{font-size:56px;}
+  .hd-l{width:270px;}
+  .hd-p{padding:16px 16px 18px;}
+  .hd .hd-f{margin-top:10px;font-size:15.5px;}
+  .hero-b{justify-items:stretch;gap:18px;text-align:center;}
+  .hero-lead{max-width:none;}
+  .hero-ctas{flex-direction:column;gap:10px;}
+  .hero-proof{padding:20px 22px;}
+  .hero-band p{font-size:14px;line-height:1.65;}
 }
 @media (max-width: 600px){
   section.hero{padding:0 !important;}
@@ -340,21 +365,56 @@ body{margin:0;}
 </div>
 <!-- /fx:header -->
 
-  <!-- ===== SECTION 1 : HERO（2026-11 ファーストビュー） ===== -->
+  <!-- ===== SECTION 1 : HERO（2026-12 その場で3つ決めてみる） ===== -->
   <section id="top" data-screen-label="Hero" class="hero">
-    <div class="hero-fit">
-      <div class="hero-copy">
+    <div class="hero-2">
+      <div class="hero-a">
         <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
-        <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<br class="hero-br"><span class="nw"><span class="hero-mark">判断</span></span></h1>
-        <p class="hero-lead">お店の記録と数字をつないで、今決めることを見えるようにします。集計や下書きはAIが動き、最後に決めるのは社長です。何から始めるかは、AIに話せば、課題を整理して合う飲食店ツールを提案します。相談は無料、飲食店ツールは使った分だけクレジットで。</p>
+        <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<span class="hero-mark">判断</span></h1>
+        <p class="hero-try">ためしに、<u>3つ決めて</u><span class="nb">みてください。</span></p>
+      </div>
+      <div class="hd" id="hero-demo" data-step="0" role="group" aria-label="AIkataの見本：今日決めること">
+        <div class="hd-m">
+          <svg class="hd-g" viewBox="0 0 260 128" aria-hidden="true"><path class="hd-s s0" d="M38.4 104.0A92 92 0 0 1 77.2 36.6"/><path class="hd-s s1" d="M91.1 28.6A92 92 0 0 1 168.9 28.6"/><path class="hd-s s2" d="M182.8 36.6A92 92 0 0 1 221.6 104.0"/><g class="hd-n"><path d="M46 112l16-8v16z"/></g></svg>
+          <p class="hd-c"><span class="hd-k">決めること</span><b class="n0">3</b><b class="n1">2</b><b class="n2">1</b><b class="n3">0</b><small>件</small></p>
+          <p class="hd-l" aria-hidden="true"><span class="l0">お金</span><span class="l1">シフト</span><span class="l2">スタッフ</span></p>
+        </div>
+        <div class="hd-w" aria-live="polite">
+          <div class="hd-p p0">
+            <p class="hd-j"><span>売上</span><i></i><span>原価</span></p>
+            <ul class="hd-f"><li>売上は、先月とほぼ同じ。</li><li>原価だけ<b>24万円</b>増えました（31%→34%）。</li></ul>
+            <p class="hd-q" tabindex="-1"><span class="nb">メニューの値段を、</span><span class="nb">見直しますか？</span></p>
+            <div class="hd-a"><button type="button" data-hd="0" data-r="どの品をいくら上げるか、AIとの相談に進めます。">見直す</button><button type="button" data-hd="0" data-r="来月の数字で、また比べます。">様子を見る</button></div>
+          </div>
+          <div class="hd-p p1">
+            <p class="hd-r"><span data-hd-r="0"></span></p>
+            <p class="hd-j"><span>シフト</span><i></i><span>クチコミ</span></p>
+            <ul class="hd-f"><li>金曜の夜は、<b>1人</b>足りません。</li><li>「提供が遅い」の口コミが、先週<b>2件</b>。</li></ul>
+            <p class="hd-q" tabindex="-1"><span class="nb">出てもらえる人を、</span><span class="nb">探しますか？</span></p>
+            <div class="hd-a"><button type="button" data-hd="1" data-r="スタッフに送る文ができました。確かめて、送るだけ。">聞いてみる</button><button type="button" data-hd="1" data-r="人数はそのままで、シフトの確定に進めます。">このまま</button></div>
+          </div>
+          <div class="hd-p p2">
+            <p class="hd-r"><span data-hd-r="1"></span></p>
+            <p class="hd-j"><span>面談</span><i></i><span>約束</span></p>
+            <ul class="hd-f"><li>「辞めたい」と言われた面談から、<b>10日</b>。</li><li>約束は「来月から、週4日に減らす」。</li></ul>
+            <p class="hd-q" tabindex="-1"><span class="nb">約束は、</span><span class="nb">守れていますか？</span></p>
+            <div class="hd-a"><button type="button" data-hd="2" data-r="面談の約束を、確かめました。">守れている</button><button type="button" data-hd="2" data-r="話すことを、1枚のシートにまとめられます。">まだ。今日話す</button></div>
+          </div>
+          <div class="hd-p p3">
+            <p class="hd-e" tabindex="-1">今日の判断は、おわり。</p>
+            <ul class="hd-o"><li><span data-hd-r="0"></span></li><li><span data-hd-r="1"></span></li><li><span data-hd-r="2"></span></li></ul>
+            <a class="hero-btn hd-go" href="https://app.foodx.co.jp/signup?from=top_hero">自分のお店で、はじめる</a>
+            <button type="button" class="hd-re" data-hd="re">もう一度ためす</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-b">
+        <p class="hero-lead">閉店後に、数字やシフトとにらめっこしていませんか。<span class="nb">お店の記録をつないで、</span><span class="nb">今日決めることだけを出します。</span><span class="nb">決めるのは、社長です。</span></p>
         <div class="hero-ctas">
           <a class="hero-btn hero-btn--primary" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる</a>
           <a class="hero-btn hero-btn--secondary" href="#pricing">料金を見る</a>
         </div>
-        <p class="hero-note">カード登録なし。<br>登録すると1,000クレジットを贈ります（3か月有効）。</p>
-      </div>
-      <div class="hero-art">
-        <img class="hero-img" src="/assets/hero/foodx-hero-pop.svg" width="1600" height="600" fetchpriority="high" alt="スマホのAIが一軒の店を照らし、店先に行列ができ、利益の棒グラフと矢印が伸びていくイラスト">
+        <p class="hero-note">カード登録なし。<span class="nb">登録すると1,000クレジットを贈ります</span>（3か月有効）。<span class="nb">※ 画面の中身は見本です。</span></p>
       </div>
     </div>
     <div class="hero-proof">
@@ -721,6 +781,22 @@ class Component extends DCLogic {
   componentDidMount() {
     this._applyAccent();
     this._setupReveal();
+    this._setupHeroDemo();
+  }
+  // トップの見本：ボタンを押すと1つ決まり、メーターが 3→2→1→0 と下がる
+  _setupHeroDemo() {
+    this._onDemo = (e) => {
+      const btn = e.target.closest && e.target.closest('#hero-demo [data-hd]');
+      if (!btn) return;
+      const root = document.getElementById('hero-demo');
+      const again = btn.getAttribute('data-hd') === 're';
+      const step = again ? 0 : Number(btn.getAttribute('data-hd')) + 1;
+      if (!again) root.querySelectorAll('[data-hd-r="' + (step - 1) + '"]').forEach((x) => { x.textContent = btn.getAttribute('data-r'); });
+      root.setAttribute('data-step', String(step));
+      const next = root.querySelector('.p' + step + ' [tabindex="-1"]');
+      if (next) next.focus({ preventScroll: true });
+    };
+    document.addEventListener('click', this._onDemo);
   }
   componentDidUpdate() {
     this._applyAccent();
@@ -766,6 +842,7 @@ class Component extends DCLogic {
     this._revealTimer = setTimeout(() => els.forEach(show), 1200);
   }
   componentWillUnmount() {
+    if (this._onDemo) document.removeEventListener('click', this._onDemo);
     if (this._onScroll) {
       window.removeEventListener('scroll', this._onScroll);
       window.removeEventListener('resize', this._onScroll);
