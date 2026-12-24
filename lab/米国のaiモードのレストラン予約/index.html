@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>GoogleのAIモードのレストラン予約、米国ではどう動いているか</title>
+<meta name="description" content="米国のGoogle AIモードのレストラン予約は、2025年8月の試験機能から11月に全ユーザーへ、2026年4月に英国など8か国へ広がりました。客の側の流れ、日本の空席検索との比較、米国で見えてきた店の側の3つの論点と、日本の店の準備を整理します。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/%E7%B1%B3%E5%9B%BD%E3%81%AEai%E3%83%A2%E3%83%BC%E3%83%89%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E4%BA%88%E7%B4%84">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="GoogleのAIモードのレストラン予約、米国ではどう動いているか">
+<meta property="og:description" content="米国のGoogle AIモードのレストラン予約は、2025年8月の試験機能から11月に全ユーザーへ、2026年4月に英国など8か国へ広がりました。客の側の流れ、日本の空席検索との比較、米国で見えてきた店の側の3つの論点と、日本の店の準備を整理します。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/%E7%B1%B3%E5%9B%BD%E3%81%AEai%E3%83%A2%E3%83%BC%E3%83%89%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E4%BA%88%E7%B4%84">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/57d3157dbf80.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "GoogleのAIモードのレストラン予約、米国ではどう動いているか", "description": "米国のGoogle AIモードのレストラン予約は、2025年8月の試験機能から11月に全ユーザーへ、2026年4月に英国など8か国へ広がりました。客の側の流れ、日本の空席検索との比較、米国で見えてきた店の側の3つの論点と、日本の店の準備を整理します。", "image": "https://www.foodx.co.jp/assets/lab/57d3157dbf80.png", "datePublished": "2027-01-11", "dateModified": "2027-01-11", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/%E7%B1%B3%E5%9B%BD%E3%81%AEai%E3%83%A2%E3%83%BC%E3%83%89%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E4%BA%88%E7%B4%84"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
+</head>
+<body>
+<!-- fx:header -->
+<div class="fx-header" role="banner">
+  <div class="fx-header-in">
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <nav class="fx-nav" aria-label="メインメニュー">
+      <details class="fx-tools">
+        <summary>ツール<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="fx-mega"><div class="fx-mega-in">
+          <div class="fx-mega-grid">
+          <div class="fx-mega-col"><p class="fx-mega-h">集客・口コミ</p>
+            <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM7 8h10M7 12h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">人・シフト</p>
+            <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+            <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">売上・数字</p>
+            <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">お金・支払い</p>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">仕入・メニュー</p>
+            <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+            <a class="fx-mi" href="/contact"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">衛生・記録</p>
+            <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+          </div>
+          </div>
+          <div class="fx-mega-foot">
+            <a href="/pricing/">すべてのツールと料金を見る →</a>
+            <a href="/kabeuchi/">どれを使うか、AIに相談する（無料） →</a>
+            <span>「準備中」は、使えるようになった時点でお知らせします</span>
+          </div>
+        </div></div>
+      </details>
+      <a href="/pricing/">料金</a>
+      <a href="/pricing/#plans">伴走プラン</a>
+      <a href="/lab/" aria-current="page">Lab</a>
+    </nav>
+    <div class="fx-actions">
+      <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=lab_header">無料ではじめる</a>
+      <details class="fx-menu">
+        <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="fx-drawer">
+          <details class="fx-drawer-tools" open>
+            <summary>ツール<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="fx-drawer-list">
+              <p class="fx-mega-h">集客・口コミ</p>
+              <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+              <p class="fx-mega-h">人・シフト</p>
+              <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+              <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+              <p class="fx-mega-h">売上・数字</p>
+              <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+              <p class="fx-mega-h">お金・支払い</p>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+              <p class="fx-mega-h">仕入・メニュー</p>
+              <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+              <a class="fx-mi" href="/contact"><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+              <p class="fx-mega-h">衛生・記録</p>
+              <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+            </div>
+          </details>
+          <a href="/pricing/">料金</a>
+          <a href="/pricing/#plans">伴走プラン</a>
+          <a href="/lab/" aria-current="page">Lab</a>
+          <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+<!-- /fx:header -->
+<main class="wrap">
+  <article class="article">
+    <h1>GoogleのAIモードのレストラン予約、米国ではどう動いているか</h1>
+    <div class="meta">公開日：2027年1月11日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/57d3157dbf80.png" alt="GoogleのAIモードのレストラン予約、米国ではどう動いているか">
+    <p>2026年11月、日本でもGoogleのAIモードで、レストランの空席を探せるようになりました（<a href="/lab/ai%E3%81%8C%E4%BA%88%E7%B4%84%E3%81%BE%E3%81%A7%E4%BB%A3%E8%A1%8C%E3%81%99%E3%82%8B%E6%99%82%E4%BB%A3">AIが予約まで代行する時代、飲食店は何を準備するか</a>で紹介しました）。米国では、同じ仕組みが1年以上前から動いています。</p>
+    <p>米国は、日本の1〜2年先の姿として読むことができます。この記事では、米国のAIモードのレストラン予約がいつ、どう始まり、客の側でどう動いているかを整理しました。あわせて、米国で見えてきた店の側の論点と、日本の店がいまから準備できることをまとめています。シリーズ「そのまま予約できる店」の2本目です。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>米国のAIモードの予約は、2025年8月に有料プランの試験機能として始まり、11月に米国の全ユーザーへ広がりました。2026年4月には英国など8か国にも広がっています。</li>
+        <li>流れは「条件を文章で伝える → AIが複数の予約サービスの空席を確かめる → 空席のある店が一覧で出る → 予約サービスのページで確定する」です。日本の空席検索も、ほぼ同じ形です。</li>
+        <li>米国で見えてきた論点は3つです。連携先の予約サービスにいない店は一覧に出ないこと、客との接点が予約サービス側に寄りやすいこと、AI経由の予約が店の数字で見えにくいことです。</li>
+      </ol>
+    </div>
+
+    <h2>米国で、いつ何が始まったか</h2>
+    <p>Googleの公式発表と報道をもとに、AIモードのレストラン予約の広がりを時期の順に並べました。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>時期</th><th>地域</th><th>始まったこと</th></tr></thead>
+        <tbody>
+          <tr><td>2025年8月</td><td>米国</td><td>有料プラン（Google AI Ultra）の利用者向けに、試験機能として提供。条件に合う空席を複数の予約サービスから探し、予約ページに案内する。連携先にOpenTable、Resy、Tockなどが挙がった</td></tr>
+          <tr><td>2025年11月</td><td>米国</td><td>米国の全ユーザーに開放。試験機能への登録や有料プランは不要に</td></tr>
+          <tr><td>2026年4月</td><td>英国など8か国</td><td>英国、カナダ、オーストラリア、香港、インド、ニュージーランド、シンガポール、南アフリカに広がる。英国の連携先はTheFork、SevenRooms、OpenTableなど8社</td></tr>
+          <tr><td>2026年11月</td><td>日本</td><td>空席の検索が始まる。ぐるなび、一休、ebicaなどと連携し、予約は各予約サイトで確定する</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>最初は月額の高い有料プランの、しかも試験機能でした。そこから3か月で米国の全ユーザーへ、さらに5か月で英語圏を中心とした8か国へと、広がるのは速かったことがわかります。</p>
+
+    <h2>客の側では、どう動いているか</h2>
+    <p>Googleの説明では、客は「金曜の夜に6人で、ベジタリアン向けの料理がある店」のように、条件を文章で伝えます。そこから予約までの流れは、次の5つの段階に分けられます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>段階</th><th>AIモードがすること</th><th>店の側で起きること</th></tr></thead>
+        <tbody>
+          <tr><td>1. 条件を聞く</td><td>人数、日時、場所、料理のジャンル、雰囲気、食事の制限などを文章で受け取る。足りないときは聞き返す</td><td>条件に合うかを判断する材料（メニュー、席、写真、口コミ）が読まれる</td></tr>
+          <tr><td>2. 空席を確かめる</td><td>連携している複数の予約サービスとWebサイトで、いま空いている時間を確かめる</td><td>連携先の予約サービスに空席を出している店だけが、確かめる対象になる</td></tr>
+          <tr><td>3. 一覧にする</td><td>空席のある店を、予約できる時間の候補つきで一覧にする</td><td>AIが1回の回答で挙げる店は3〜5店（Uberall、2026年5月）。この枠に入るかが分かれ目</td></tr>
+          <tr><td>4. 予約する</td><td>選んだ店の、予約サービスの予約ページに案内する</td><td>客は予約サービスの画面で予約を確定する。店の公式サイトは通らない</td></tr>
+          <tr><td>5. 来店する</td><td>―</td><td>予約は予約サービス経由で店に届く。客は来店の前に、Googleマップなどで店を確かめる</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>大事なのは段階2です。AIモードは、店の空席を勝手に知っているわけではありません。連携している予約サービスに出ている空席を確かめています。空席がそこに出ていない店は、条件に合っていても一覧に入りません。</p>
+    <p>なお、Googleのヘルプでは、英語でAIモードを使う場合、ネットに情報が少ない店には、Googleが電話で空き状況などを確かめることがあるとも説明しています。米国では、予約の周りの手間をAIが引き受ける範囲が少しずつ広がっています。</p>
+
+    <h2>米国・英国と日本を比べる</h2>
+    <p>米国・英国と日本の形を、同じ物差しで並べました（2026年12月時点）。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>米国</th><th>英国など</th><th>日本</th></tr></thead>
+        <tbody>
+          <tr><td>始まった時期</td><td>2025年8月（試験）、11月（全ユーザー）</td><td>2026年4月</td><td>2026年11月</td></tr>
+          <tr><td>AIがすること</td><td>空席の横断検索と、予約ページへの案内</td><td>同じ</td><td>空席の横断検索と、予約サイトへの案内</td></tr>
+          <tr><td>予約を確定する場所</td><td>連携先の予約サービス</td><td>連携先の予約サービス</td><td>各予約サイト</td></tr>
+          <tr><td>主な連携先</td><td>OpenTable、Resy、Tock</td><td>TheFork、SevenRooms、OpenTableなど8社</td><td>ぐるなび、一休、ebicaなど</td></tr>
+          <tr><td>店が一覧に出る条件</td><td colspan="3">連携先の予約サービスで、ネット予約の空席を出していること</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>並べてみると、日本の空席検索は、米国・英国とほぼ同じ形で始まっていることがわかります。どの国でも、予約の確定は予約サービスの側で行われ、店が一覧に出るかどうかは、連携先の予約サービスに空席を出しているかで決まります。違うのは、始まった時期と、連携先の予約サービスの顔ぶれです。</p>
+
+    <h2>米国で見えてきた、店の側の3つの論点</h2>
+    <p>米国・英国の報道や、予約・集客の事業者の解説では、店の側について次の3つの論点が挙がっています。いずれも、日本でもこれから同じことが起きると考えられます。</p>
+    <h3>1. 連携先の予約サービスにいない店は、一覧に出ない</h3>
+    <p>AIモードが空席を確かめるのは連携先の予約サービスです。電話でしか予約を受けていない店や、連携していない予約の仕組みだけを使っている店は、AIモードからは予約できません。米国の集客支援の事業者は、Googleビジネスプロフィールに予約リンクを載せるだけでは足りず、使っている予約サービスが連携に対応しているかを確かめる必要がある、と解説しています。</p>
+    <h3>2. 客との接点が、予約サービス側に寄りやすい</h3>
+    <p>AIモード経由の予約は、予約サービスの画面で確定します。客の連絡先や予約の履歴は、まず予約サービスの側に残ります。予約ソフトの事業者は「AIが予約した客は、誰の客なのか」という問いを立てており、予約サービスによっては、新しく送った客に手数料がかかる料金の仕組みがあることも指摘しています。</p>
+    <h3>3. AI経由の予約が、店の数字で見えにくい</h3>
+    <p>客は店の公式サイトを通らずに予約します。公式サイトのアクセス解析には何も残らず、予約の方法だけを数えると「予約サービス経由」になります。AIで店を知ったことは、店が聞かない限りわかりません。</p>
+
+    <h2>日本の店が、いまから準備できること</h2>
+    <p>米国の論点を、日本の店がいまできる準備に置き換えました。前の記事の準備リストのうち、予約サービスに関わる部分を具体的にしたものです。</p>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>準備すること</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>1. 使っている予約サービスが連携先かを確かめる</td><td>予約台帳やグルメサイトの予約が、AIモードの空席検索とつながっているかを、各サービスの案内や担当者に確かめる</td></tr>
+          <tr><td>□</td><td>2. ネット予約に出す席を決める</td><td>全部の席をネットに出す必要はありません。まず平日の早い時間など、一部の枠から出してみる</td></tr>
+          <tr><td>□</td><td>3. 予約リンクの行き先を確かめる</td><td>Googleビジネスプロフィールの予約リンクが、トップページではなく、日時を選べる予約ページに直接つながっているか</td></tr>
+          <tr><td>□</td><td>4. 手数料の仕組みを確かめる</td><td>予約サービスの料金のうち、送客ごとにかかる手数料があるか、どの予約が対象になるかを確かめる</td></tr>
+          <tr><td>□</td><td>5. 予約の経路と、知ったきっかけを分けて記録する</td><td>「どこで予約したか」と「何で当店を知ったか」を分けて記録する。来店した客の連絡先を、店の側にも残す</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>5つ目の記録の仕方は、<a href="/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">集客を「来店と利益」で測る</a>で記録表つきで紹介しています。</p>
+
+    <h2>FooDXの見立て</h2>
+    <p>ここからは、米国の動きを踏まえたFooDXの見立てです。確定した予測ではありません。</p>
+    <ul>
+      <li><strong>日本は、入口では米国と同じところまで来ています。</strong>空席を横断して探し、予約サービスで確定する形は、米国・英国と変わりません。米国では、試験機能から全ユーザーへの開放まで3か月でした。日本でも、使う人が増えるのは早いかもしれない、という前提で準備することをおすすめします。</li>
+      <li><strong>予約サービス選びが、集客の判断になります。</strong>どの予約サービスを使うかで、AIの一覧に出られるかが変わります。機能の多さより、どこにつながるかと、手数料の仕組みで比べてください。比べるときは、送客の数ではなく、来店と利益で見るのが確かです。FooDXは特定のサービスを勧める立場ではなく、ツール会社からの紹介料は原則として受け取っていません。</li>
+      <li><strong>客とのつながりは、店の側にも残しておきます。</strong>AIと予約サービスを通る客が増えるほど、店が直接連絡できる常連の価値は上がります。AIを通らない関係は、<a href="/lab/ai%E3%81%AB%E9%A0%BC%E3%82%89%E3%81%AA%E3%81%84%E5%B8%B8%E9%80%A3%E3%81%A5%E3%81%8F%E3%82%8A">AIに頼らない常連づくり</a>で整理しています。</li>
+      <li><strong>AIだけに寄せすぎない。</strong>AIの推薦を受けて行動する前に確かめる人は、米国で93%以上です（Yext、2026年）。AIの一覧に出たあとも、客はGoogleマップや口コミで店を確かめます。予約の準備と、確かめても崩れない情報は、セットで整えます。</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>米国のAIモードの予約は、試験機能から始まり、1年足らずで米国の全ユーザーと英語圏の8か国に広がりました。仕組みは日本の空席検索とほぼ同じで、店が一覧に出るかどうかは、連携先の予約サービスに空席を出しているかで決まります。まずは準備リストの1つ目、使っている予約サービスが連携先かどうかを確かめるところから始めてみてください。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>Google「AI Mode in Search gets new agentic features and expands globally」（2025年8月21日） <a href="https://blog.google/products/search/ai-mode-agentic-personalized/" target="_blank" rel="noopener">https://blog.google/products/search/ai-mode-agentic-personalized/</a></li>
+      <li>Google AIモードのレストラン予約（米国、GSMArena、2025年11月） <a href="https://m.gsmarena.com/googles_ai_mode_expands_agentic_restaurant_reservations_flight_deals_canvas-news-70334.php" target="_blank" rel="noopener">https://m.gsmarena.com/googles_ai_mode_expands_agentic_restaurant_reservations_flight_deals_canvas-news-70334.php</a></li>
+      <li>Google「Booking restaurants in the UK just got easier with AI in Search」（2026年4月10日） <a href="https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/ai-mode-restaurants-uk/" target="_blank" rel="noopener">https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/ai-mode-restaurants-uk/</a></li>
+      <li>WinBuzzer「Google AI Mode Rolls Out Restaurant Booking to 8 Countries」（2026年4月13日） <a href="https://winbuzzer.com/2026/04/13/google-ai-mode-rolls-out-restaurant-booking-to-8-countries-xcxwbn/" target="_blank" rel="noopener">https://winbuzzer.com/2026/04/13/google-ai-mode-rolls-out-restaurant-booking-to-8-countries-xcxwbn/</a></li>
+      <li>PPC Land「Google's AI Mode now books UK restaurants」（2026年4月14日） <a href="https://ppc.land/googles-ai-mode-now-books-uk-restaurants-meet-the-8-partner-platforms/" target="_blank" rel="noopener">https://ppc.land/googles-ai-mode-now-books-uk-restaurants-meet-the-8-partner-platforms/</a></li>
+      <li>Google検索ヘルプ「Use AI Mode to check local availability and pricing」 <a href="https://support.google.com/websearch/answer/17104441" target="_blank" rel="noopener">https://support.google.com/websearch/answer/17104441</a></li>
+      <li>窓の杜「Google検索の『AI モード』に［レストランの予約検索］機能」（2026年11月9日） <a href="https://forest.watch.impress.co.jp/docs/news/2154879.html" target="_blank" rel="noopener">https://forest.watch.impress.co.jp/docs/news/2154879.html</a></li>
+      <li>Firestarter Forum「Google Will Book Your Customer Before They Ever Call You」（2026年10月27日） <a href="https://firestarterforum.substack.com/p/google-will-book-your-customer-before" target="_blank" rel="noopener">https://firestarterforum.substack.com/p/google-will-book-your-customer-before</a></li>
+      <li>Tiquo「When AI agents book for guests, who owns the guest?」（2026年12月7日） <a href="https://www.tiquo.co/en/blog/ai-agents-booking-who-owns-the-guest" target="_blank" rel="noopener">https://www.tiquo.co/en/blog/ai-agents-booking-who-owns-the-guest</a></li>
+      <li>Uberall調査（Bloom Intelligence） <a href="https://bloomintelligence.com/blog/ai-restaurant-discovery/" target="_blank" rel="noopener">https://bloomintelligence.com/blog/ai-restaurant-discovery/</a></li>
+      <li>Yext AIへの信頼と意思決定 <a href="https://www.yext.com/blog/7-data-backed-facts-on-ai-trust-and-consumer-decision-making-in-2026" target="_blank" rel="noopener">https://www.yext.com/blog/7-data-backed-facts-on-ai-trust-and-consumer-decision-making-in-2026</a></li>
+    </ol>
+    <p class="note">サービスの動きは、Googleの公式発表と報道（各出典の日付時点）から整理しました。日本の空席検索は2026年11月の報道からです。UberallとYextの数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。Uberall、Yext、Firestarter Forum、Tiquoは、集客支援や予約ソフトの事業者による調査・解説です。各サービスの提供範囲や連携先は変わることがあります。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">使っている予約サービスは、AIの予約につながっているか。いまの予約の受け方を話すと、確かめることと準備の順番をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-aimode-us&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-aimode-us&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/ai%E3%81%8C%E4%BA%88%E7%B4%84%E3%81%BE%E3%81%A7%E4%BB%A3%E8%A1%8C%E3%81%99%E3%82%8B%E6%99%82%E4%BB%A3">
+          <img src="/assets/lab/346f0f26d75f.png" alt="AIが予約まで代行する時代、飲食店は何を準備するか" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.18</span><span class="related-name">AIが予約まで代行する時代、飲食店は何を準備するか</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E9%9B%86%E5%AE%A2%E3%82%92%E6%9D%A5%E5%BA%97%E3%81%A8%E5%88%A9%E7%9B%8A%E3%81%A7%E6%B8%AC%E3%82%8B">
+          <img src="/assets/lab/e3866b0c5e82.png" alt="集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.11</span><span class="related-name">集客を「来店と利益」で測る ── 媒体の管理画面だけでは見えないもの</span></span>
+        </a>
+        <a class="related-card" href="/lab/ai%E3%81%AB%E9%A0%BC%E3%82%89%E3%81%AA%E3%81%84%E5%B8%B8%E9%80%A3%E3%81%A5%E3%81%8F%E3%82%8A">
+          <img src="/assets/lab/b871c4edabdd.png" alt="AIに頼らない常連づくり ── 集客の4つ目の層" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.14</span><span class="related-name">AIに頼らない常連づくり ── 集客の4つ目の層</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-aimode-us&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-aimode-us&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<!-- fx:footer -->
+<div class="fx-footer" role="contentinfo">
+  <div class="fx-footer-in">
+    <div class="fx-footer-grid">
+        <div>
+          <p class="fx-footer-h">集客・口コミ</p>
+          <ul>
+            <li><a href="/tools/google-review-reply/">Googleマップ クチコミ返信</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">人・シフト</p>
+          <ul>
+            <li><a href="/tools/shift/">シフト</a></li>
+            <li><a href="/tools/evaluation-interview/">評価面談シート</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">売上・数字</p>
+          <ul>
+            <li><a href="/tools/flra/">FLRAチェック</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">お金・支払い</p>
+          <ul>
+            <li><span class="fx-soon">資金繰り表（準備中）</span></li>
+            <li><span class="fx-soon">家賃・固定費の支払予定（準備中）</span></li>
+            <li><span class="fx-soon">光熱費の記録（準備中）</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">仕入・メニュー</p>
+          <ul>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+            <li><a href="/contact">発注・在庫係</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">衛生・記録</p>
+          <ul>
+            <li><a href="/tools/haccp/">HACCP</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-grid fx-footer-grid2">
+        <div>
+          <p class="fx-footer-h">はじめる</p>
+          <ul>
+            <li><a href="/pricing/">料金</a></li>
+            <li><a href="/pricing/#plans">伴走プラン</a></li>
+            <li><a href="https://app.foodx.co.jp/signup?from=lab_footer">無料ではじめる</a></li>
+            <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">読む・相談する</p>
+          <ul>
+            <li><a href="/lab/" aria-current="page">Lab（提言・実践知）</a></li>
+            <li><a href="/kabeuchi/">AIに相談</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
+            <li><a href="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">そのほかのサービス</p>
+          <ul>
+            <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+            <li><a href="/reo">予約体験最適化（REO）</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">規約・ポリシー</p>
+          <ul>
+            <li><a href="/terms">利用規約</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-bottom">
+      <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+      <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
+    </div>
+  </div>
+</div>
+<!-- /fx:footer -->
+</body>
+</html>
