@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目</title>
+<meta name="description" content="Googleビジネスプロフィールで飲食店が編集できる18項目を、Googleマップの情報を外部に渡す公開の窓口（Places API）の仕様と突き合わせました。読めるのは10項目、一部が2項目、読めないのは6項目。わかったことと、まず見直す5つをまとめます。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%81%A7ai%E3%81%AB%E8%AA%AD%E3%81%BE%E3%82%8C%E3%82%8B%E9%A0%85%E7%9B%AE">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目">
+<meta property="og:description" content="Googleビジネスプロフィールで飲食店が編集できる18項目を、Googleマップの情報を外部に渡す公開の窓口（Places API）の仕様と突き合わせました。読めるのは10項目、一部が2項目、読めないのは6項目。わかったことと、まず見直す5つをまとめます。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%81%A7ai%E3%81%AB%E8%AA%AD%E3%81%BE%E3%82%8C%E3%82%8B%E9%A0%85%E7%9B%AE">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/ac426de7d98d.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目", "description": "Googleビジネスプロフィールで飲食店が編集できる18項目を、Googleマップの情報を外部に渡す公開の窓口（Places API）の仕様と突き合わせました。読めるのは10項目、一部が2項目、読めないのは6項目。わかったことと、まず見直す5つをまとめます。", "image": "https://www.foodx.co.jp/assets/lab/ac426de7d98d.png", "datePublished": "2027-01-15", "dateModified": "2027-01-15", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%81%A7ai%E3%81%AB%E8%AA%AD%E3%81%BE%E3%82%8C%E3%82%8B%E9%A0%85%E7%9B%AE"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
+</head>
+<body>
+<!-- fx:header -->
+<div class="fx-header" role="banner">
+  <div class="fx-header-in">
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <nav class="fx-nav" aria-label="メインメニュー">
+      <details class="fx-tools">
+        <summary>ツール<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="fx-mega"><div class="fx-mega-in">
+          <div class="fx-mega-grid">
+          <div class="fx-mega-col"><p class="fx-mega-h">集客・口コミ</p>
+            <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM7 8h10M7 12h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">人・シフト</p>
+            <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+            <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">売上・数字</p>
+            <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">お金・支払い</p>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">仕入・メニュー</p>
+            <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+            <a class="fx-mi" href="/contact"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">衛生・記録</p>
+            <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+          </div>
+          </div>
+          <div class="fx-mega-foot">
+            <a href="/pricing/">すべてのツールと料金を見る →</a>
+            <a href="/kabeuchi/">どれを使うか、AIに相談する（無料） →</a>
+            <span>「準備中」は、使えるようになった時点でお知らせします</span>
+          </div>
+        </div></div>
+      </details>
+      <a href="/pricing/">料金</a>
+      <a href="/pricing/#plans">伴走プラン</a>
+      <a href="/lab/" aria-current="page">Lab</a>
+    </nav>
+    <div class="fx-actions">
+      <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=lab_header">無料ではじめる</a>
+      <details class="fx-menu">
+        <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="fx-drawer">
+          <details class="fx-drawer-tools" open>
+            <summary>ツール<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="fx-drawer-list">
+              <p class="fx-mega-h">集客・口コミ</p>
+              <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+              <p class="fx-mega-h">人・シフト</p>
+              <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+              <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+              <p class="fx-mega-h">売上・数字</p>
+              <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+              <p class="fx-mega-h">お金・支払い</p>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+              <p class="fx-mega-h">仕入・メニュー</p>
+              <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+              <a class="fx-mi" href="/contact"><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+              <p class="fx-mega-h">衛生・記録</p>
+              <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+            </div>
+          </details>
+          <a href="/pricing/">料金</a>
+          <a href="/pricing/#plans">伴走プラン</a>
+          <a href="/lab/" aria-current="page">Lab</a>
+          <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+<!-- /fx:header -->
+<main class="wrap">
+  <article class="article">
+    <h1>Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目</h1>
+    <div class="meta">公開日：2027年1月15日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/ac426de7d98d.png" alt="Googleビジネスプロフィールで、AIに読まれる項目・読まれない項目">
+    <p>Googleビジネスプロフィールには、店名や営業時間のほかにも、説明文、メニュー、属性、投稿など、たくさんの項目があります。「全部埋めましょう」とよく言われますが、手が回らないお店も多いと思います。では、AIに読まれているのは、どの項目なのでしょうか。</p>
+    <p>GoogleのAIモードなど、Google社内のAIがどの項目をどう使っているかは公表されていません。一方で、Google以外のアプリやAIのサービスがGoogleマップの店の情報を読むための「公開の窓口」は、仕様が公開されています。そこでFooDXで、ビジネスプロフィールで店が編集できる18項目を、その公開の仕様と1つずつ突き合わせました。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>ビジネスプロフィールで飲食店が編集できる18項目のうち、公開の窓口で読めるのは10項目、一部だけ読めるのが2項目、読めないのが6項目でした。</li>
+        <li>読めるのは、店名・住所・営業時間・電話番号など「決まった形の事実」です。読めないのは、ビジネスの説明・メニュー・投稿・口コミへの返信など、店が文章で書く項目でした。</li>
+        <li>事実の項目は、ビジネスプロフィールで正しく保つ。文章で書く項目は、同じ内容を公式サイトにも文字で載せる。この2つを分けて考えると、手の回し方が決まります。</li>
+      </ol>
+    </div>
+
+    <h2>なぜビジネスプロフィールの項目を見直すのか</h2>
+    <p>Google上に情報がある飲食店は86%ありますが、AIの推薦に出るのは17%です（Uberall、2026年5月）。Googleマップで店を調べたことがある人のうち、情報が不足していれば別の店を選ぶと答えた人は36.0%でした（FINEXT、2026年2月）。ビジネスプロフィールは、AIに読まれる入口であり、客が確かめに来る場所でもあります。限られた時間でどの項目から手を入れるかを決めるために、「どの項目が機械に読まれる形で外に出ているか」を確かめました。</p>
+
+    <h2>調べ方</h2>
+    <ul>
+      <li><strong>ビジネスプロフィールの項目</strong>：Googleビジネスプロフィール ヘルプ「ビジネス プロフィールを編集する」に挙がっている「編集できる情報」から、飲食店に関係する16項目を選び（営業時間は、主な営業時間・特別営業時間・詳しい営業時間・臨時休業の4つに分けて数えています）、別の機能として管理する「投稿」と「口コミへの返信」を足して18項目にしました。ホテル専用・小売専用の項目などは除いています。</li>
+      <li><strong>公開の窓口</strong>：Googleマップの店の情報を、外部のアプリやサービスが読み取るための仕組み（Places API）の、項目の一覧と定義を見ました。あわせて、GoogleのAI（Gemini）に地図の情報を渡す仕組み（Grounding with Google Maps）の説明も確かめました。</li>
+      <li><strong>判定</strong>：対応する項目があれば「読める」、一部だけあれば「一部」、なければ「読めない」としました。確認日は2026年12月24日です。</li>
+    </ul>
+
+    <h2>結果：18項目のうち、公開の窓口で読めるのは10項目</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>ビジネスプロフィールの項目</th><th>公開の窓口で</th><th>窓口で読める形</th></tr></thead>
+        <tbody>
+          <tr><td>1. ビジネス名</td><td>読める</td><td>店名</td></tr>
+          <tr><td>2. カテゴリ</td><td>読める</td><td>主な種類と、種類の一覧</td></tr>
+          <tr><td>3. 住所とピンの位置</td><td>読める</td><td>住所と緯度・経度</td></tr>
+          <tr><td>4. 営業時間</td><td>読める</td><td>曜日ごとの営業時間</td></tr>
+          <tr><td>5. 特別営業時間</td><td>読める</td><td>直近の営業時間に反映される</td></tr>
+          <tr><td>6. 詳しい営業時間（ランチ、テイクアウトなど）</td><td>読める</td><td>主な営業時間とは別の時間帯</td></tr>
+          <tr><td>7. 臨時休業・閉業</td><td>読める</td><td>営業中・臨時休業・閉業の別</td></tr>
+          <tr><td>8. 電話番号</td><td>読める</td><td>主な番号（追加の番号は対応する項目なし）</td></tr>
+          <tr><td>9. ウェブサイト</td><td>読める</td><td>サイトのURL</td></tr>
+          <tr><td>10. 開業日</td><td>読める</td><td>開業日</td></tr>
+          <tr><td>11. 属性</td><td>一部</td><td>テイクアウト、配達、店内飲食、予約可、屋外席、ビール・ワインの提供、子ども向けメニュー、支払い方法、駐車場、バリアフリーなど。窓口にない属性もある</td></tr>
+          <tr><td>12. 写真と動画</td><td>一部</td><td>写真は読める。動画は対応する項目なし</td></tr>
+          <tr><td>13. ソーシャルメディアのリンク</td><td>読めない</td><td>―</td></tr>
+          <tr><td>14. ビジネスの説明</td><td>読めない</td><td>―（Googleが用意する紹介文やAIの要約は別にある）</td></tr>
+          <tr><td>15. メニュー（品名と価格）</td><td>読めない</td><td>―</td></tr>
+          <tr><td>16. 予約・注文のリンク</td><td>読めない</td><td>―（「予約できるか」の有無だけは属性で読める）</td></tr>
+          <tr><td>17. 投稿（最新情報）</td><td>読めない</td><td>―</td></tr>
+          <tr><td>18. 口コミへの返信</td><td>読めない</td><td>―（口コミの本文は読めるが、店の返信は含まれない）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>読める10項目は、店名、住所、営業時間、電話番号など、決まった形で書ける事実です。読めない6項目は、ビジネスの説明、メニュー、投稿、口コミへの返信など、店が文章や自由な形で書く項目でした。</p>
+
+    <h2>店は書けないが、窓口で読める情報</h2>
+    <p>反対に、店が編集できないのに、公開の窓口で読める情報もあります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>情報</th><th>誰が作るか</th></tr></thead>
+        <tbody>
+          <tr><td>評価と口コミの件数</td><td>客</td></tr>
+          <tr><td>口コミの本文（数件）</td><td>客</td></tr>
+          <tr><td>口コミをもとにしたAIの要約</td><td>Google（AIで作成）</td></tr>
+          <tr><td>店のAIの要約・紹介文</td><td>Google</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Geminiに地図の情報を渡す仕組みの説明でも、渡す情報の例として、場所・口コミ・写真・住所・営業時間が挙がっています（いまは英語の質問と回答のみ）。AIに読まれる情報には、客が書いた口コミと、それをもとにしたGoogleの要約が含まれているということです。</p>
+
+    <h2>この突き合わせからわかること</h2>
+    <h3>1. 事実の項目は、間違いがそのまま外に出る</h3>
+    <p>営業時間、特別営業時間、臨時休業、電話番号は、決まった形のまま外のサービスに渡ります。年末年始の営業時間を入れ忘れれば、その誤りも同じように渡ります。いちばん先に見直すのは、この事実の項目です。特別営業時間の入れ方は、<a href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</a>で紹介しています。</p>
+    <h3>2. 文章で書く項目は、公式サイトにも載せる</h3>
+    <p>ビジネスの説明やメニューは、公開の窓口では読めません。けれど、AIは店の公式サイトも読みます。説明文やメニューと価格は、同じ内容を公式サイトにも文字で載せておくと、ビジネスプロフィールの窓口を通らないAIにも届きます。ビジネスプロフィールのウェブサイト欄から公式サイトへつながっていれば、その道筋もはっきりします。</p>
+    <h3>3. 口コミは読まれるが、店は書けない</h3>
+    <p>口コミの本文と、その要約は窓口で読めます。店が直接書けない分、料理名や利用シーンが入った具体的な口コミが集まるかどうかが、AIに伝わる店の姿を左右します。口コミへの返信は窓口では読めませんが、Googleマップで店を確かめる客は読んでいます。返信は、AIのためではなく、確かめに来る人のために続けてください。</p>
+    <h3>4. 予約は「できるか」までしか伝わらない</h3>
+    <p>窓口で読めるのは「予約できる」という属性だけで、予約リンクそのものはありません。AIが空席を確かめて予約に進む流れは、予約サービスとの連携で動いています。予約の準備は、<a href="/lab/ai%E3%81%8C%E4%BA%88%E7%B4%84%E3%81%BE%E3%81%A7%E4%BB%A3%E8%A1%8C%E3%81%99%E3%82%8B%E6%99%82%E4%BB%A3">AIが予約まで代行する時代、飲食店は何を準備するか</a>で整理しています。</p>
+
+    <h2>ビジネスプロフィールで、まず見直す5つ</h2>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>見直すこと</th><th>中身</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>1. 営業時間・特別営業時間・臨時休業</td><td>曜日ごとの時間、祝日や年末年始の特別営業時間、臨時休業の設定が、いまの営業と合っているか</td></tr>
+          <tr><td>□</td><td>2. 電話番号・ウェブサイト</td><td>主な電話番号が、予約を受けている番号と同じか。ウェブサイトのURLが、いまの公式サイトにつながるか</td></tr>
+          <tr><td>□</td><td>3. 属性</td><td>予約可、テイクアウト、支払い方法、子ども向けメニューなど、当てはまる属性をすべて選んでいるか</td></tr>
+          <tr><td>□</td><td>4. 説明とメニューを公式サイトにも</td><td>ビジネスの説明とメニュー（品名と価格）と同じ内容を、公式サイトにも文字で載せているか</td></tr>
+          <tr><td>□</td><td>5. 口コミへの返信</td><td>料理名が入った口コミにお礼を返しているか。返信は、確かめに来る客に読まれる</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>この突き合わせの限界</h2>
+    <ul>
+      <li>確かめたのは、外部に公開されている仕様です。GoogleのAIモードやGeminiのアプリなど、Google社内のAIがどの項目を使っているかは公表されていないため、わかりません。社内では、説明文やメニューが使われている可能性もあります。</li>
+      <li>ChatGPTなど、Google以外の会社のAIが、どこから店の情報を得ているかは会社ごとに違い、この記事では確かめていません。</li>
+      <li>「読めない」は「意味がない」という意味ではありません。読めない項目も、Googleマップで店を確かめる客には読まれています。</li>
+      <li>仕様は変わることがあります。確認日（2026年12月24日）時点の結果として読んでください。</li>
+    </ul>
+
+    <h2>FooDXの見立て</h2>
+    <ul>
+      <li><strong>AIに確実に伝わるのは、文章より事実です。</strong>手が回らないときは、説明文を練るより先に、営業時間と特別営業時間、電話番号を正しく保つことをおすすめします。間違った事実は、そのままの形で外に出ていくからです。</li>
+      <li><strong>文章の置き場所は、公式サイトです。</strong>ビジネスプロフィールは、事実を正しく渡す場所と、公式サイトへの入口と考えると整理しやすくなります。説明文やメニューを公式サイトに文字で載せておけば、AIの読み方が変わっても困りません。</li>
+      <li><strong>仕様は、定期的に確かめます。</strong>公開の窓口の項目は、仕様の更新で増えたり変わったりします。FooDXでは、根拠データを更新する四半期ごとに、この突き合わせも見直す予定です。</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>ビジネスプロフィールの18項目のうち、公開の窓口で読めるのは10項目でした。読めるのは事実の項目、読めないのは文章で書く項目です。まずは見直す5つの1つ目、営業時間・特別営業時間・臨時休業が、いまの営業と合っているかを確かめてみてください。ビジネスプロフィールの点検をAIと進める方法は、<a href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</a>で紹介しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>Googleビジネスプロフィール ヘルプ「ビジネス プロフィールを編集する」 <a href="https://support.google.com/business/answer/3039617?hl=ja" target="_blank" rel="noopener">https://support.google.com/business/answer/3039617?hl=ja</a></li>
+      <li>Google Maps Platform「Place Data Fields (New)」 <a href="https://developers.google.com/maps/documentation/places/web-service/data-fields" target="_blank" rel="noopener">https://developers.google.com/maps/documentation/places/web-service/data-fields</a></li>
+      <li>Google Maps Platform「REST Resource: places」 <a href="https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places" target="_blank" rel="noopener">https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places</a></li>
+      <li>Gemini API「Grounding with Google Maps」 <a href="https://ai.google.dev/gemini-api/docs/maps-grounding" target="_blank" rel="noopener">https://ai.google.dev/gemini-api/docs/maps-grounding</a></li>
+      <li>Uberall調査（Bloom Intelligence） <a href="https://bloomintelligence.com/blog/ai-restaurant-discovery/" target="_blank" rel="noopener">https://bloomintelligence.com/blog/ai-restaurant-discovery/</a></li>
+      <li>FINEXT Googleマップの利用実態調査（SYNCAD） <a href="https://syncad.jp/news/96818/" target="_blank" rel="noopener">https://syncad.jp/news/96818/</a></li>
+    </ol>
+    <p class="note">項目の突き合わせは、FooDXが上の公開資料をもとに行いました（2026年12月24日確認）。UberallとFINEXTの数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。Uberallは集客支援の事業者による調査、FINEXTはGoogleマップで店を調べたことがある全国20〜60代に絞った調査で、国民全体の値ではありません。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">ビジネスプロフィールのどこから手を入れるか。いまの登録内容や気になっている項目を話すと、見直す順番をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-gbp-fields&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-gbp-fields&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/477b6db74f75.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.09</span><span class="related-name">【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">
+          <img src="/assets/lab/fc72b56eea54.png" alt="年末年始の営業時間を、AIとGoogleマップに正しく伝える手順" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.02</span><span class="related-name">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E8%87%AA%E5%BA%97%E3%81%8Cai%E3%81%AB%E5%87%BA%E3%82%8B%E3%81%8B5%E5%88%86%E3%81%A7%E7%A2%BA%E3%81%8B%E3%82%81%E3%82%8B%E6%96%B9%E6%B3%95">
+          <img src="/assets/lab/03e3abec87fb.png" alt="自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.04</span><span class="related-name">自店がAIに出るか、5分で確かめる方法（質問テンプレートつき）</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-gbp-fields&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-gbp-fields&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<!-- fx:footer -->
+<div class="fx-footer" role="contentinfo">
+  <div class="fx-footer-in">
+    <div class="fx-footer-grid">
+        <div>
+          <p class="fx-footer-h">集客・口コミ</p>
+          <ul>
+            <li><a href="/tools/google-review-reply/">Googleマップ クチコミ返信</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">人・シフト</p>
+          <ul>
+            <li><a href="/tools/shift/">シフト</a></li>
+            <li><a href="/tools/evaluation-interview/">評価面談シート</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">売上・数字</p>
+          <ul>
+            <li><a href="/tools/flra/">FLRAチェック</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">お金・支払い</p>
+          <ul>
+            <li><span class="fx-soon">資金繰り表（準備中）</span></li>
+            <li><span class="fx-soon">家賃・固定費の支払予定（準備中）</span></li>
+            <li><span class="fx-soon">光熱費の記録（準備中）</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">仕入・メニュー</p>
+          <ul>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+            <li><a href="/contact">発注・在庫係</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">衛生・記録</p>
+          <ul>
+            <li><a href="/tools/haccp/">HACCP</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-grid fx-footer-grid2">
+        <div>
+          <p class="fx-footer-h">はじめる</p>
+          <ul>
+            <li><a href="/pricing/">料金</a></li>
+            <li><a href="/pricing/#plans">伴走プラン</a></li>
+            <li><a href="https://app.foodx.co.jp/signup?from=lab_footer">無料ではじめる</a></li>
+            <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">読む・相談する</p>
+          <ul>
+            <li><a href="/lab/" aria-current="page">Lab（提言・実践知）</a></li>
+            <li><a href="/kabeuchi/">AIに相談</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
+            <li><a href="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">そのほかのサービス</p>
+          <ul>
+            <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+            <li><a href="/reo">予約体験最適化（REO）</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">規約・ポリシー</p>
+          <ul>
+            <li><a href="/terms">利用規約</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-bottom">
+      <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+      <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
+    </div>
+  </div>
+</div>
+<!-- /fx:footer -->
+</body>
+</html>
