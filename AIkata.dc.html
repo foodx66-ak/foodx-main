@@ -167,24 +167,27 @@ body{margin:0;}
   .util-drop-menu{left:0;right:auto;}
 }
 /* ===== Hero（2026-11 ファーストビュー：絵を画面の高さに合わせる） ===== */
-.hero{position:relative;padding:0;background:#FFFDF0;}
-.hero-fit{display:flex;flex-direction:column;height:calc(100vh - 106px);height:calc(100svh - 106px);min-height:500px;}
-.hero-copy{flex:none;width:100%;max-width:1180px;margin:0 auto;padding:clamp(20px,4vh,56px) 24px clamp(12px,2.4vh,28px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,20px);text-align:center;}
-.hero-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#9A6012;}
-.hero-title{margin:0;font-weight:900;font-size:clamp(32px,min(5vw,7vh),72px);line-height:1.12;letter-spacing:-0.03em;}
+.hero{position:relative;padding:0;background:var(--accent,#FFE100);}
+.hero-fit{display:flex;flex-direction:column;height:calc(100vh - 106px);height:calc(100svh - 106px);min-height:560px;}
+.hero-copy{flex:none;width:100%;max-width:1180px;margin:0 auto;padding:clamp(18px,3.4vh,44px) 24px clamp(14px,2.6vh,30px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.7vh,18px);text-align:center;}
+.hero-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#1A1A1A;}
+.hero-title{margin:0;font-weight:900;font-size:clamp(40px,min(7.4vw,11.5vh),116px);line-height:1.12;letter-spacing:-0.03em;}
 .hero-title .nw{white-space:nowrap;}
+.hero-lead .nw2{display:inline-block;}
+.hero .hero-note{color:#1A1A1A;font-weight:700;}
 @media (min-width:641px){.hero-br{display:none;}}
-.hero-mark{text-decoration:underline;text-decoration-color:var(--accent,#FFE100);text-decoration-thickness:10px;text-underline-offset:4px;text-decoration-skip-ink:none;}
-.hero-lead{margin:0;max-width:760px;font-size:clamp(15px,min(1.4vw,2.2vh),18px);line-height:1.9;color:#555;text-wrap:pretty;}
+.hero-mark{display:inline-block;background:#1A1A1A;color:var(--accent,#FFE100);border-radius:.14em;padding:0 .16em;margin-left:.02em;letter-spacing:0;}
+.hero-lead{margin:0;max-width:760px;font-size:clamp(15px,min(1.4vw,2.2vh),18px);line-height:1.8;font-weight:700;color:#1A1A1A;text-wrap:pretty;}
 .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;box-sizing:border-box;}
-.hero-btn--primary{background:var(--accent,#FFE100);color:#1A1A1A;}
-.hero-btn--primary:hover{background:#ffea4d;}
+.hero-btn--primary{background:#1A1A1A;color:#fff;}
+.hero-btn--primary:hover{background:#333;}
 .hero-btn--secondary{background:#fff;color:#1A1A1A;border:1.5px solid #1A1A1A;}
 .hero-btn--secondary:hover{background:#F1F1ED;}
 .hero-art{flex:1 1 auto;min-height:160px;display:flex;align-items:flex-end;justify-content:center;padding:0 clamp(0px,2vw,24px);}
+.hero-art picture{display:contents;}
 .hero-img{display:block;height:100%;width:auto;max-width:min(100%,1600px);object-fit:contain;object-position:50% 100%;}
-.hero-proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding:20px 24px 36px;font-size:13px;color:#555;}
+.hero-proof{background:#FFFDF0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding:20px 24px 36px;font-size:13px;color:#555;}
 .hero-proof b{color:#1A1A1A;font-weight:900;font-size:15px;margin-right:.6em;}
 .hero-band{background:#1A1A1A;}
 .hero-band p{max-width:1180px;margin:0 auto;padding:16px 24px;font-size:15px;font-weight:700;color:#fff;text-align:center;}
@@ -204,11 +207,10 @@ body{margin:0;}
   }
   .hero-eyebrow{font-size:12px;letter-spacing:.06em;line-height:1.5;}
   .hero-title{
-    font-size:clamp(26px,7vw,34px);
-    line-height:1.3;
+    font-size:clamp(48px,16.5vw,84px);
+    line-height:1.16;
     letter-spacing:-0.02em;
   }
-  .hero-mark{text-decoration-thickness:6px;text-underline-offset:3px;}
   .hero-lead{
     font-size:15px;
     line-height:1.9;
@@ -346,7 +348,7 @@ body{margin:0;}
       <div class="hero-copy">
         <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
         <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<br class="hero-br"><span class="nw"><span class="hero-mark">判断</span></span></h1>
-        <p class="hero-lead">お店の記録と数字をつないで、今決めることを見えるようにします。集計や下書きはAIが動き、最後に決めるのは社長です。何から始めるかは、AIに話せば、課題を整理して合う飲食店ツールを提案します。相談は無料、飲食店ツールは使った分だけクレジットで。</p>
+        <p class="hero-lead">シフト、衛生の記録、クチコミ、売上と費用。ばらばらの記録をつないで、<span class="nw2">今日決めることを、1つの画面に出します。</span></p>
         <div class="hero-ctas">
           <a class="hero-btn hero-btn--primary" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる</a>
           <a class="hero-btn hero-btn--secondary" href="#pricing">料金を見る</a>
@@ -354,10 +356,11 @@ body{margin:0;}
         <p class="hero-note">カード登録なし。<br>登録すると1,000クレジットを贈ります（3か月有効）。</p>
       </div>
       <div class="hero-art">
-        <img class="hero-img" src="/assets/hero/foodx-hero-pop.svg" width="1600" height="600" fetchpriority="high" alt="スマホのAIが一軒の店を照らし、店先に行列ができ、利益の棒グラフと矢印が伸びていくイラスト">
+        <picture><source media="(max-width:760px)" srcset="/assets/hero/aikata-connect-sp.svg" width="780" height="900"><img class="hero-img" src="/assets/hero/aikata-connect.svg" width="1600" height="640" fetchpriority="high" alt="シフト、衛生の記録、売上と費用、クチコミ、Slack、評価面談の記録が線でつながり、1つの画面に「決めることは、3件。ほかは大丈夫」と出ている見本"></picture>
       </div>
     </div>
     <div class="hero-proof">
+      <span>※ 画面は見本です</span>
       <span><b>500社超</b>2000年からのWeb支援</span>
     </div>
     <div class="hero-band"><p>相談は、何度でも無料。飲食店ツールは、使った分だけ。</p></div>
