@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>1軒の店の情報は何か所に載っているか ── 全部洗い出してみた</title>
+<meta name="description" content="都内の串焼き店1軒の情報が載っている場所を洗い出すと16か所、店が管理しているのはそのうち7か所でした。比べられた11か所では電話番号が4通り、予算が9通り。実測の結果と、自店の掲載先を洗い出す5つの手順・点検表をまとめました。">
+<link rel="canonical" href="https://www.foodx.co.jp/lab/1%E8%BB%92%E3%81%AE%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E4%BD%95%E3%81%8B%E6%89%80%E3%81%AB%E8%BC%89%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIkata｜FooDX合同会社">
+<meta property="og:title" content="1軒の店の情報は何か所に載っているか ── 全部洗い出してみた">
+<meta property="og:description" content="都内の串焼き店1軒の情報が載っている場所を洗い出すと16か所、店が管理しているのはそのうち7か所でした。比べられた11か所では電話番号が4通り、予算が9通り。実測の結果と、自店の掲載先を洗い出す5つの手順・点検表をまとめました。">
+<meta property="og:url" content="https://www.foodx.co.jp/lab/1%E8%BB%92%E3%81%AE%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E4%BD%95%E3%81%8B%E6%89%80%E3%81%AB%E8%BC%89%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B">
+<meta property="og:image" content="https://www.foodx.co.jp/assets/lab/6c0d724a7d75.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "1軒の店の情報は何か所に載っているか ── 全部洗い出してみた", "description": "都内の串焼き店1軒の情報が載っている場所を洗い出すと16か所、店が管理しているのはそのうち7か所でした。比べられた11か所では電話番号が4通り、予算が9通り。実測の結果と、自店の掲載先を洗い出す5つの手順・点検表をまとめました。", "image": "https://www.foodx.co.jp/assets/lab/6c0d724a7d75.png", "datePublished": "2027-01-13", "dateModified": "2027-01-13", "author": {"@type": "Organization", "name": "FooDX合同会社", "url": "https://www.foodx.co.jp/"}, "publisher": {"@type": "Organization", "name": "FooDX合同会社", "logo": {"@type": "ImageObject", "url": "https://www.foodx.co.jp/assets/foodx-logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.foodx.co.jp/lab/1%E8%BB%92%E3%81%AE%E5%BA%97%E3%81%AE%E6%83%85%E5%A0%B1%E3%81%AF%E4%BD%95%E3%81%8B%E6%89%80%E3%81%AB%E8%BC%89%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%8B"}, "inLanguage": "ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;line-height:1.9;}
+:root{--accent:#FFE100;}
+.util-drop{position:relative;}
+.util-drop-menu{position:absolute;top:100%;right:0;margin-top:6px;background:#fff;border:1px solid #ececec;border-radius:14px;box-shadow:0 14px 38px rgba(0,0,0,0.12);padding:8px;min-width:266px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease, visibility .18s;z-index:70;}
+.util-drop:hover .util-drop-menu,.util-drop:focus-within .util-drop-menu{opacity:1;visibility:visible;transform:translateY(0);}
+.util-drop-menu a{display:block;padding:10px 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:#333;text-decoration:none;transition:background .15s ease;}
+.util-drop-menu a:hover{background:#FFFBE0;color:#1A1A1A;}
+.util-bar-inner nav a,.util-bar-inner .util-drop>span{white-space:nowrap;}
+.util-link{font-size:12.5px;font-weight:600;color:#e5e5e5;text-decoration:none;}
+.util-link:hover,.util-link.current{color:var(--accent,#FFE100);}
+.util-link.util-ai{color:#C4B5FD;}
+.util-link.util-ai:hover,.util-link.util-ai.current{color:#DDD6FE;}
+header.site{position:sticky;top:0;z-index:50;background:rgba(250,250,250,0.85);backdrop-filter:blur(12px);border-bottom:1px solid #eee;}
+header.site .wrap{max-width:1180px;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+header.site nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+header.site nav a{font-size:14px;font-weight:500;color:#444;text-decoration:none;}
+header.site nav a:hover{color:#1A1A1A;}
+header.site nav a.cta-nav{display:inline-flex;align-items:center;gap:8px;background:#6D28D9;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;}
+header.site nav a.cta-nav:hover{background:#5B21B6;color:#FFFFFF;}
+a{color:#BA7517;}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+.article{background:#fff;margin:32px auto 48px;border-radius:22px;box-shadow:0 4px 24px rgba(0,0,0,0.05);padding:48px 44px;}
+.article h1{font-size:clamp(26px,4vw,38px);line-height:1.35;letter-spacing:-0.02em;margin:0 0 14px;}
+.meta{font-size:13px;color:#999;margin-bottom:28px;}
+.feat{width:100%;height:auto;border-radius:14px;margin:0 0 32px;display:block;}
+.article img{max-width:100%;height:auto;border-radius:10px;}
+.article h2{font-size:24px;margin:40px 0 14px;border-top:2px solid #FFE100;padding-top:20px;}
+.article h3{font-size:19px;margin:28px 0 10px;}
+.article p{margin:0 0 18px;}
+.article ul,.article ol{margin:0 0 18px;padding-left:1.4em;}
+.article li{margin:6px 0;}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px;max-width:100%;}
+.article table{border-collapse:collapse;width:100%;margin:0;font-size:14px;min-width:520px;}
+.article th,.article td{border:1px solid #e2e2dc;padding:8px 12px;}
+.article th{background:#f5f5f0;}
+.related{margin:44px 0 0;border-top:1px solid #eee;padding-top:28px;}
+.related h2{font-size:18px;margin:0 0 16px;border:none;padding:0;}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.related-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1A1A1A;}
+.related-card img{width:100%;aspect-ratio:1.91/1;object-fit:cover;border-radius:10px;margin:0;display:block;}
+.related-date{font-family:'Inter',sans-serif;font-size:11.5px;color:#999;line-height:1.4;}
+.related-name{font-size:14px;font-weight:700;line-height:1.5;}
+.related-card .body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.related-card:hover .related-name{color:#BA7517;}
+.cta{margin:40px 0 8px;text-align:center;}
+.cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px 34px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;box-sizing:border-box;}
+.backlink{display:inline-block;margin:28px 0 0;font-size:14px;color:#666;text-decoration:none;}
+.sources{font-size:14px;overflow-wrap:anywhere;}
+.sources a{overflow-wrap:anywhere;word-break:break-all;}
+.sources li{margin:8px 0;}
+.note{font-size:13.5px;color:#666;}
+footer.site{background:#111;color:#888;padding:44px 24px 34px;margin-top:20px;}
+footer.site .wrap{max-width:1180px;}
+footer.site a{color:#aaa;text-decoration:none;}
+footer.site a:hover{color:#FFE100;}
+.fcols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:28px;}
+.fcols ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+@media (max-width:600px){.article{padding:32px 20px;}header.site .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:10px 0;}header.site nav{gap:14px;}header.site nav a{font-size:13px;}.util-bar-inner{flex-wrap:wrap !important;height:auto !important;padding-top:8px !important;padding-bottom:8px !important;gap:6px 16px !important;}.util-bar-inner nav{flex-wrap:wrap;gap:4px 16px !important;}.util-drop-menu{left:0;right:auto;}.related-grid{grid-template-columns:1fr;gap:14px;}.related-card{flex-direction:row;align-items:center;gap:12px;}.related-card img{width:104px;flex:0 0 104px;}}
+.article figure{margin:28px 0;}
+.article figure img{display:block;width:100%;border:1px solid #eee;}
+.article figcaption{font-size:13px;color:#777;text-align:center;margin-top:10px;line-height:1.7;}
+.summary{background:#FFFBE0;border:1px solid #F0E3A0;border-radius:14px;padding:20px 24px 8px;margin:0 0 28px;}
+.summary-head{font-weight:700;margin:0 0 6px !important;}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;}
+.flow .step{border:1px solid #e2e2dc;border-radius:14px;padding:14px 14px 10px;background:#fff;}
+.flow .no{display:inline-flex;width:26px;height:26px;border-radius:999px;background:#FFE100;font-weight:900;font-size:13px;align-items:center;justify-content:center;}
+.flow p{font-size:13.5px;line-height:1.7;margin:6px 0 !important;}
+.flow .name{font-weight:900;font-size:16px !important;}
+.flow .num{font-weight:700;color:#8F5A0F;border-top:1px solid #eee;padding-top:8px;}
+pre.code{background:#1A1A1A;color:#f3f3ef;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0 0 10px;}
+table.check td:first-child{text-align:center;width:3em;font-size:18px;}
+@media (max-width:600px){.flow{grid-template-columns:1fr 1fr;}}
+.flow.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:600px){.flow.three{grid-template-columns:1fr;}}
+</style>
+<link rel="stylesheet" href="/assets/lab-cta.css">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
+</head>
+<body>
+<!-- fx:header -->
+<div class="fx-header" role="banner">
+  <div class="fx-header-in">
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <nav class="fx-nav" aria-label="メインメニュー">
+      <details class="fx-tools">
+        <summary>ツール<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="fx-mega"><div class="fx-mega-in">
+          <div class="fx-mega-grid">
+          <div class="fx-mega-col"><p class="fx-mega-h">集客・口コミ</p>
+            <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM7 8h10M7 12h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">人・シフト</p>
+            <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+            <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">売上・数字</p>
+            <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">お金・支払い</p>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+            <span class="fx-mi is-soon"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">仕入・メニュー</p>
+            <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+            <a class="fx-mi" href="/contact"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+          </div>
+          <div class="fx-mega-col"><p class="fx-mega-h">衛生・記録</p>
+            <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+          </div>
+          </div>
+          <div class="fx-mega-foot">
+            <a href="/pricing/">すべてのツールと料金を見る →</a>
+            <a href="/kabeuchi/">どれを使うか、AIに相談する（無料） →</a>
+            <span>「準備中」は、使えるようになった時点でお知らせします</span>
+          </div>
+        </div></div>
+      </details>
+      <a href="/pricing/">料金</a>
+      <a href="/pricing/#plans">伴走プラン</a>
+      <a href="/lab/" aria-current="page">Lab</a>
+    </nav>
+    <div class="fx-actions">
+      <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
+      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=lab_header">無料ではじめる</a>
+      <details class="fx-menu">
+        <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+        <div class="fx-drawer">
+          <details class="fx-drawer-tools" open>
+            <summary>ツール<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div class="fx-drawer-list">
+              <p class="fx-mega-h">集客・口コミ</p>
+              <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
+              <p class="fx-mega-h">人・シフト</p>
+              <a class="fx-mi" href="/tools/shift/"><span class="fx-mi-txt"><span class="fx-mi-name">シフト</span><span class="fx-mi-what">希望の提出から、調整・確定・掲示まで</span></span></a>
+              <a class="fx-mi" href="/tools/evaluation-interview/"><span class="fx-mi-txt"><span class="fx-mi-name">評価面談シート</span><span class="fx-mi-what">面談で聞くこと・伝えることを準備する</span></span></a>
+              <p class="fx-mega-h">売上・数字</p>
+              <a class="fx-mi" href="/tools/flra/"><span class="fx-mi-txt"><span class="fx-mi-name">FLRAチェック</span><span class="fx-mi-what">原価・人件費・家賃・AI費の割合を店ごとに比べる</span></span></a>
+              <p class="fx-mega-h">お金・支払い</p>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">資金繰り表<span class="fx-tag">準備中</span></span><span class="fx-mi-what">月ごとの資金残高の見通しをつくる</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">家賃・固定費の支払予定<span class="fx-tag">準備中</span></span><span class="fx-mi-what">支払日と金額を一覧にする</span></span></span>
+              <span class="fx-mi is-soon"><span class="fx-mi-txt"><span class="fx-mi-name">光熱費の記録<span class="fx-tag">準備中</span></span><span class="fx-mi-what">電気・ガス・水道を店ごとに比べる</span></span></span>
+              <p class="fx-mega-h">仕入・メニュー</p>
+              <a class="fx-mi" href="https://rating.foodx.co.jp/" target="_blank" rel="noopener"><span class="fx-mi-txt"><span class="fx-mi-name">仕入レイティング<span class="fx-tag">無料</span></span><span class="fx-mi-what">仕入先を比べて選ぶ</span></span></a>
+              <a class="fx-mi" href="/contact"><span class="fx-mi-txt"><span class="fx-mi-name">発注・在庫係<span class="fx-tag">相談</span></span><span class="fx-mi-what">発注と在庫の確認をAIが受け持つ</span></span></a>
+              <p class="fx-mega-h">衛生・記録</p>
+              <a class="fx-mi" href="/tools/haccp/"><span class="fx-mi-txt"><span class="fx-mi-name">HACCP</span><span class="fx-mi-what">毎日の衛生の記録を、スマホでつける</span></span></a>
+            </div>
+          </details>
+          <a href="/pricing/">料金</a>
+          <a href="/pricing/#plans">伴走プラン</a>
+          <a href="/lab/" aria-current="page">Lab</a>
+          <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+<!-- /fx:header -->
+<main class="wrap">
+  <article class="article">
+    <h1>1軒の店の情報は何か所に載っているか ── 全部洗い出してみた</h1>
+    <div class="meta">公開日：2027年1月13日　｜　FooDX合同会社</div>
+    <img class="feat" src="/assets/lab/6c0d724a7d75.png" alt="1軒の店の情報は何か所に載っているか ── 全部洗い出してみた">
+    <p>お店の情報は、どこに載っているでしょうか。Googleマップ、公式サイト、契約しているグルメサイト。すぐ思い浮かぶのは3〜4か所だと思います。けれど実際には、お店が知らないうちに作られたページや、ほかのサイトから写されたページにも、店名・電話番号・営業時間が載っています。</p>
+    <p>客は1軒の店を調べるのに、平均2.41種類の媒体を使っています（COLLINS、2026年3月報道）。AIが店を勧めたあとも、客は別の場所でその店を確かめます。どこか1か所の情報が古いと、確かめた客には「食い違い」として見えます。そこでFooDXが支援している都内の串焼き店1軒について、店の情報が載っている場所を全部洗い出し、項目ごとに比べてみました。</p>
+
+    <div class="summary">
+      <p class="summary-head">この記事の要点</p>
+      <ol>
+        <li>店名で検索すると、店の情報が載っている場所は16か所見つかりました。店が自分で管理しているのは、そのうち7か所です。</li>
+        <li>中身を比べられた11か所では、住所と席数はそろっていた一方、電話番号は4通り、予算は9通りの書かれ方がありました。喫煙の可否が正反対のサイトもありました。</li>
+        <li>直すときは、数の多さより「元」から。Googleビジネスプロフィール、公式サイト、店が管理するサイトをそろえると、写し先も直りやすくなります。洗い出しの手順と点検表をつけました。</li>
+      </ol>
+    </div>
+
+    <h2>なぜ「何か所に載っているか」が大事なのか</h2>
+    <p>客は、媒体を行き来して店を確かめています。SNSで知った店をGoogleマップで検索し直す人は54%、Googleマップで見つけた店をSNSで調べ直す人は56%でした（SOEL、2026年9月）。AIを飲食店選びに使う人では8割以上、使わない人でも7割以上が、情報の不備で店を候補から外した経験があります（訪日ラボ、2026年9月）。</p>
+    <p>AIも同じように、複数の場所の情報を読んで答えを作ります。どこに何が載っているかを知らなければ、どこを直せばよいかもわかりません。洗い出しは、「確かめても崩れない店」の最初の一歩です。</p>
+
+    <h2>実測1：店の情報が載っていた場所は16か所</h2>
+    <p>店名を、日本語と英語の表記で検索し、店の情報が載っているページを数えました。同じサイトの言語違いのページは、1か所と数えています。サイトの名前は伏せ、種類で示します。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>場所の種類</th><th>か所</th><th>誰が情報を入れているか</th><th>中身を比べたか</th></tr></thead>
+        <tbody>
+          <tr><td>Googleマップ（Googleビジネスプロフィール）</td><td>1</td><td>店（利用者の提案で変わることもある）</td><td>比べていない※</td></tr>
+          <tr><td>公式サイト（運営会社の店舗紹介）</td><td>1</td><td>店</td><td>比べていない※</td></tr>
+          <tr><td>店のSNS（Instagram、X、Facebook）</td><td>3</td><td>店</td><td>比べていない（基本情報の欄がない）</td></tr>
+          <tr><td>グルメサイト（店が管理）</td><td>1</td><td>店（店舗会員として管理）</td><td>比べた</td></tr>
+          <tr><td>予約サービス</td><td>1</td><td>店</td><td>比べた</td></tr>
+          <tr><td>グルメサイト（店が管理していない）</td><td>3</td><td>サイトの運営者や利用者。1か所は「利用者による編集」と表示</td><td>比べた</td></tr>
+          <tr><td>旅行の口コミサイト</td><td>1</td><td>サイトの運営者や利用者（店は未登録）</td><td>比べた</td></tr>
+          <tr><td>予約の集約サイト</td><td>1</td><td>ほかのサイトから集めた情報</td><td>比べた</td></tr>
+          <tr><td>地図・乗換案内のサービス</td><td>1</td><td>予約サービスから提供された情報</td><td>比べた</td></tr>
+          <tr><td>喫煙できる店の情報サイト</td><td>1</td><td>サイトの運営者</td><td>比べた</td></tr>
+          <tr><td>グルメのまとめ記事</td><td>1</td><td>記事の書き手（数年前に公開、2026年に更新）</td><td>比べた</td></tr>
+          <tr><td>個人の旅行ブログ（海外の言語）</td><td>1</td><td>ブログの書き手</td><td>比べた</td></tr>
+          <tr><td><strong>合計</strong></td><td><strong>16</strong></td><td>店が管理：7か所／店以外：9か所</td><td>比べた：11か所</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">※Googleマップと公式サイトは、この実測の環境から中身を開けなかったため、項目の比較には入れていません。</p>
+    <p>16か所のうち、店が自分で情報を入れているのは7か所でした。残りの9か所は、サイトの運営者や利用者が作ったページ、ほかのサイトから集めたページ、記事やブログです。店が「載せている」と意識している場所の、2倍以上ありました。</p>
+
+    <h2>実測2：項目ごとに比べると、何がそろっていなかったか</h2>
+    <p>中身を比べられた11か所について、項目ごとに「載っていた数」と「書かれ方の数」を数えました。電話番号や金額そのものは伏せています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>項目</th><th>載っていた数</th><th>書かれ方の数</th><th>どう違ったか</th></tr></thead>
+        <tbody>
+          <tr><td>住所</td><td>11</td><td>1</td><td>表記の細かな違いを除けば、すべて一致</td></tr>
+          <tr><td>席数</td><td>4</td><td>1</td><td>すべて一致</td></tr>
+          <tr><td>店名</td><td>11</td><td>4</td><td>空白の有無、「串焼き」の有無、地名つきなどの表記ゆれ。ブログの1か所には、別の店名の誤記も</td></tr>
+          <tr><td>営業時間</td><td>7</td><td>2</td><td>5か所は毎日同じ時間。2か所は日曜・祝日だけ時間が違う</td></tr>
+          <tr><td>定休日</td><td>4</td><td>3</td><td>店が管理するグルメサイトは「不定休」。店以外の2か所は「日曜・月曜」を定休日としていた</td></tr>
+          <tr><td>電話番号</td><td>8</td><td>4</td><td>4か所が同じ番号、2か所が別の番号、1か所がさらに別の番号。ほかに、サイトが用意したと思われる番号が1か所</td></tr>
+          <tr><td>予算</td><td>9</td><td>9</td><td>幅で書くもの、1つの金額で書くもの、上限だけ書くものが混ざり、同じ書き方は1つもなかった</td></tr>
+          <tr><td>支払い方法</td><td>4</td><td>4</td><td>使える決済の種類が、サイトごとに増えたり減ったりしていた</td></tr>
+          <tr><td>喫煙</td><td>2</td><td>2</td><td>「全面禁煙」と「分煙（吸える）」で正反対</td></tr>
+          <tr><td>公式サイトへのリンク</td><td>1</td><td>―</td><td>公式サイトへのリンクを確認できたのは、予約サービスの1か所だけ。別のグルメサイトを「ホームページ」として載せていた場所も</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>いちばん目を引いたのは電話番号です。店が自分で管理しているグルメサイトと予約サービスの間でも、載っている番号が違っていました。客がAIの答えを確かめに行くのは、まさにこうした場所です。どちらの番号も実際につながるとしても、客から見れば「どちらが正しいのか」がわかりません。</p>
+    <p>予算は、9か所で9通りでした。予算は、AIに「◯円くらいで」と条件を伝える客にとって、候補に入れるかどうかを決める項目です。書かれ方がばらばらだと、AIも客も、店の価格帯を読み違えやすくなります。</p>
+
+    <h2>2つの実測からわかること</h2>
+    <h3>1. 店が知らない場所のほうが多い</h3>
+    <p>16か所のうち9か所は、店が情報を入れていない場所でした。こうしたページは、店が何もしなくても作られ、検索やAIに読まれます。「うちはGoogleマップとグルメサイト1つだけ」と思っていても、実際にはその2倍以上の場所に店の情報があると考えたほうが安全です。</p>
+    <h3>2. 情報は写され、古いまま残る</h3>
+    <p>地図・乗換案内のサービスには「予約サービスから提供」と表示があり、電話番号も予約サービスと同じでした。情報は、ある場所から別の場所へ写されていきます。一方で、店が管理する場所ではどこも「日曜・月曜が定休日」とはしていないのに、店以外の2か所にはその情報が残っていました。一度写された情報は、元が変わっても自動では直りません。</p>
+    <h3>3. 店が管理する場所どうしの食い違いが、いちばん先</h3>
+    <p>店以外の場所の誤りは、直すのに時間がかかります。けれど、店が管理する場所どうしの食い違いは、店がすぐに直せます。しかも、客が確かめに行く可能性が高い場所です。直す順番の最初に置くのは、ここです。</p>
+
+    <h2>自店の掲載先を洗い出す、5つの手順</h2>
+    <div class="table-scroll">
+      <table class="check">
+        <thead><tr><th>済</th><th>手順</th><th>やること</th></tr></thead>
+        <tbody>
+          <tr><td>□</td><td>1. 店名で検索する</td><td>正式な店名、読みがな、英語の表記、以前の店名、「店名＋地名」で検索し、店の情報が載っているページを集める。地図アプリと予約サービスの中も検索する</td></tr>
+          <tr><td>□</td><td>2. 一覧表にする</td><td>見つけた場所を、下の点検表に1行ずつ書く。「誰が直せるか」（店が直せる／修正を依頼する／直せない）も書く</td></tr>
+          <tr><td>□</td><td>3. 正しい情報を1つに決める</td><td>店名の表記、電話番号、営業時間、定休日、予算の書き方、支払い方法を、店として1つに決める。予算は「幅」で書くのか「1つの金額」で書くのかも決める</td></tr>
+          <tr><td>□</td><td>4. 「元」から直す</td><td>Googleビジネスプロフィールと公式サイト → 店が管理するグルメサイト・予約サービス → 店が管理していないサイト（各サイトの修正依頼の窓口から） → 記事・ブログ（連絡先があれば依頼）の順に直す</td></tr>
+          <tr><td>□</td><td>5. 半年に1回、同じ検索をする</td><td>直した日と内容を記録し、半年後に手順1から繰り返す。電話番号や営業時間を変えたときは、その日のうちに手順4を行う</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>点検表（記入例）</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>場所</th><th>誰が直せるか</th><th>店名</th><th>電話</th><th>営業時間</th><th>定休日</th><th>予算</th><th>確認日</th></tr></thead>
+        <tbody>
+          <tr><td>Googleビジネスプロフィール</td><td>店</td><td>○</td><td>○</td><td>○</td><td>○</td><td>―</td><td>1/13</td></tr>
+          <tr><td>グルメサイト（店が管理）</td><td>店</td><td>○</td><td>×（古い番号）</td><td>○</td><td>○</td><td>×</td><td>1/13</td></tr>
+          <tr><td>まとめ記事</td><td>修正を依頼</td><td>△（表記ゆれ）</td><td>×</td><td>○</td><td>×</td><td>×</td><td>1/13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>○は店の正しい情報と一致、×は食い違い、△は表記ゆれ、―は載っていない、の印です。表計算ソフトやノートで十分です。</p>
+    <p>手順1と2は、AIが得意な作業です。店名を渡して「店の情報が載っているページを集め、項目ごとに表にして」と頼めば、下書きまではAIで作れます。どれが正しいかを決める手順3は、店にしかできません。作業はAIに任せ、決めることに店の時間を使ってください。</p>
+
+    <h2>実測の方法と限界</h2>
+    <ul>
+      <li>実施：FooDX（自主調査）。2026年12月に検索し、各ページの内容は12月に確認したものです。</li>
+      <li>対象：FooDXが支援している都内の串焼き店1軒。店名を伏せることを条件に、掲載の了承を得ています。</li>
+      <li>方法：店名を日本語と英語の表記でWeb検索し、店の情報が載っているページを数えました。中身を開けたページは、基本情報の欄から項目を読み取り、項目ごとに書かれ方の数を数えました。</li>
+      <li>限界：Googleマップと公式サイトは、この実測の環境から中身を開けなかったため、項目の比較に入れていません。検索で見つからなかった場所もありえます。電話番号のうちどれが正しいかは、この記事では判定していません。1軒での結果なので、傾向として読んでください。</li>
+    </ul>
+
+    <h2>FooDXの見立て</h2>
+    <ul>
+      <li><strong>店の情報は、店が思っているより多くの場所にあります。</strong>今回は店が管理する場所の2倍以上でした。全部を店が管理することはできません。だからこそ、店が管理する場所を正しくそろえ、そこを「元」にすることが大切です。</li>
+      <li><strong>AIは、写された情報も読みます。</strong>AIが複数の場所を読んで答えを作るとき、古い定休日や違う電話番号が混ざれば、誤った答えにつながります。AIに見つけられることと、確かめても崩れないことは、同じ作業の表と裏です。</li>
+      <li><strong>洗い出しは、1回で終わりにしません。</strong>情報は、店が何もしなくても増え、古くなります。半年に1回の点検を、店の決まった仕事にすることをおすすめします。</li>
+    </ul>
+
+    <h2>まとめ</h2>
+    <p>1軒の串焼き店の情報は、16か所に載っていました。そのうち店が管理しているのは7か所で、比べられた11か所では、電話番号が4通り、予算が9通りの書かれ方をしていました。まずは手順1の検索をして、自店の情報が何か所に載っているかを数えてみてください。直す順番は、Googleビジネスプロフィールと公式サイト、店が管理するサイトからです。</p>
+    <p>情報をそろえる理由と全体像は、<a href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</a>で整理しています。</p>
+
+    <h2>出典</h2>
+    <ol class="sources">
+      <li>COLLINS 飲食店の選び方（Forbes JAPAN） <a href="https://forbesjapan.com/articles/detail/92799" target="_blank" rel="noopener">https://forbesjapan.com/articles/detail/92799</a></li>
+      <li>SOEL 飲食店の探し方調査2026 <a href="https://prtimes.jp/main/html/rd/p/000000004.000190796.html" target="_blank" rel="noopener">https://prtimes.jp/main/html/rd/p/000000004.000190796.html</a></li>
+      <li>訪日ラボ AIツールと飲食店選び <a href="https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/" target="_blank" rel="noopener">https://honichi.com/news/2026/10/01/202610_survey_gourmet_ai/</a></li>
+    </ol>
+    <p class="note">COLLINS、SOEL、訪日ラボの数字は、FooDXが四半期ごとにまとめている根拠データ（2026年10月版）から引いています。訪日ラボはAIを日常的に使う人などに絞った調査で、国民全体の値ではありません。SOELと訪日ラボは集客支援の事業者による自主調査です。実測1・2はFooDXの自主調査です。この記事は2026年12月時点の情報をもとにしています。</p>
+
+<div class="cta-dual" data-cta="dual-mid">
+  <p class="cta-dual-lead">次の一歩は、2つの進め方から選べます</p>
+  <p class="cta-dual-sub">どちらも無料です。迷ったら、まずAIで悩みを整理するのがおすすめです。</p>
+  <div class="cta-dual-grid">
+    <div class="cta-card cta-card--ai">
+      <span class="cta-badge">迷っている方はこちら</span>
+      <h3>AIに相談する</h3>
+      <p class="cta-meta">10分・その場で整理／無料</p>
+      <p class="cta-desc">自店の情報は、どこに、どう載っているか。店名と気になっている食い違いを話すと、洗い出しと直す順番をAIと一緒に整理します。</p>
+      <ul>
+        <li>メールで届く開始リンクから、10分の壁打ち</li>
+        <li>話した内容のまとめをメールでお届け</li>
+        <li>続きは、そのまとめをもとに無料面談で</li>
+      </ul>
+      <a class="cta-btn" href="/kabeuchi/?from=lab-listing-count&amp;cta=dual-mid">AIに相談してみる →</a>
+    </div>
+    <div class="cta-card cta-card--contact">
+      <h3>お問い合わせ</h3>
+      <p class="cta-meta">担当者から通常2営業日以内に返信</p>
+      <p class="cta-desc">依頼したい内容が決まっている方、お見積りや取材・協業のご相談はこちらから。</p>
+      <ul>
+        <li>FooDXの担当者が内容を確認して返信</li>
+        <li>サービス内容・料金・お見積りのご相談に</li>
+      </ul>
+      <a class="cta-btn" href="/contact?from=lab-listing-count&amp;cta=dual-mid">お問い合わせする →</a>
+    </div>
+  </div>
+</div>
+
+    <section class="related">
+      <h2>関連記事</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/lab/ai%E3%81%AE%E6%AC%A1%E3%81%AB%E5%AE%A2%E3%81%8C%E8%A6%8B%E3%82%8B%E5%A0%B4%E6%89%80">
+          <img src="/assets/lab/0be5dfe8b039.png" alt="AIの次に客が見る場所 ──「確かめても崩れない店」の条件" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.07</span><span class="related-name">AIの次に客が見る場所 ──「確かめても崩れない店」の条件</span></span>
+        </a>
+        <a class="related-card" href="/lab/google%E3%83%93%E3%82%B8%E3%83%8D%E3%82%B9%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%82%92claude%E3%81%A7%E7%82%B9%E6%A4%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F">
+          <img src="/assets/lab/477b6db74f75.png" alt="【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.09</span><span class="related-name">【やってみた】第3回 Googleビジネスプロフィールの情報を、Claudeで点検してみた</span></span>
+        </a>
+        <a class="related-card" href="/lab/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92ai%E3%81%A8google%E3%83%9E%E3%83%83%E3%83%97%E3%81%AB%E4%BC%9D%E3%81%88%E3%82%8B">
+          <img src="/assets/lab/fc72b56eea54.png" alt="年末年始の営業時間を、AIとGoogleマップに正しく伝える手順" loading="lazy">
+          <span class="body"><span class="related-date">2026.12.02</span><span class="related-name">年末年始の営業時間を、AIとGoogleマップに正しく伝える手順</span></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="cta-compact" data-cta="dual-bottom">
+  <a class="is-ai" href="/kabeuchi/?from=lab-listing-count&amp;cta=dual-bottom">AIに相談する（10分・無料）</a>
+  <a class="is-contact" href="/contact?from=lab-listing-count&amp;cta=dual-bottom">お問い合わせ</a>
+</div>
+    <a class="backlink" href="/lab/">← Lab 記事一覧へ</a>
+  </article>
+
+</main>
+<!-- fx:footer -->
+<div class="fx-footer" role="contentinfo">
+  <div class="fx-footer-in">
+    <div class="fx-footer-grid">
+        <div>
+          <p class="fx-footer-h">集客・口コミ</p>
+          <ul>
+            <li><a href="/tools/google-review-reply/">Googleマップ クチコミ返信</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">人・シフト</p>
+          <ul>
+            <li><a href="/tools/shift/">シフト</a></li>
+            <li><a href="/tools/evaluation-interview/">評価面談シート</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">売上・数字</p>
+          <ul>
+            <li><a href="/tools/flra/">FLRAチェック</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">お金・支払い</p>
+          <ul>
+            <li><span class="fx-soon">資金繰り表（準備中）</span></li>
+            <li><span class="fx-soon">家賃・固定費の支払予定（準備中）</span></li>
+            <li><span class="fx-soon">光熱費の記録（準備中）</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">仕入・メニュー</p>
+          <ul>
+            <li><a href="https://rating.foodx.co.jp/" target="_blank" rel="noopener">仕入レイティング</a></li>
+            <li><a href="/contact">発注・在庫係</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">衛生・記録</p>
+          <ul>
+            <li><a href="/tools/haccp/">HACCP</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-grid fx-footer-grid2">
+        <div>
+          <p class="fx-footer-h">はじめる</p>
+          <ul>
+            <li><a href="/pricing/">料金</a></li>
+            <li><a href="/pricing/#plans">伴走プラン</a></li>
+            <li><a href="https://app.foodx.co.jp/signup?from=lab_footer">無料ではじめる</a></li>
+            <li><a href="https://app.foodx.co.jp/account">ログイン</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">読む・相談する</p>
+          <ul>
+            <li><a href="/lab/" aria-current="page">Lab（提言・実践知）</a></li>
+            <li><a href="/kabeuchi/">AIに相談</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">会社</p>
+          <ul>
+            <li><a href="/about">会社概要</a></li>
+            <li><a href="/contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">そのほかのサービス</p>
+          <ul>
+            <li><a href="/google-profile">集客支援（MEO・AIO）</a></li>
+            <li><a href="/reo">予約体験最適化（REO）</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fx-footer-h">規約・ポリシー</p>
+          <ul>
+            <li><a href="/terms">利用規約</a></li>
+            <li><a href="/tokushoho">特定商取引法に基づく表記</a></li>
+            <li><a href="/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+    </div>
+    <div class="fx-footer-bottom">
+      <a class="fx-brand fx-brand-dark" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+      <p class="fx-copy">運営：FooDX合同会社（FooDX, LLC.）　©FooDX, LLC. All Rights Reserved.</p>
+    </div>
+  </div>
+</div>
+<!-- /fx:footer -->
+</body>
+</html>
