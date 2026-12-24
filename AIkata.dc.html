@@ -186,7 +186,7 @@ body{margin:0;}
 .hero-btn--secondary:hover{background:#333;}
 .hero .hero-note{color:#C9C9C2;font-weight:500;font-size:13px;line-height:1.8;}
 /* 見本の画面（data-step で1枚ずつ進む） */
-.hd{grid-area:d;align-self:center;justify-self:center;width:100%;max-width:470px;background:#fff;color:#1A1A1A;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #3A3A3A,0 26px 90px rgba(255,225,0,.2);}
+.hd{grid-area:d;align-self:center;justify-self:center;width:100%;max-width:490px;background:#fff;color:#1A1A1A;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #3A3A3A,0 26px 90px rgba(255,225,0,.2);}
 .hd p,.hd ul{margin:0;}
 .hd-m{position:relative;background:#262626;color:#fff;padding:18px 20px 12px;}
 .hd-g{display:block;width:min(270px,70%);height:auto;margin:0 auto;overflow:visible;}
@@ -194,11 +194,11 @@ body{margin:0;}
 .hd[data-step="0"] .s0,.hd[data-step="1"] .s1,.hd[data-step="2"] .s2{animation:hdOn 1.4s ease-in-out infinite;}
 @keyframes hdOn{50%{stroke:#FFC27A;}}
 .hd[data-step="1"] .s0,.hd[data-step="2"] .s0,.hd[data-step="2"] .s1,.hd[data-step="3"] .hd-s{stroke:#3CCB5A;}
-.hd-n{fill:#fff;transform-origin:130px 112px;transform:rotate(30deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1);}
+.hd-n{fill:#fff;transform-origin:130px 116px;transform:rotate(27deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1);}
 .hd[data-step="1"] .hd-n{transform:rotate(90deg);}
-.hd[data-step="2"] .hd-n{transform:rotate(150deg);}
-.hd[data-step="3"] .hd-n{transform:rotate(180deg);}
-.hd-c{position:absolute;left:0;right:0;top:62px;text-align:center;font-weight:900;color:var(--accent,#FFE100);line-height:1;}
+.hd[data-step="2"] .hd-n{transform:rotate(153deg);}
+.hd[data-step="3"] .hd-n{transform:rotate(153deg);opacity:0;}
+.hd-c{position:absolute;left:0;right:0;top:68px;text-align:center;font-weight:900;color:var(--accent,#FFE100);line-height:1;}
 .hd-c .hd-k{display:block;font-size:13px;color:#fff;margin-bottom:2px;}
 .hd-c b{display:none;font-size:66px;font-weight:900;font-variant-numeric:tabular-nums;}
 .hd-c small{font-size:22px;margin-left:3px;}
@@ -250,7 +250,7 @@ body{margin:0;}
   .hd{width:calc(100% - 16px);border-radius:28px;}
   .hd-m{padding:14px 16px 10px;}
   .hd-g{width:220px;}
-  .hd-c{top:46px;}
+  .hd-c{top:50px;}
   .hd-c b{font-size:56px;}
   .hd-l{width:270px;}
   .hd-p{padding:16px 16px 18px;}
@@ -375,7 +375,7 @@ body{margin:0;}
       </div>
       <div class="hd" id="hero-demo" data-step="0" role="group" aria-label="AIkataの見本：今日決めること">
         <div class="hd-m">
-          <svg class="hd-g" viewBox="0 0 260 128" aria-hidden="true"><path class="hd-s s0" d="M38.4 104.0A92 92 0 0 1 77.2 36.6"/><path class="hd-s s1" d="M91.1 28.6A92 92 0 0 1 168.9 28.6"/><path class="hd-s s2" d="M182.8 36.6A92 92 0 0 1 221.6 104.0"/><g class="hd-n"><path d="M46 112l16-8v16z"/></g></svg>
+          <svg class="hd-g" viewBox="0 0 260 132" aria-hidden="true"><path class="hd-s s0" d="M42.2 109.9A88 88 0 0 1 73.4 48.6"/><path class="hd-s s1" d="M95.6 35.0A88 88 0 0 1 164.4 35.0"/><path class="hd-s s2" d="M186.6 48.6A88 88 0 0 1 217.8 109.9"/><g class="hd-n"><path d="M29 116l-17-9v18z"/></g></svg>
           <p class="hd-c"><span class="hd-k">決めること</span><b class="n0">3</b><b class="n1">2</b><b class="n2">1</b><b class="n3">0</b><small>件</small></p>
           <p class="hd-l" aria-hidden="true"><span class="l0">お金</span><span class="l1">シフト</span><span class="l2">スタッフ</span></p>
         </div>
@@ -409,7 +409,7 @@ body{margin:0;}
         </div>
       </div>
       <div class="hero-b">
-        <p class="hero-lead">閉店後に、数字やシフトとにらめっこしていませんか。<span class="nb">お店の記録をつないで、</span><span class="nb">今日決めることだけを出します。</span><span class="nb">決めるのは、社長です。</span></p>
+        <p class="hero-lead"><span class="nb">閉店後に、数字やシフトと</span><span class="nb">にらめっこしていませんか。</span><span class="nb">お店の記録をつないで、</span><span class="nb">今日決めることだけを出します。</span><span class="nb">決めるのは、社長です。</span></p>
         <div class="hero-ctas">
           <a class="hero-btn hero-btn--primary" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる</a>
           <a class="hero-btn hero-btn--secondary" href="#pricing">料金を見る</a>
