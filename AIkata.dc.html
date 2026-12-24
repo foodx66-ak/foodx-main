@@ -173,6 +173,7 @@ body{margin:0;}
 .hero-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#9A6012;}
 .hero-title{margin:0;font-weight:900;font-size:clamp(32px,min(5vw,7vh),72px);line-height:1.12;letter-spacing:-0.03em;}
 .hero-title .nw{white-space:nowrap;}
+@media (min-width:641px){.hero-br{display:none;}}
 .hero-mark{text-decoration:underline;text-decoration-color:var(--accent,#FFE100);text-decoration-thickness:10px;text-underline-offset:4px;text-decoration-skip-ink:none;}
 .hero-lead{margin:0;max-width:760px;font-size:clamp(15px,min(1.4vw,2.2vh),18px);line-height:1.9;color:#555;text-wrap:pretty;}
 .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
@@ -344,7 +345,7 @@ body{margin:0;}
     <div class="hero-fit">
       <div class="hero-copy">
         <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
-        <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<br><span class="nw"><span class="hero-mark">判断</span></span></h1>
+        <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<br class="hero-br"><span class="nw"><span class="hero-mark">判断</span></span></h1>
         <p class="hero-lead">お店の記録と数字をつないで、今決めることを見えるようにします。集計や下書きはAIが動き、最後に決めるのは社長です。何から始めるかは、AIに話せば、課題を整理して合う飲食店ツールを提案します。相談は無料、飲食店ツールは使った分だけクレジットで。</p>
         <div class="hero-ctas">
           <a class="hero-btn hero-btn--primary" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる</a>
