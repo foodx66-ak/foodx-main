@@ -41,6 +41,7 @@ function kindOf(rel) {
     lab: ["lab", "/lab/"],
     kabeuchi: ["kabeuchi", "/kabeuchi/"],
     pricing: ["pricing", "/pricing/"],
+    plans: ["pricing", "/plans/"], // 登録の数では「料金ページ」に数える
     privacy: ["privacy", null],
     terms: ["terms", null],
     tokushoho: ["tokushoho", null],

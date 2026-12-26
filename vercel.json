@@ -76,6 +76,11 @@
       "permanent": true
     },
     {
+      "source": "/plans",
+      "destination": "/plans/",
+      "permanent": true
+    },
+    {
       "source": "/tools",
       "destination": "/pricing/",
       "permanent": false
