@@ -53,8 +53,24 @@ function kindOf(rel) {
   return map[top] ?? [top.replace(/\W+/g, "_").toLowerCase(), null];
 }
 
+// トップ（FooDXの入口）だけ、会社のロゴと会社サイトのメニューにする。中のツール一覧は共通のまま
+const once = (s, a, b) => {
+  if (s.split(a).length < 2) throw new Error(`partials/header.html に見つかりません: ${a.slice(0, 40)}`);
+  return s.replaceAll(a, b);
+};
+function topHeader(s) {
+  s = once(s, '<div class="fx-header" role="banner">', '<div class="fx-header fx-header--top" role="banner">');
+  s = once(s, 'aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>', 'aria-label="FooDX トップへ"><img class="fx-logo" src="/assets/foodx-logo-white.png" alt="FooDX" width="600" height="142"></a>');
+  s = once(s, "<summary>ツール<svg", "<summary>サービス<svg");
+  s = once(s, '<a href="/plans/">伴走プラン</a>', '<a href="/about">会社概要</a>');
+  s = once(s, '<a href="/lab/">Lab</a>', '<a href="/lab/">お役立ち情報</a>');
+  s = once(s, '<a href="/pricing/">すべてのツールと料金を見る →</a>', '<a href="/pricing/">すべてのツールと料金を見る →</a>\n            <a href="/plans/">伴走プランを見る →</a>');
+  s = once(s, '<div class="fx-drawer-list">', '<div class="fx-drawer-list">\n              <a class="fx-mi" href="/plans/"><span class="fx-mi-txt"><span class="fx-mi-name">伴走プラン</span><span class="fx-mi-what">毎週の判断を、一緒に決めていく</span></span></a>');
+  return once(s, '<a class="fx-cta" href="https://app.foodx.co.jp/signup?from={{from}}_header">無料ではじめる</a>', '<a class="fx-cta" href="/kabeuchi/">無料で相談する</a>');
+}
+
 function build(part, from, current) {
-  let s = part.replaceAll("{{from}}", from);
+  let s = (from === "top" && part === header ? topHeader(part) : part).replaceAll("{{from}}", from);
   if (current) s = s.replaceAll(`href="${current}"`, `href="${current}" aria-current="page"`);
   if (current && current.startsWith("/tools/")) s = s.replace('<details class="fx-tools">', '<details class="fx-tools is-current">');
   return s;

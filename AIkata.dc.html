@@ -28,6 +28,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"登録にお金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"かかりません。登録にクレジットカードは要らず、月額もありません。登録すると1,000クレジット（3か月有効）を贈ります。"}},{"@type":"Question","name":"AIへの相談は、本当に無料ですか？","acceptedAnswer":{"@type":"Answer","text":"無料です。相談でクレジットは減りません。話した内容から、お店の課題とやりたいことを「お店のカルテ」に整理し、ダッシュボードづくりと飲食店ツールの提案に使います。カルテはマイページで見て、直したり消したりできます。使いすぎを防ぐため、1日の回数に上限があります。"}},{"@type":"Question","name":"クレジットは、いつ減りますか？","acceptedAnswer":{"@type":"Answer","text":"飲食店ツールを使ったときだけです。1クレジット＝1円（税抜）で、FLRAチェックは1回50クレジット、Googleマップ クチコミ返信は1件30クレジットのように、飲食店ツールごとに決まっています。使う前に、何クレジット減るかを画面に出します。買ったクレジットは、残高に入った日から6か月使えます（6か月後の同じ日の前日まで）。"}},{"@type":"Question","name":"AIの答えが間違っていたら、どうなりますか？","acceptedAnswer":{"@type":"Answer","text":"AIの答えには間違いが入ることがあります。そのため、決めるのはあなた、という分担にしています。人に確かめてほしいときは、登録したあとのマイページから、FooDXの人がつくプランを足せます。"}},{"@type":"Question","name":"人に手伝ってほしいときは？","acceptedAnswer":{"@type":"Answer","text":"登録したあとのマイページの「プラン」から、FooDXの人がつくプランを相談できます。店舗数とご相談の内容をうかがって、お見積りします。"}},{"@type":"Question","name":"お店のデータは、どこに残りますか？","acceptedAnswer":{"@type":"Answer","text":"お店の記録や判断の記録は、お店の側に残す形を基本にしています。個人情報の扱いはプライバシーポリシーをご覧ください。"}},{"@type":"Question","name":"ITやAIの知識がなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。話しかけるだけで始められます。飲食店ツールはスマホで使える形にし、分からないところはAIに聞けるようにします。"}},{"@type":"Question","name":"対応エリアはどこですか？","acceptedAnswer":{"@type":"Answer","text":"全国対応です。相談や会議はオンラインが基本なので、地域を問わずご利用いただけます。"}}]}
 </script>
+<link rel="preload" as="image" href="/assets/hero/owner-pc.webp" type="image/webp" media="(min-width:1001px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero/owner-sp.webp" type="image/webp" media="(max-width:1000px)" fetchpriority="high">
 <script src="./support.js"></script>
 <script src="/assets/turnstile.js"></script>
 <link rel="stylesheet" href="/assets/site-chrome.css">
@@ -265,6 +267,131 @@ body{margin:0;}
 @media (max-width: 600px){
   section.hero{padding:0 !important;}
 }
+/* ===== ファーストビュー（2026-12-31 写真と経営データ） ===== */
+.fv{position:relative;margin-top:-65px;background:#000;color:#fff;overflow:hidden;isolation:isolate;}
+.fv p,.fv ul{margin:0;}
+.fv-stage{position:relative;height:clamp(664px,52.5vw,1010px);}
+.fv-photo{position:absolute;z-index:-1;top:0;right:0;width:58.2vw;height:100%;overflow:hidden;}
+.fv-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 30%;animation:fvDrift 24s ease-in-out infinite alternate;}
+.fv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.72) 12%,rgba(0,0,0,.12) 36%,transparent 55%),linear-gradient(0deg,#000 2%,rgba(0,0,0,.82) 13%,rgba(0,0,0,.4) 22%,transparent 33%),linear-gradient(180deg,rgba(0,0,0,.55),transparent 16%);}
+@keyframes fvDrift{to{transform:scale(1.045);}}
+.fv-copy{position:absolute;left:max(24px,3.4vw);top:calc(65px + (100% - 65px)*.085);width:45vw;}
+.fv-eyebrow{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.25vw,22px);font-weight:700;letter-spacing:.06em;color:#FFE100;}
+.fv-eyebrow::before{content:"";width:3.2vw;height:2px;background:#FFE100;}
+.fv-h{margin:clamp(14px,1.7vw,32px) 0 0;font-size:clamp(44px,6vw,115px);line-height:1.2;font-weight:900;letter-spacing:-.045em;white-space:nowrap;}
+.fv-h > span:not(.sr-only){display:block;transform:skewX(-7deg);transform-origin:0 100%;}
+.fv-h em{font-style:normal;color:#FFE100;font-size:1.16em;letter-spacing:-.02em;margin-right:.06em;line-height:1;}
+.fv-h small{font-size:.86em;}
+.fv .fv-sub{margin-top:clamp(14px,1.5vw,28px);font-size:clamp(16px,1.42vw,26px);line-height:1.75;font-weight:700;letter-spacing:.03em;text-shadow:0 0 14px #000;}
+.fv-ctas{display:flex;flex-wrap:wrap;gap:clamp(12px,1.3vw,24px);margin-top:clamp(18px,2.1vw,38px);}
+.fv-btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:clamp(54px,4.1vw,76px);padding:0 clamp(26px,2.7vw,48px);border-radius:999px;border:2px solid #FFE100;font-size:clamp(16px,1.25vw,22px);font-weight:900;color:#111;background:#FFE100;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;}
+.fv-btn svg{width:1.15em;height:1.15em;flex:none;transition:transform .2s;}
+.fv-btn--line{background:rgba(0,0,0,.35);border-color:#fff;color:#fff;}
+@media (hover:hover){.fv-btn:hover{transform:translateY(-2px);background:#FFEB4D;box-shadow:0 10px 30px rgba(255,225,0,.28);}.fv-btn--line:hover{background:#fff;color:#111;box-shadow:none;}.fv-btn:hover svg{transform:translateX(4px);}.fv-v a:hover b{color:#FFE100;}}
+.fv a:focus-visible{outline:3px solid #FFE100;outline-offset:4px;}
+.fv-btn:focus-visible{outline-color:#fff;}
+.fv-note{font-size:13px;line-height:1.7;color:#D8D8D8;margin-top:12px !important;}
+/* 経営データのパネル：写真の中のタブレットから浮かんでいるように、少しだけ傾ける */
+.fv-data{position:absolute;top:0;right:0;width:58.2vw;height:100%;pointer-events:none;font-family:'Inter','Noto Sans JP',sans-serif;}
+.fv-in{position:absolute;left:9%;top:11.6%;width:47%;height:53%;display:grid;grid-template:auto 1.18fr 1fr/repeat(20,minmax(0,1fr));gap:clamp(6px,.62vw,12px);transform:perspective(110vw) rotateY(13deg) rotateX(1deg);transform-origin:0 50%;}
+.fv-c{position:relative;min-width:0;padding:clamp(8px,.85vw,16px) clamp(10px,1vw,18px);border-radius:clamp(8px,.7vw,14px);border:1px solid rgba(255,255,255,.34);background:linear-gradient(140deg,rgba(62,62,66,.62),rgba(20,20,22,.56));box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;flex-direction:column;animation:fvIn .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.35s + var(--d)*.16s);}
+.fv-c p{font-size:clamp(12px,1.05vw,20px);font-weight:700;line-height:1.35;}
+.fv-c strong{font-size:clamp(17px,1.82vw,35px);font-weight:700;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.fv-c .up{font-size:clamp(12px,1.12vw,21px);font-weight:700;color:#FFE100;letter-spacing:-.01em;white-space:nowrap;}
+.fv-c svg{display:block;flex:1;min-height:0;width:100%;overflow:visible;}
+.fv-ai{grid-column:1/-1;flex-direction:row;align-items:center;gap:.7em;border-radius:99px;padding-block:clamp(5px,.5vw,10px);}
+.fv-ai i{flex:none;font-style:normal;font-weight:700;font-size:clamp(11px,.85vw,16px);line-height:1;background:#FFE100;color:#111;border-radius:99px;padding:.42em .7em;}
+.fv-ai p{white-space:nowrap;font-size:clamp(11px,.9vw,17px);}.fv-ai p span{margin-left:1.1em;font-weight:500;color:#FFE100;}
+@media (max-width:1240px){.fv-ai{justify-self:start;}.fv-ai p span{display:none;}.fv-v br{display:none;}}
+.fv-sales{grid-column:1/14;}.fv-book{grid-column:14/-1;}.fv-rep{grid-column:1/8;}.fv-unit{grid-column:8/-1;}
+.fv-row{display:flex;align-items:baseline;gap:.5vw;white-space:nowrap;}
+.fv-line{fill:none;stroke:#FFE100;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;animation:fvDraw 1.6s .8s ease-out both;}
+.fv-grid{stroke:rgba(255,255,255,.14);vector-effect:non-scaling-stroke;}
+@keyframes fvDraw{from{clip-path:inset(-10% 100% -10% 0);}to{clip-path:inset(-10% -2% -10% 0);}}
+.fv-ring{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
+.fv-ring svg{position:absolute;inset:4% 0 0;height:96%;}
+.fv-ring circle{fill:none;stroke-width:11;stroke:rgba(255,255,255,.28);}
+.fv-ring .on{stroke:#FFE100;stroke-dasharray:72 100;animation:fvRing 1.5s 1s ease-out both;}
+@keyframes fvRing{from{stroke-dasharray:0 100;}}
+.fv-ring strong{font-size:clamp(17px,1.75vw,34px);position:relative;}
+.fv-two{display:grid;grid-template-columns:1.1fr 1fr;gap:1vw;flex:1;min-height:0;}
+.fv-two > div{display:flex;flex-direction:column;min-width:0;min-height:0;}
+.fv-bars{flex-direction:row !important;align-items:flex-end;gap:12%;padding-top:6%;}
+.fv-bars i{flex:1;height:var(--h);background:linear-gradient(#fff,#A9A9A9);border-radius:2px 2px 0 0;transform-origin:50% 100%;animation:fvBar .9s calc(1.1s + var(--n)*.1s) cubic-bezier(.16,1,.3,1) both;}
+.fv-bars i:last-child{background:#FFE100;}
+.fv-week{display:flex;flex:1;min-height:0;}
+@keyframes fvBar{from{transform:scaleY(0);}}
+@keyframes fvIn{from{opacity:0;transform:translateY(18px);}}
+.fv-eyebrow,.fv-h > span,.fv .fv-sub,.fv-ctas,.fv-copy .fv-note{animation:fvUp .8s cubic-bezier(.16,1,.3,1) both;}
+.fv .fv-sub{animation-delay:.18s;}.fv-ctas,.fv-copy .fv-note{animation-delay:.3s;}
+@keyframes fvUp{from{opacity:0;translate:0 20px;}}
+/* 5つの価値 */
+.fv-v{position:absolute;left:max(24px,3.4vw);right:max(24px,3.4vw);bottom:clamp(20px,2.4vw,44px);list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));}
+.fv-v li + li{border-left:1px solid rgba(255,255,255,.45);}
+.fv-v a{display:flex;align-items:center;gap:clamp(10px,1.1vw,20px);height:100%;padding:4px clamp(10px,1.6vw,30px);color:#fff;text-decoration:none;}
+.fv-v li:first-child a{padding-left:0;}
+.fv-v svg{flex:none;width:clamp(32px,2.9vw,54px);height:clamp(32px,2.9vw,54px);fill:none;stroke:#FFE100;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.fv-v b{display:block;font-size:clamp(15px,1.36vw,24px);font-weight:900;line-height:1.4;transition:color .2s;}
+.fv-v span span{display:block;font-size:clamp(12px,.98vw,17px);line-height:1.5;color:#DADADA;font-weight:500;}
+.fv-foot{position:relative;background:#fff;color:#1A1A1A;overflow:hidden;}
+.fv-foot::after{content:"";position:absolute;right:0;bottom:0;width:17%;height:100%;background:#FFE100;clip-path:polygon(100% 0,100% 100%,0 100%);}
+.fv-foot p{position:relative;z-index:1;padding:20px max(24px,3.4vw);font-size:14px;line-height:1.7;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 28px;padding-right:19%;}
+.fv-foot b{font-size:20px;font-weight:900;margin-right:.5em;}
+.fv-foot small{font-size:13px;color:#5A5A5A;}
+@media (max-width:1000px){
+  /* スマホ・タブレットの縦：コピー → 写真とデータ2つ → ボタン → 価値 */
+  section.fv{padding:0 !important;}
+  .fv-stage{height:auto;padding:65px 0 28px;display:flex;flex-direction:column;}
+  .fv-copy{display:contents;}
+  .fv-eyebrow{order:1;margin:26px 20px 0 !important;font-size:13px;letter-spacing:.08em;gap:10px;}
+  .fv-eyebrow::before{width:28px;}
+  .fv-h{order:2;margin:10px 20px 0;font-size:min(12.1vw,76px);line-height:1.26;}
+  .fv-h > span:not(.sr-only){transform:none;}
+  .fv-h em{font-size:1.12em;}
+  .fv .fv-sub{order:3;margin:12px 20px 0;font-size:clamp(13.5px,3.9vw,22px);line-height:1.75;font-weight:500;letter-spacing:0;position:relative;z-index:1;}
+  .fv-data{order:4;position:relative;width:100%;height:min(80vw,560px);margin-top:-26px;}
+  .fv-photo{top:auto;width:100%;height:min(80vw,560px);z-index:-1;position:relative;order:4;margin-bottom:calc(min(80vw,560px)*-1);margin-top:-26px;}
+  .fv-photo + .fv-copy + .fv-data{margin-top:0;}
+  .fv-photo img{object-position:50% 40%;}
+  .fv-photo::after{background:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 20%,transparent 40%),linear-gradient(0deg,#000 2%,rgba(0,0,0,.6) 18%,transparent 42%),linear-gradient(90deg,rgba(0,0,0,.45),transparent 40%);}
+  .fv-in{left:20px;top:11%;width:62%;height:62%;grid-template:1.12fr 1fr/1fr 1fr;gap:8px;transform:perspective(900px) rotateY(12deg);}
+  .fv-ai,.fv-unit,.fv-week{display:none;}
+  .fv-sales{grid-column:1/-1;}.fv-book,.fv-rep{grid-column:auto;}
+  .fv-c{padding:8px 11px;border-radius:10px;}
+  .fv-c p{font-size:clamp(12px,3.1vw,18px);}
+  .fv-c strong{font-size:clamp(17px,5vw,32px);}
+  .fv-c .up{font-size:clamp(12px,3.2vw,19px);}
+  .fv-row{gap:8px;}
+  .fv-ring strong{font-size:clamp(13px,3.4vw,25px);}
+  .fv-ring svg{inset:6% 0 0;height:94%;}
+  .fv-ctas{order:5;margin:-46px 20px 0;display:grid;grid-template-columns:1fr;gap:10px;position:relative;z-index:1;}
+  .fv-btn{min-height:58px;font-size:17px;}
+  .fv-btn--line{min-height:52px;font-size:16px;background:rgba(0,0,0,.55);border-width:1.5px;}
+  .fv-copy .fv-note{order:6;margin:12px 20px 0 !important;text-align:center;font-size:12.5px;}
+  .fv .fv-v{order:7;position:static;margin:26px 12px 0;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px;}
+  .fv-v a,.fv-v li:first-child a{flex-direction:column;gap:7px;padding:2px 0;text-align:center;}
+  .fv-v svg{width:36px;height:36px;}
+  .fv-v b{font-size:clamp(12.5px,3.35vw,17px);letter-spacing:-.03em;white-space:nowrap;}
+  .fv-v span span{display:none;}
+  .fv-v li:last-child{grid-column:1/-1;border:1px solid rgba(255,255,255,.3);border-radius:16px;margin:0 8px;}
+  .fv-v li:last-child a{flex-direction:row;justify-content:center;gap:14px;min-height:64px;text-align:left;padding:8px 14px;}
+  .fv-v li:last-child b{font-size:16px;letter-spacing:0;}.fv-v li:last-child span span{display:block;font-size:13px;}
+  .fv-foot p{padding:18px 22% 18px 20px;flex-direction:column;}
+  .fv-foot::after{width:24%;}
+}
+@media (min-width:701px) and (max-width:1000px){.fv-ctas{grid-template-columns:1fr 1fr;}.fv-btn,.fv-btn--line{min-height:60px;}}
+@media (prefers-reduced-motion:reduce){.fv *,.fv *::before{animation:none !important;transition:none !important;}}
+/* 「つないで、判断」と、3つ決めてみる見本（ファーストビューのすぐ下。明るい地） */
+.hero--lite{background:#fff;color:#1A1A1A;}
+.hero--lite .hero-2{min-height:0;padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px);}
+.hero--lite .hero-eyebrow{color:#6B5A00;}
+.hero--lite .hero-title{font-size:clamp(40px,5.2vw,72px);}
+.hero--lite .hero-lead{color:#333;}
+.hero--lite .hero-note{color:#5A5A5A;}
+.hero--lite .hero-btn--secondary{border-color:#1A1A1A;color:#1A1A1A;}
+.hero--lite .hero-btn--secondary:hover{background:#F1F1ED;}
+.hero--lite .hd{box-shadow:0 0 0 8px #1A1A1A,0 26px 70px rgba(0,0,0,.16);}
+@media (max-width:900px){.hero--lite .hero-title{font-size:clamp(36px,12.2vw,72px);}}
 /* ===== AIkata 2.0（2026-12） ===== */
 .hero-note{margin:0;font-size:13px;color:#6D28D9;font-weight:700;line-height:1.7;}
 @media (max-width: 1100px){
@@ -286,12 +413,12 @@ body{margin:0;}
 <div style="font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FAFAFA;-webkit-font-smoothing:antialiased;overflow-x:hidden;">
 
   <!-- fx:header -->
-<div class="fx-header" role="banner">
+<div class="fx-header fx-header--top" role="banner">
   <div class="fx-header-in">
-    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
+    <a class="fx-brand" href="/" aria-label="FooDX トップへ"><img class="fx-logo" src="/assets/foodx-logo-white.png" alt="FooDX" width="600" height="142"></a>
     <nav class="fx-nav" aria-label="メインメニュー">
       <details class="fx-tools">
-        <summary>ツール<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <summary>サービス<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="fx-mega"><div class="fx-mega-in">
           <div class="fx-mega-grid">
           <div class="fx-mega-col"><p class="fx-mega-h">集客・口コミ</p>
@@ -319,24 +446,26 @@ body{margin:0;}
           </div>
           <div class="fx-mega-foot">
             <a href="/pricing/">すべてのツールと料金を見る →</a>
+            <a href="/plans/">伴走プランを見る →</a>
             <a href="/kabeuchi/">どれを使うか、AIに相談する（無料） →</a>
             <span>「準備中」は、使えるようになった時点でお知らせします</span>
           </div>
         </div></div>
       </details>
       <a href="/pricing/">料金</a>
-      <a href="/plans/">伴走プラン</a>
-      <a href="/lab/">Lab</a>
+      <a href="/about">会社概要</a>
+      <a href="/lab/">お役立ち情報</a>
     </nav>
     <div class="fx-actions">
       <a class="fx-login" href="https://app.foodx.co.jp/account">ログイン</a>
-      <a class="fx-cta" href="https://app.foodx.co.jp/signup?from=top_header">無料ではじめる</a>
+      <a class="fx-cta" href="/kabeuchi/">無料で相談する</a>
       <details class="fx-menu">
         <summary aria-label="メニューを開く"><span class="fx-burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
         <div class="fx-drawer">
           <details class="fx-drawer-tools" open>
-            <summary>ツール<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <summary>サービス<svg class="fx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
             <div class="fx-drawer-list">
+              <a class="fx-mi" href="/plans/"><span class="fx-mi-txt"><span class="fx-mi-name">伴走プラン</span><span class="fx-mi-what">毎週の判断を、一緒に決めていく</span></span></a>
               <p class="fx-mega-h">集客・口コミ</p>
               <a class="fx-mi" href="/tools/google-review-reply/"><span class="fx-mi-txt"><span class="fx-mi-name">Googleマップ クチコミ返信</span><span class="fx-mi-what">お店の口調で、返信の下書きをつくる</span></span></a>
               <p class="fx-mega-h">人・シフト</p>
@@ -356,8 +485,8 @@ body{margin:0;}
             </div>
           </details>
           <a href="/pricing/">料金</a>
-          <a href="/plans/">伴走プラン</a>
-          <a href="/lab/">Lab</a>
+          <a href="/about">会社概要</a>
+          <a href="/lab/">お役立ち情報</a>
           <a class="fx-drawer-login" href="https://app.foodx.co.jp/account">ログイン</a>
         </div>
       </details>
@@ -366,12 +495,44 @@ body{margin:0;}
 </div>
 <!-- /fx:header -->
 
-  <!-- ===== SECTION 1 : HERO（2026-12 その場で3つ決めてみる） ===== -->
-  <section id="top" data-screen-label="Hero" class="hero">
+  <!-- ===== SECTION 1 : ファーストビュー（2026-12-31 写真と経営データ） ===== -->
+  <section id="top" data-screen-label="Hero" class="fv">
+    <div class="fv-stage">
+      <div class="fv-photo"><picture><source media="(max-width:1000px)" srcset="/assets/hero/owner-sp.webp"><img src="/assets/hero/owner-pc.webp" alt="居酒屋の店内で、タブレットを操作する店主" width="972" height="817"></picture></div>
+      <div class="fv-copy">
+        <p class="fv-eyebrow">AI × FOOD × MANAGEMENT</p>
+        <h1 class="fv-h"><span>飲食店経営を、</span><span><em>AI</em><small>で</small>進化<small>させる。</small></span><span class="sr-only">｜飲食店の判断の相方 AIkata（アイカタ）｜FooDX</span></h1>
+        <p class="fv-sub">売上・集客・業務効率・人材管理。<br>飲食店の経営課題を、AIと仕組みで解決します。</p>
+        <div class="fv-ctas">
+          <a class="fv-btn" href="#diagnosis">無料診断を始める<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+          <a class="fv-btn fv-btn--line" href="#tools">サービスを見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+        </div>
+        <p class="fv-note">診断は約30秒、登録不要です。</p>
+      </div>
+      <div class="fv-data" aria-hidden="true"><div class="fv-in">
+        <div class="fv-c fv-ai" style="--d:0"><i>AI</i><p>AIによる経営分析<span>金曜の予約が、増えています</span></p></div>
+        <div class="fv-c fv-sales" style="--d:1"><p>売上</p><div class="fv-row"><strong>¥<span data-n="1248000">1,248,000</span></strong><span class="up">↑ 12%</span></div><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="fv-grid" d="M0 15h200M0 32h200M0 49h200"/><path class="fv-line" d="M4 50L30 42L56 45L92 27L128 40L164 18L182 24L196 10"/></svg></div>
+        <div class="fv-c fv-book" style="--d:2"><p>予約数</p><strong data-n="1240">1,240</strong><span class="up">↑ 18%</span><div class="fv-bars fv-week"><i style="--h:34%;--n:0"></i><i style="--h:30%;--n:1"></i><i style="--h:46%;--n:2"></i><i style="--h:52%;--n:3"></i><i style="--h:96%;--n:4"></i></div></div>
+        <div class="fv-c fv-rep" style="--d:3"><p>リピート率</p><div class="fv-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="on" pathLength="100" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><strong><span data-n="72">72</span>%</strong></div></div>
+        <div class="fv-c fv-unit" style="--d:4"><p>客単価</p><div class="fv-two"><div><strong>¥<span data-n="6420">6,420</span></strong><span class="up">↑ 8%</span></div><div class="fv-bars"><i style="--h:42%;--n:0"></i><i style="--h:56%;--n:1"></i><i style="--h:68%;--n:2"></i><i style="--h:80%;--n:3"></i><i style="--h:98%;--n:4"></i></div></div></div>
+      </div></div>
+      <ul class="fv-v" aria-label="FooDXが提供する価値">
+          <li><a href="/tools/flra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-5h3v5M11 21v-8h3v8M17 21V10h3v11M4 11l6-5 4 3 6-6M16 3h4v4"/></svg><span><b>売上向上</b><span>数字を見て、<br>次の打ち手を決める</span></span></a></li>
+          <li><a href="/google-profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.3a4.5 4.5 0 0 1 3.5 4.2V20"/></svg><span><b>集客強化</b><span>地図とAIの検索で、<br>見つけてもらう</span></span></a></li>
+          <li><a href="/tools/shift/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><b>業務効率化</b><span>シフトや衛生の<br>記録を、軽くする</span></span></a></li>
+          <li><a href="/tools/google-review-reply/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z"/></svg><span><b>リピート促進</b><span>口コミへの返事で、<br>また来たくなる店へ</span></span></a></li>
+          <li><a href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5V6M12 2.5V6M15 2.5V6M9 18v3.5M12 18v3.5M15 18v3.5M2.5 9H6M2.5 12H6M2.5 15H6M18 9h3.5M18 12h3.5M18 15h3.5M9.5 14.5l1.4-5 1.4 5M10 13h1.9M14.6 9.5v5"/></svg><span><b>AI経営OS</b><span>お店の数字と判断を、<br>ひとつの画面に</span></span></a></li>
+      </ul>
+    </div>
+    <div class="fv-foot"><p><span><b>500社超</b>代表のWeb支援実績（2000年から）</span><small>写真と画面はイメージです。準備中の機能も含みます。</small></p></div>
+  </section>
+
+  <!-- ===== SECTION 1-2 : つないで、判断（その場で3つ決めてみる） ===== -->
+  <section id="demo" data-screen-label="Demo" class="hero hero--lite">
     <div class="hero-2">
       <div class="hero-a">
         <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
-        <h1 class="hero-title"><span class="sr-only">AIkata（アイカタ）｜飲食店の判断の相方｜</span>つないで、<span class="hero-mark">判断</span></h1>
+        <h2 class="hero-title">つないで、<span class="hero-mark">判断</span></h2>
         <p class="hero-try">ためしに、<u>3つ決めて</u><span class="nb">みてください。</span></p>
       </div>
       <div class="hd" id="hero-demo" data-step="0" role="group" aria-label="AIkataの見本：今日決めること">
@@ -418,10 +579,7 @@ body{margin:0;}
         <p class="hero-note">カード登録なし。<span class="nb">登録すると1,000クレジットを贈ります</span>（3か月有効）。<span class="nb">※ 画面の中身は見本です。</span><span class="nb">準備中の機能も含みます。</span></p>
       </div>
     </div>
-    <div class="hero-proof">
-      <span><b>500社超</b>2000年からのWeb支援</span>
-    </div>
-    <div class="hero-band"><p>相談は、何度でも無料。飲食店ツールは、使った分だけ。</p></div>
+    <div class="hero-band"><p>相談は無料（1日の回数に上限があります）。飲食店ツールは、使った分だけ。</p></div>
   </section>
 
   <!-- ===== SECTION 2 : PROBLEMS（2026-12 AIkata 2.0） ===== -->
@@ -783,6 +941,20 @@ class Component extends DCLogic {
     this._applyAccent();
     this._setupReveal();
     this._setupHeroDemo();
+    this._setupCountUp();
+  }
+  // ファーストビューの数字：0から数え上げる（動きを減らす設定の人には、はじめから最後の数字）
+  _setupCountUp() {
+    if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = Array.from(document.querySelectorAll('.fv [data-n]'));
+    const t0 = performance.now() + 600;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 1400));
+      const k = 1 - Math.pow(1 - p, 3);
+      els.forEach((el) => { el.textContent = Math.round(Number(el.getAttribute('data-n')) * k).toLocaleString('ja-JP'); });
+      if (p < 1) this._count = requestAnimationFrame(tick);
+    };
+    this._count = requestAnimationFrame(tick);
   }
   // トップの見本：ボタンを押すと1つ決まり、メーターが 3→2→1→0 と下がる
   _setupHeroDemo() {
@@ -845,6 +1017,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._onDemo) document.removeEventListener('click', this._onDemo);
+    if (this._count) cancelAnimationFrame(this._count);
     if (this._onScroll) {
       window.removeEventListener('scroll', this._onScroll);
       window.removeEventListener('resize', this._onScroll);
