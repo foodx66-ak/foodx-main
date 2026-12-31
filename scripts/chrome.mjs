@@ -53,14 +53,13 @@ function kindOf(rel) {
   return map[top] ?? [top.replace(/\W+/g, "_").toLowerCase(), null];
 }
 
-// トップ（FooDXの入口）だけ、会社のロゴと会社サイトのメニューにする。中のツール一覧は共通のまま
+// トップだけ、黒いヘッダーと会社サイトのメニューにする。ロゴとツール一覧は共通のまま
 const once = (s, a, b) => {
   if (s.split(a).length < 2) throw new Error(`partials/header.html に見つかりません: ${a.slice(0, 40)}`);
   return s.replaceAll(a, b);
 };
 function topHeader(s) {
   s = once(s, '<div class="fx-header" role="banner">', '<div class="fx-header fx-header--top" role="banner">');
-  s = once(s, 'aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>', 'aria-label="FooDX トップへ"><img class="fx-logo" src="/assets/foodx-logo-white.png" alt="FooDX" width="600" height="142"></a>');
   s = once(s, "<summary>ツール<svg", "<summary>サービス<svg");
   s = once(s, '<a href="/plans/">伴走プラン</a>', '<a href="/about">会社概要</a>');
   s = once(s, '<a href="/lab/">Lab</a>', '<a href="/lab/">お役立ち情報</a>');

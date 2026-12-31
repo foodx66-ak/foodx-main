@@ -311,7 +311,7 @@ body{margin:0;}
 .fv-ring{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
 .fv-ring svg{position:absolute;inset:4% 0 0;height:96%;}
 .fv-ring circle{fill:none;stroke-width:11;stroke:rgba(255,255,255,.28);}
-.fv-ring .on{stroke:#FFE100;stroke-dasharray:72 100;animation:fvRing 1.5s 1s ease-out both;}
+.fv-ring .on{stroke:#FFE100;stroke-dasharray:26 100;animation:fvRing 1.5s 1s ease-out both;}
 @keyframes fvRing{from{stroke-dasharray:0 100;}}
 .fv-ring strong{font-size:clamp(17px,1.75vw,34px);position:relative;}
 .fv-two{display:grid;grid-template-columns:1.1fr 1fr;gap:1vw;flex:1;min-height:0;}
@@ -381,17 +381,59 @@ body{margin:0;}
 }
 @media (min-width:701px) and (max-width:1000px){.fv-ctas{grid-template-columns:1fr 1fr;}.fv-btn,.fv-btn--line{min-height:60px;}}
 @media (prefers-reduced-motion:reduce){.fv *,.fv *::before{animation:none !important;transition:none !important;}}
-/* 「つないで、判断」と、3つ決めてみる見本（ファーストビューのすぐ下。明るい地） */
-.hero--lite{background:#fff;color:#1A1A1A;}
-.hero--lite .hero-2{min-height:0;padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px);}
-.hero--lite .hero-eyebrow{color:#6B5A00;}
-.hero--lite .hero-title{font-size:clamp(40px,5.2vw,72px);}
-.hero--lite .hero-lead{color:#333;}
-.hero--lite .hero-note{color:#5A5A5A;}
-.hero--lite .hero-btn--secondary{border-color:#1A1A1A;color:#1A1A1A;}
-.hero--lite .hero-btn--secondary:hover{background:#F1F1ED;}
-.hero--lite .hd{box-shadow:0 0 0 8px #1A1A1A,0 26px 70px rgba(0,0,0,.16);}
-@media (max-width:900px){.hero--lite .hero-title{font-size:clamp(36px,12.2vw,72px);}}
+/* 「つないで、判断」と、3つ決めてみる見本：ファーストビューのパネルと同じ見た目（黒・半透明・黄色の線） */
+.hero--glass{position:relative;isolation:isolate;overflow:hidden;background:#000;color:#fff;}
+.hero--glass::before{content:"";position:absolute;z-index:-1;inset:0 0 0 38%;background:linear-gradient(90deg,#000,rgba(0,0,0,.25) 45%,rgba(0,0,0,.35)),linear-gradient(0deg,#000,transparent 26%,transparent 74%,#000),url(/assets/hero/bokeh.webp) center/cover;}
+.hero--glass .hero-2{min-height:0;padding-top:clamp(56px,7vw,112px);padding-bottom:clamp(56px,7vw,112px);}
+.hero--glass .hero-title{font-size:clamp(40px,5.4vw,80px);}
+.hero--glass .hero-btn{font-weight:900;}
+.hero--glass .hero-a,.hero--glass .hero-b{position:relative;z-index:1;}
+.hero--glass .hero-btn--secondary{border-width:2px;}
+.hero--glass .hd{--y:#FFE100;color:#fff;border:1px solid rgba(255,255,255,.34);border-radius:24px;background:linear-gradient(140deg,rgba(62,62,66,.74),rgba(18,18,20,.72));box-shadow:0 26px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);}
+.hero--glass .hd-m{background:none;border-bottom:1px solid rgba(255,255,255,.18);}
+.hero--glass .hd-s{stroke:rgba(255,255,255,.26);stroke-width:13;}
+.hero--glass .hd[data-step="0"] .s0,.hero--glass .hd[data-step="1"] .s1,.hero--glass .hd[data-step="2"] .s2{stroke:var(--y);animation:hgOn 1.6s ease-in-out infinite;}
+@keyframes hgOn{50%{stroke:#FFF3A0;}}
+.hero--glass .hd[data-step="1"] .s0,.hero--glass .hd[data-step="2"] .s0,.hero--glass .hd[data-step="2"] .s1,.hero--glass .hd[data-step="3"] .hd-s{stroke:#fff;}
+.hero--glass .hd[data-step="3"] .hd-c{color:#fff;}
+.hero--glass .hd-l span{color:#BDBDBD;}
+.hero--glass .hd[data-step="0"] .l0,.hero--glass .hd[data-step="1"] .l1,.hero--glass .hd[data-step="2"] .l2{color:var(--y);}
+.hero--glass .hd[data-step="1"] .l0,.hero--glass .hd[data-step="2"] .l0,.hero--glass .hd[data-step="2"] .l1,.hero--glass .hd[data-step="3"] .hd-l span{color:#fff;}
+.hero--glass .hd .hd-r,.hero--glass .hd-o li{color:#fff;background:rgba(255,255,255,.1);}
+.hero--glass .hd-r::before,.hero--glass .hd-o li::before{border-color:var(--y);}
+.hero--glass .hd-j span{border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);font-weight:700;}
+.hero--glass .hd-j i{height:2px;border:0;background:repeating-linear-gradient(90deg,var(--y) 0 10px,transparent 10px 18px);}
+.hero--glass .hd-f b{color:var(--y);font-size:1.2em;}
+.hero--glass .hd-a button{border:2px solid #fff;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;}
+.hero--glass .hd-a button:hover{background:#fff;color:#111;}
+.hero--glass .hd-a button:first-child{border-color:var(--y);background:var(--y);color:#111;}
+.hero--glass .hd-a button:first-child:hover{background:#FFEB4D;}
+.hero--glass .hd[data-step="0"] .p0 .hd-a button:first-child{animation-name:hgPulse;}
+@keyframes hgPulse{50%{box-shadow:0 0 0 7px rgba(255,225,0,.2);}}
+.hero--glass .hd-re{color:#D8D8D8;}
+@media (min-width:1001px){.hero--glass .hd{transform:perspective(1500px) rotateY(-6deg) rotateX(1deg);}}
+@media (max-width:900px){.hero--glass::before{inset:0;background:linear-gradient(0deg,#000 8%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.45) 62%,#000 90%),url(/assets/hero/bokeh.webp) center/cover;}.hero--glass .hero-title{font-size:clamp(36px,12.2vw,72px);}}
+/* つないで話すほど：ばらばらのツール → 判断の材料 → 判断 */
+.tz-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:40px 64px;align-items:center;}
+.tz{border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:26px 26px 28px;background:linear-gradient(140deg,rgba(66,66,70,.7),rgba(24,24,26,.7));box-shadow:0 26px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);}
+.tz p{margin:0;}
+.tz-k{font-size:14px;font-weight:700;color:#D8D8D8;}
+.tz ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.tz li{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid rgba(255,255,255,.32);border-radius:12px;background:rgba(255,255,255,.06);font-size:15px;font-weight:700;white-space:nowrap;}
+.tz li svg{width:20px;height:20px;flex:none;fill:none;stroke:#FFE100;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.tz-w{display:block;width:100%;height:46px;}
+.tz-w path{fill:none;stroke:#FFE100;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:7 7;animation:tzRun 1.2s linear infinite;}
+@keyframes tzRun{to{stroke-dashoffset:-28;}}
+.tz-m{display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:18px;align-items:end;border:1px solid rgba(255,225,0,.7);border-radius:16px;padding:16px 18px;}
+.tz-m b{display:block;font-size:20px;font-weight:900;line-height:1.4;}
+.tz-m span{font-size:14px;line-height:1.7;color:#D8D8D8;}
+.tz-b{display:flex;align-items:flex-end;gap:9%;height:72px;}
+.tz-b i{flex:1;height:var(--h);border-radius:2px 2px 0 0;background:linear-gradient(#fff,#A9A9A9);}
+.tz-b i:last-child{background:#FFE100;}
+.tz-g{margin-top:18px !important;border-radius:999px;background:#FFE100;color:#111;text-align:center;font-size:17px;font-weight:900;line-height:1.5;padding:13px 16px;}
+@media (max-width:900px){.tz-top{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:480px){.tz{padding:20px 16px 20px;}.tz li{font-size:14px;gap:5px;}.tz li svg{width:17px;height:17px;}.tz-m{padding:14px;}}
+@media (prefers-reduced-motion:reduce){.tz-w path{animation:none;}}
 /* ===== AIkata 2.0（2026-12） ===== */
 .hero-note{margin:0;font-size:13px;color:#6D28D9;font-weight:700;line-height:1.7;}
 @media (max-width: 1100px){
@@ -415,7 +457,7 @@ body{margin:0;}
   <!-- fx:header -->
 <div class="fx-header fx-header--top" role="banner">
   <div class="fx-header-in">
-    <a class="fx-brand" href="/" aria-label="FooDX トップへ"><img class="fx-logo" src="/assets/foodx-logo-white.png" alt="FooDX" width="600" height="142"></a>
+    <a class="fx-brand" href="/" aria-label="AIkata トップへ"><span class="fx-mark">AI</span><span class="fx-word">AIkata</span></a>
     <nav class="fx-nav" aria-label="メインメニュー">
       <details class="fx-tools">
         <summary>サービス<svg class="fx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -504,17 +546,17 @@ body{margin:0;}
         <h1 class="fv-h"><span>飲食店経営を、</span><span><em>AI</em><small>で</small>進化<small>させる。</small></span><span class="sr-only">｜飲食店の判断の相方 AIkata（アイカタ）｜FooDX</span></h1>
         <p class="fv-sub">売上・集客・業務効率・人材管理。<br>飲食店の経営課題を、AIと仕組みで解決します。</p>
         <div class="fv-ctas">
-          <a class="fv-btn" href="#diagnosis">無料診断を始める<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+          <a class="fv-btn" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
           <a class="fv-btn fv-btn--line" href="#tools">サービスを見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
         </div>
-        <p class="fv-note">診断は約30秒、登録不要です。</p>
+        <p class="fv-note">カード登録なし。登録すると1,000クレジットを贈ります。</p>
       </div>
       <div class="fv-data" aria-hidden="true"><div class="fv-in">
         <div class="fv-c fv-ai" style="--d:0"><i>AI</i><p>AIによる経営分析<span>金曜の予約が、増えています</span></p></div>
-        <div class="fv-c fv-sales" style="--d:1"><p>売上</p><div class="fv-row"><strong>¥<span data-n="1248000">1,248,000</span></strong><span class="up">↑ 12%</span></div><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="fv-grid" d="M0 15h200M0 32h200M0 49h200"/><path class="fv-line" d="M4 50L30 42L56 45L92 27L128 40L164 18L182 24L196 10"/></svg></div>
+        <div class="fv-c fv-sales" style="--d:1"><p>売上</p><div class="fv-row"><strong>¥<span data-n="7440000">7,440,000</span></strong><span class="up">↑ 12%</span></div><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path class="fv-grid" d="M0 15h200M0 32h200M0 49h200"/><path class="fv-line" d="M4 50L30 42L56 45L92 27L128 40L164 18L182 24L196 10"/></svg></div>
         <div class="fv-c fv-book" style="--d:2"><p>予約数</p><strong data-n="1240">1,240</strong><span class="up">↑ 18%</span><div class="fv-bars fv-week"><i style="--h:34%;--n:0"></i><i style="--h:30%;--n:1"></i><i style="--h:46%;--n:2"></i><i style="--h:52%;--n:3"></i><i style="--h:96%;--n:4"></i></div></div>
-        <div class="fv-c fv-rep" style="--d:3"><p>リピート率</p><div class="fv-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="on" pathLength="100" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><strong><span data-n="72">72</span>%</strong></div></div>
-        <div class="fv-c fv-unit" style="--d:4"><p>客単価</p><div class="fv-two"><div><strong>¥<span data-n="6420">6,420</span></strong><span class="up">↑ 8%</span></div><div class="fv-bars"><i style="--h:42%;--n:0"></i><i style="--h:56%;--n:1"></i><i style="--h:68%;--n:2"></i><i style="--h:80%;--n:3"></i><i style="--h:98%;--n:4"></i></div></div></div>
+        <div class="fv-c fv-rep" style="--d:3"><p>原価率</p><div class="fv-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="on" pathLength="100" cx="50" cy="50" r="42" transform="rotate(-90 50 50)"/></svg><strong><span data-n="26">26</span>%</strong></div></div>
+        <div class="fv-c fv-unit" style="--d:4"><p>客単価</p><div class="fv-two"><div><strong>¥<span data-n="6000">6,000</span></strong><span class="up">↑ 8%</span></div><div class="fv-bars"><i style="--h:42%;--n:0"></i><i style="--h:56%;--n:1"></i><i style="--h:68%;--n:2"></i><i style="--h:80%;--n:3"></i><i style="--h:98%;--n:4"></i></div></div></div>
       </div></div>
       <ul class="fv-v" aria-label="FooDXが提供する価値">
           <li><a href="/tools/flra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21v-5h3v5M11 21v-8h3v8M17 21V10h3v11M4 11l6-5 4 3 6-6M16 3h4v4"/></svg><span><b>売上向上</b><span>数字を見て、<br>次の打ち手を決める</span></span></a></li>
@@ -528,7 +570,7 @@ body{margin:0;}
   </section>
 
   <!-- ===== SECTION 1-2 : つないで、判断（その場で3つ決めてみる） ===== -->
-  <section id="demo" data-screen-label="Demo" class="hero hero--lite">
+  <section id="demo" data-screen-label="Demo" class="hero hero--glass">
     <div class="hero-2">
       <div class="hero-a">
         <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
@@ -629,10 +671,20 @@ body{margin:0;}
   <!-- ===== SECTION 3 : HOW（AIと人の分担） ===== -->
   <section id="how" data-screen-label="How it works" style="padding:104px 24px;background:#1A1A1A;color:#fff;">
     <div style="max-width:1180px;margin:0 auto;">
-      <div data-reveal="" style="max-width:760px;">
+      <div class="tz-top">
+      <div data-reveal="">
         <span style="display:inline-block;color:var(--accent,#FFE100);font-weight:700;font-size:13px;letter-spacing:0.12em;">HOW IT WORKS</span>
-        <h2 style="font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-0.02em;margin:18px 0 24px;">話すほど、<br>お店に合っていく。</h2>
-        <p style="font-size:16px;line-height:2;color:#cdcdcd;margin:0;">まずはAIに、お店のことを話してください。話した内容から、お店の課題とやりたいことを「お店のカルテ」に整理し、合う飲食店ツールを提案します。飲食店ツールを使うと、クレジットが減ります。最後に決めるのは、あなたです。</p>
+        <h2 style="font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-0.02em;margin:18px 0 24px;"><span class="nb">つないで話すほど、</span><br><span class="nb">お店に合っていく。</span></h2>
+        <p style="font-size:16px;line-height:2;color:#cdcdcd;margin:0;">レジ、会計、予約、口コミ、シフト。ツールが増えるほど、お店の記録はばらばらになります。AIkataは、その記録をつなぎます。つないで、お店のことを話すほど、判断の材料がたまり、判断が磨かれていきます。最後に決めるのは、あなたです。</p>
+        <p style="font-size:13px;line-height:1.85;color:#a8a8a8;margin:16px 0 0;">※ 今つながるのは、AIkataの飲食店ツールの記録と、相談の内容です。レジや会計など、ほかのツールとの連携は準備中です。</p>
+      </div>
+      <div class="tz" data-reveal="" role="img" aria-label="ばらばらのツールをつなぐと、判断の材料がたまり、お店に合った判断になる図">
+        <p class="tz-k">ばらばらだった、お店のツール</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><path d="M4 10h16v11H4zM8 14h.01M12 14h.01M16 14h.01M8 17.5h8"/></svg>レジ</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/></svg>会計</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>予約</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>口コミ</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>シフト</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.8-8 9-4.500-1.200-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>衛生</li></ul>
+        <svg class="tz-w" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 30 150 14 150 46M150 0V46M250 0C250 30 150 14 150 46"/></svg>
+        <div class="tz-m"><p><b>判断の材料</b><span>つなぐほど、話すほど、たまる</span></p><div class="tz-b" aria-hidden="true"><i style="--h:14%"></i><i style="--h:24%"></i><i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:74%"></i><i style="--h:100%"></i></div></div>
+        <p class="tz-g">お店に合った判断へ</p>
+      </div>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;">
@@ -641,8 +693,8 @@ body{margin:0;}
             <div style="font-weight:900;font-size:48px;line-height:1;letter-spacing:-0.03em;color:var(--accent,#FFE100);">01</div>
             <span style="display:inline-block;background:var(--accent,#FFE100);color:#1A1A1A;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;">無料</span>
           </div>
-          <h3 style="font-weight:700;font-size:19px;line-height:1.5;margin:16px 0 8px;color:#fff;">相談は、何度でも無料。</h3>
-          <p style="font-size:14.5px;line-height:1.85;color:#b5b5b5;margin:0;">困りごと、やってみたいこと、数字のこと。話すほどお店のカルテがたまり、ダッシュボードと飲食店ツールの提案が、お店に合っていきます。カルテはマイページで見て、直せます。</p>
+          <h3 style="font-weight:700;font-size:19px;line-height:1.5;margin:16px 0 8px;color:#fff;">相談は、無料。</h3>
+          <p style="font-size:14.5px;line-height:1.85;color:#b5b5b5;margin:0;">困りごと、やってみたいこと、数字のこと。話すほどお店のカルテがたまり、ダッシュボードと飲食店ツールの提案が、お店に合っていきます。カルテはマイページで見て、直せます。相談は、1日の回数に上限があります。</p>
         </div>
         <div data-reveal="" style="background:#262626;border:1px solid #333;border-radius:18px;padding:30px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
@@ -740,7 +792,7 @@ body{margin:0;}
       <div data-reveal="" style="text-align:center;max-width:760px;margin:0 auto;">
         <span style="display:inline-block;background:var(--accent,#FFE100);color:#1A1A1A;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.16em;padding:7px 15px;border-radius:999px;">PRICING</span>
         <h2 style="font-weight:900;font-size:clamp(30px,4.4vw,46px);line-height:1.2;letter-spacing:-0.02em;margin:22px 0 14px;color:#fff;">入口は、無料。</h2>
-        <p style="font-size:16px;line-height:1.9;color:#cfcfcf;margin:0;">相談は何度でも無料。<br>お金がかかるのは、飲食店ツールを使ったときだけです。</p>
+        <p style="font-size:16px;line-height:1.9;color:#cfcfcf;margin:0;">相談は無料。<br>お金がかかるのは、飲食店ツールを使ったときだけです。</p>
       </div>
 
       <div data-reveal="" style="max-width:560px;margin:48px auto 0;background:#fff;border:2px solid var(--accent,#FFE100);border-radius:22px;padding:34px 32px;color:#1A1A1A;">
@@ -748,7 +800,7 @@ body{margin:0;}
         <h3 style="font-weight:900;font-size:26px;margin:18px 0 4px;">AIkata A</h3>
         <p style="font-size:14px;color:#777;margin:0 0 16px;">相談は無料、飲食店ツールは使った分だけ</p>
         <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:20px;flex-wrap:wrap;"><span style="font-family:'Inter',sans-serif;font-weight:700;font-size:44px;">0</span><span style="font-size:15px;color:#555;">円／月</span><span style="font-size:13px;color:#888;margin-left:6px;">＋ 飲食店ツールを使った分のクレジット</span></div>
-        <ul style="list-style:none;padding:20px 0 0;margin:0 0 26px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:12px;"><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>アカウント登録（カード不要・月額なし）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>AIへの相談（何度でも無料）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>お店のカルテ（相談から、課題とやりたいことを整理）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>飲食店ツールの利用（1回30円〜、使った分だけ）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>登録すると1,000クレジットを贈呈（3か月有効）</li></ul>
+        <ul style="list-style:none;padding:20px 0 0;margin:0 0 26px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:12px;"><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>アカウント登録（カード不要・月額なし）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>AIへの相談（無料。1日の回数に上限あり）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>お店のカルテ（相談から、課題とやりたいことを整理）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>飲食店ツールの利用（1回30円〜、使った分だけ）</li><li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#333;line-height:1.6;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-deep,#BA7517)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>登録すると1,000クレジットを贈呈（3か月有効）</li></ul>
         <a href="https://app.foodx.co.jp/signup?from=top_pricing" style="display:block;text-align:center;background:var(--accent,#FFE100);color:#1A1A1A;padding:16px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;" style-hover="background:#ffea4d;">無料ではじめる</a>
         <a href="/pricing/" style="display:block;text-align:center;margin-top:14px;font-size:14px;color:#555;text-decoration:underline;text-underline-offset:3px;">くわしい料金（ツールごとのクレジット・買い足し・決まり）</a>
       </div>
