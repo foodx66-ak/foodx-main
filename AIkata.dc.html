@@ -170,7 +170,7 @@ body{margin:0;}
 }
 /* ===== Hero（2026-11 ファーストビュー：絵を画面の高さに合わせる） ===== */
 .hero{position:relative;padding:0;background:#1A1A1A;color:#fff;}
-.hero .nb,.hd .nb{display:inline-block;}
+.hero .nb{display:inline-block;}
 .hero-2{max-width:1240px;margin:0 auto;min-height:calc(100svh - 106px);padding:clamp(24px,4.5vh,56px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"a d" "b d";column-gap:clamp(28px,4vw,64px);row-gap:20px;align-content:center;box-sizing:border-box;}
 .hero-a{grid-area:a;align-self:end;}
 .hero-b{grid-area:b;align-self:start;display:grid;gap:22px;justify-items:start;}
@@ -188,55 +188,7 @@ body{margin:0;}
 .hero-btn--secondary:hover{background:#333;}
 .hero .hero-note{color:#C9C9C2;font-weight:500;font-size:13px;line-height:1.8;}
 /* 見本の画面（data-step で1枚ずつ進む） */
-.hd{grid-area:d;align-self:center;justify-self:center;width:100%;max-width:490px;background:#fff;color:#1A1A1A;border-radius:34px;overflow:hidden;box-shadow:0 0 0 8px #3A3A3A,0 26px 90px rgba(255,225,0,.2);}
-.hd p,.hd ul{margin:0;}
-.hd-m{position:relative;background:#262626;color:#fff;padding:18px 20px 12px;}
-.hd-g{display:block;width:min(270px,70%);height:auto;margin:0 auto;overflow:visible;}
-.hd-s{fill:none;stroke:#FF8A00;stroke-width:17;stroke-linecap:round;transition:stroke .35s;}
-.hd[data-step="0"] .s0,.hd[data-step="1"] .s1,.hd[data-step="2"] .s2{animation:hdOn 1.4s ease-in-out infinite;}
-@keyframes hdOn{50%{stroke:#FFC27A;}}
-.hd[data-step="1"] .s0,.hd[data-step="2"] .s0,.hd[data-step="2"] .s1,.hd[data-step="3"] .hd-s{stroke:#3CCB5A;}
-.hd-n{fill:#fff;transform-origin:130px 116px;transform:rotate(27deg);transition:transform .7s cubic-bezier(.3,1.5,.5,1);}
-.hd[data-step="1"] .hd-n{transform:rotate(90deg);}
-.hd[data-step="2"] .hd-n{transform:rotate(153deg);}
-.hd[data-step="3"] .hd-n{transform:rotate(153deg);opacity:0;}
-.hd-c{position:absolute;left:0;right:0;top:68px;text-align:center;font-weight:900;color:var(--accent,#FFE100);line-height:1;}
-.hd-c .hd-k{display:block;font-size:13px;color:#fff;margin-bottom:2px;}
-.hd-c b{display:none;font-size:66px;font-weight:900;font-variant-numeric:tabular-nums;}
-.hd-c small{font-size:22px;margin-left:3px;}
-.hd[data-step="0"] .n0,.hd[data-step="1"] .n1,.hd[data-step="2"] .n2,.hd[data-step="3"] .n3{display:inline-block;animation:hdIn .35s cubic-bezier(.2,.9,.2,1);}
-.hd[data-step="3"] .hd-c{color:#6FE287;}
-.hd-l{display:flex;justify-content:space-between;width:min(320px,84%);margin:8px auto 0 !important;font-size:14px;font-weight:700;color:#FFB45E;}
-.hd-l span{flex:1;text-align:center;transition:color .35s;}
-.hd[data-step="1"] .l0,.hd[data-step="2"] .l0,.hd[data-step="2"] .l1,.hd[data-step="3"] .hd-l span{color:#8BE79C;}
-.hd-w{display:grid;}
-.hd-p{grid-area:1/1;visibility:hidden;padding:20px 22px 22px;display:flex;flex-direction:column;}
-.hd[data-step="0"] .p0,.hd[data-step="1"] .p1,.hd[data-step="2"] .p2,.hd[data-step="3"] .p3{visibility:visible;animation:hdIn .38s cubic-bezier(.2,.9,.2,1);}
-@keyframes hdIn{from{transform:translateY(20px);opacity:0;}}
-.hd .hd-r{font-size:14px;font-weight:700;line-height:1.6;color:#0F6B25;background:#EDF9EF;border-radius:12px;padding:8px 12px 8px 34px;margin:0 0 14px;position:relative;}
-.hd-r::before,.hd-o li::before{content:"";position:absolute;left:12px;top:.8em;width:11px;height:6px;border-left:3px solid #1E9E3A;border-bottom:3px solid #1E9E3A;transform:rotate(-45deg);}
-.hd-j{display:flex;align-items:center;}
-.hd-j span{font-size:15px;font-weight:900;border:2.5px solid #1A1A1A;border-radius:12px;padding:6px 14px;white-space:nowrap;}
-.hd-j i{flex:0 1 64px;height:9px;border-block:2.5px solid #1A1A1A;background:repeating-linear-gradient(90deg,#FF8A00 0 8px,#fff 8px 18px);animation:hdRun .7s linear infinite;}
-@keyframes hdRun{to{background-position:18px 0;}}
-.hd .hd-f{list-style:none;padding:0;margin:14px 0 0;font-size:16px;line-height:1.8;font-weight:500;}
-.hd-f b{font-weight:900;color:#B4380A;font-size:1.12em;}
-.hd .hd-q{margin:10px 0 0;font-size:clamp(23px,2.1vw,28px);font-weight:900;line-height:1.42;outline:none;}
-.hd-a{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:auto;padding-top:18px;}
-.hd-a button{font:inherit;font-size:17px;font-weight:900;min-height:60px;padding:6px 8px;border-radius:18px;border:3px solid #1A1A1A;background:#fff;color:#1A1A1A;cursor:pointer;}
-.hd-a button:first-child{background:#1A1A1A;color:var(--accent,#FFE100);}
-.hd-a button:hover{background:#F1F1ED;}
-.hd-a button:first-child:hover{background:#3A3A3A;}
-.hd[data-step="0"] .p0 .hd-a button:first-child{animation:hdPulse 1.7s ease-in-out infinite;}
-@keyframes hdPulse{50%{box-shadow:0 0 0 9px rgba(255,138,0,.35);}}
-.hd .hd-e{font-size:27px;font-weight:900;line-height:1.4;text-align:center;outline:none;}
-.hd .hd-o{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:10px;font-size:14.5px;line-height:1.6;font-weight:700;}
-.hd-o li{position:relative;padding:9px 12px 9px 36px;background:#EDF9EF;border-radius:12px;color:#0F6B25;}
-.hd-go{background:var(--accent,#FFE100);color:#1A1A1A;margin-top:auto;}
-.hd-go:hover{background:#ffea4d;}
-.hd-re{align-self:center;font:inherit;font-size:14px;font-weight:700;color:#555;background:none;border:0;padding:12px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
-.hero a:focus-visible,.hd button:focus-visible{outline:4px solid #5B8CFF;outline-offset:3px;}
-@media (prefers-reduced-motion:reduce){.hd *{animation:none !important;transition:none !important;}}
+.hero a:focus-visible,.tb button:focus-visible{outline:4px solid #5B8CFF;outline-offset:3px;}
 .hero-proof{background:#FFFDF0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;padding:18px 24px;font-size:13px;color:#555;}
 .hero-proof b{color:#1A1A1A;font-weight:900;font-size:15px;margin-right:.6em;}
 .hero-band{background:#1A1A1A;}
@@ -249,15 +201,6 @@ body{margin:0;}
   .hero-title{font-size:clamp(36px,12.2vw,84px);}
   .hero-try{margin-top:12px;font-size:clamp(18px,5.1vw,28px);}
   .hero-try u{text-decoration-thickness:4px;text-underline-offset:5px;}
-  .hd{width:calc(100% - 16px);border-radius:28px;}
-  .hd-m{padding:14px 16px 10px;}
-  .hd-g{width:220px;}
-  .hd-c{top:50px;}
-  .hd-c b{font-size:56px;}
-  .hd-l{width:270px;}
-  .hd-p{padding:16px 16px 18px;display:none;}
-  .hd[data-step="0"] .p0,.hd[data-step="1"] .p1,.hd[data-step="2"] .p2,.hd[data-step="3"] .p3{display:flex;}
-  .hd .hd-f{margin-top:10px;font-size:15.5px;}
   .hero-b{justify-items:stretch;gap:18px;text-align:center;}
   .hero-lead{max-width:none;}
   .hero-ctas{flex-direction:column;gap:10px;}
@@ -381,38 +324,129 @@ body{margin:0;}
 }
 @media (min-width:701px) and (max-width:1000px){.fv-ctas{grid-template-columns:1fr 1fr;}.fv-btn,.fv-btn--line{min-height:60px;}}
 @media (prefers-reduced-motion:reduce){.fv *,.fv *::before{animation:none !important;transition:none !important;}}
-/* 「つないで、判断」と、3つ決めてみる見本：ファーストビューのパネルと同じ見た目（黒・半透明・黄色の線） */
-.hero--glass{position:relative;isolation:isolate;overflow:hidden;background:#000;color:#fff;}
-.hero--glass::before{content:"";position:absolute;z-index:-1;inset:0 0 0 38%;background:linear-gradient(90deg,#000,rgba(0,0,0,.25) 45%,rgba(0,0,0,.35)),linear-gradient(0deg,#000,transparent 26%,transparent 74%,#000),url(/assets/hero/bokeh.webp) center/cover;}
-.hero--glass .hero-2{min-height:0;padding-top:clamp(56px,7vw,112px);padding-bottom:clamp(56px,7vw,112px);}
-.hero--glass .hero-title{font-size:clamp(40px,5.4vw,80px);}
-.hero--glass .hero-btn{font-weight:900;}
-.hero--glass .hero-a,.hero--glass .hero-b{position:relative;z-index:1;}
-.hero--glass .hero-btn--secondary{border-width:2px;}
-.hero--glass .hd{--y:#FFE100;color:#fff;border:1px solid rgba(255,255,255,.34);border-radius:24px;background:linear-gradient(140deg,rgba(62,62,66,.74),rgba(18,18,20,.72));box-shadow:0 26px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);}
-.hero--glass .hd-m{background:none;border-bottom:1px solid rgba(255,255,255,.18);}
-.hero--glass .hd-s{stroke:rgba(255,255,255,.26);stroke-width:13;}
-.hero--glass .hd[data-step="0"] .s0,.hero--glass .hd[data-step="1"] .s1,.hero--glass .hd[data-step="2"] .s2{stroke:var(--y);animation:hgOn 1.6s ease-in-out infinite;}
-@keyframes hgOn{50%{stroke:#FFF3A0;}}
-.hero--glass .hd[data-step="1"] .s0,.hero--glass .hd[data-step="2"] .s0,.hero--glass .hd[data-step="2"] .s1,.hero--glass .hd[data-step="3"] .hd-s{stroke:#fff;}
-.hero--glass .hd[data-step="3"] .hd-c{color:#fff;}
-.hero--glass .hd-l span{color:#BDBDBD;}
-.hero--glass .hd[data-step="0"] .l0,.hero--glass .hd[data-step="1"] .l1,.hero--glass .hd[data-step="2"] .l2{color:var(--y);}
-.hero--glass .hd[data-step="1"] .l0,.hero--glass .hd[data-step="2"] .l0,.hero--glass .hd[data-step="2"] .l1,.hero--glass .hd[data-step="3"] .hd-l span{color:#fff;}
-.hero--glass .hd .hd-r,.hero--glass .hd-o li{color:#fff;background:rgba(255,255,255,.1);}
-.hero--glass .hd-r::before,.hero--glass .hd-o li::before{border-color:var(--y);}
-.hero--glass .hd-j span{border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.08);font-weight:700;}
-.hero--glass .hd-j i{height:2px;border:0;background:repeating-linear-gradient(90deg,var(--y) 0 10px,transparent 10px 18px);}
-.hero--glass .hd-f b{color:var(--y);font-size:1.2em;}
-.hero--glass .hd-a button{border:2px solid #fff;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;}
-.hero--glass .hd-a button:hover{background:#fff;color:#111;}
-.hero--glass .hd-a button:first-child{border-color:var(--y);background:var(--y);color:#111;}
-.hero--glass .hd-a button:first-child:hover{background:#FFEB4D;}
-.hero--glass .hd[data-step="0"] .p0 .hd-a button:first-child{animation-name:hgPulse;}
-@keyframes hgPulse{50%{box-shadow:0 0 0 7px rgba(255,225,0,.2);}}
-.hero--glass .hd-re{color:#D8D8D8;}
-@media (min-width:1001px){.hero--glass .hd{transform:perspective(1500px) rotateY(-6deg) rotateX(1deg);}}
-@media (max-width:900px){.hero--glass::before{inset:0;background:linear-gradient(0deg,#000 8%,rgba(0,0,0,.45) 40%,rgba(0,0,0,.45) 62%,#000 90%),url(/assets/hero/bokeh.webp) center/cover;}.hero--glass .hero-title{font-size:clamp(36px,12.2vw,72px);}}
+/* 「つないで、判断」と、3つ決めてみる見本：店内に置いたタブレットに、今日の判断を映す */
+.dm{position:relative;isolation:isolate;overflow:hidden;background:#000;color:#fff;}
+.dm::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#000 4%,rgba(0,0,0,.78) 28%,rgba(0,0,0,.06) 58%),linear-gradient(0deg,rgba(0,0,0,.5),transparent 22%),url(/assets/hero/bokeh.webp) right bottom/cover;}
+.dm-in{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.38fr);grid-template-areas:"a d" "b d";column-gap:clamp(28px,3.6vw,70px);row-gap:22px;align-content:center;max-width:1840px;margin:0 auto;padding:clamp(64px,7vw,124px) max(24px,3.4vw);}
+.dm p,.dm ul{margin:0;}
+.dm .hero-band p{margin:0 auto;}
+.dm-a{grid-area:a;align-self:end;}.dm-b{grid-area:b;}
+.dm-a .fv-eyebrow{animation:none;}
+.dm .fv-h{font-size:clamp(38px,4.45vw,86px);margin-top:clamp(12px,1.3vw,24px);}
+.dm .fv-h em{font-size:1.1em;margin:0 0 0 .02em;}.dm .fv-h small{font-size:.94em;}
+.dm .fv-h > span,.dm .fv-h{animation:none;}
+.dm-try{margin-top:clamp(12px,1.2vw,22px) !important;font-size:clamp(18px,1.7vw,30px);font-weight:900;line-height:1.5;}
+.dm-b .hero-lead{max-width:none;}
+.dm .hero-ctas{margin-top:22px;}
+.dm .hero-btn{font-weight:900;}.dm .hero-btn--secondary{border-width:2px;}
+.dm .hero-note{margin-top:14px;}
+/* タブレット */
+.tb-w{grid-area:d;position:relative;align-self:center;perspective:1700px;padding-right:15.5%;}
+.tb-w::after{content:"";position:absolute;z-index:-1;left:2%;right:14%;bottom:-34px;height:64px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);}
+.tb{--y:#FFE100;position:relative;display:grid;grid-template-columns:clamp(46px,3.9vw,72px) minmax(0,1fr);border-radius:clamp(20px,1.9vw,34px);background:#0E0E10;border:clamp(8px,.75vw,14px) solid #060607;box-shadow:0 0 0 1.5px #5A5552,0 50px 90px rgba(0,0,0,.65),0 0 90px rgba(255,190,90,.1);overflow:hidden;transform:rotateY(-9deg) rotateX(3deg);transform-origin:60% 50%;font-size:clamp(13px,.98vw,18px);line-height:1.6;}
+.tb svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.tb-n{background:#17171A;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.2vw,24px);padding:clamp(14px,1.3vw,24px) 0;color:#A8A8AC;}
+.tb-n svg{width:clamp(19px,1.5vw,28px);height:clamp(19px,1.5vw,28px);}
+.tb-n b{display:grid;place-items:center;width:clamp(34px,2.7vw,50px);height:clamp(34px,2.7vw,50px);border-radius:clamp(9px,.75vw,14px);background:var(--y);color:#111;}
+.tb-m{padding:clamp(12px,1.15vw,22px);display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(10px,.9vw,16px);min-width:0;}
+.tb-h{grid-column:1/-1;display:flex;align-items:center;gap:.8em;flex-wrap:wrap;}
+.tb-h strong{font-size:1.35em;font-weight:900;letter-spacing:-.01em;}
+.tb-h > i{width:9px;height:9px;border-radius:50%;background:var(--y);animation:tbLive 1.8s ease-in-out infinite;}
+@keyframes tbLive{50%{opacity:.35;}}
+.tb-left{margin-left:auto;font-weight:700;color:#D8D8D8;white-space:nowrap;}
+.tb-left b{display:none;font-family:'Inter','Noto Sans JP',sans-serif;font-size:1.75em;line-height:1;font-weight:700;color:var(--y);margin:0 .12em 0 .3em;font-variant-numeric:tabular-nums;}
+.tb[data-step="0"] .n0,.tb[data-step="1"] .n1,.tb[data-step="2"] .n2,.tb[data-step="3"] .n3{display:inline-block;}
+.tb-c{border:1px solid rgba(255,255,255,.15);border-radius:clamp(10px,.9vw,16px);background:linear-gradient(150deg,#232327,#18181B);padding:clamp(12px,1.05vw,20px);min-width:0;}
+.tb-t{font-size:.92em;font-weight:700;color:#BDBDC2;}
+/* 今、決めること */
+.tb-now{display:grid;}
+.tb-p{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;min-width:0;}
+.tb[data-step="0"] .p0,.tb[data-step="1"] .p1,.tb[data-step="2"] .p2,.tb[data-step="3"] .p3{visibility:visible;animation:tbIn .4s cubic-bezier(.2,.9,.2,1);}
+@keyframes tbIn{from{opacity:0;transform:translateY(10px);}}
+.tb-j{display:flex;align-items:center;margin-top:.7em !important;}
+.tb-j span{border:1px solid rgba(255,255,255,.4);border-radius:9px;background:rgba(255,255,255,.07);padding:.28em .8em;font-weight:700;white-space:nowrap;}
+.tb-j i{flex:0 1 52px;height:2px;background:repeating-linear-gradient(90deg,var(--y) 0 9px,transparent 9px 16px);animation:tbRun .8s linear infinite;}
+@keyframes tbRun{to{background-position-x:16px;}}
+.tb .tb-f{list-style:none;padding:0;margin:.8em 0 0;font-size:1.04em;line-height:1.75;font-weight:500;color:#EDEDED;}
+.tb-f b{font-weight:900;font-size:1.22em;color:var(--y);}
+.tb .tb-q{margin:.45em 0 0;font-size:clamp(21px,1.72vw,32px);font-weight:900;line-height:1.4;letter-spacing:-.02em;outline:none;}
+.tb-a{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:auto;padding-top:clamp(14px,1.2vw,22px);}
+.tb-a button{font:inherit;font-size:1.08em;font-weight:900;min-height:clamp(50px,3.7vw,68px);padding:4px 8px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;}
+.tb-a button:hover{background:#fff;color:#111;}
+.tb-a button:first-child{border-color:var(--y);background:var(--y);color:#111;}
+.tb-a button:first-child:hover{background:#FFEB4D;}
+.tb[data-step="0"] .p0 .tb-a button:first-child{animation:tbPulse 1.8s ease-in-out infinite;}
+@keyframes tbPulse{50%{box-shadow:0 0 0 7px rgba(255,225,0,.22);}}
+.tb .tb-e{font-size:clamp(22px,1.8vw,34px);font-weight:900;line-height:1.4;outline:none;}
+.tb .tb-o{list-style:none;padding:0;margin:.8em 0 1em;display:grid;gap:.6em;font-weight:700;}
+.tb-o li{position:relative;padding:.55em .8em .55em 2.3em;background:rgba(255,255,255,.08);border-radius:10px;}
+.tb-o li::before,.tb-s .ok::before{content:"";position:absolute;left:.85em;top:1.02em;width:.72em;height:.38em;border-left:3px solid var(--y);border-bottom:3px solid var(--y);transform:rotate(-45deg);}
+.tb-go{margin-top:auto;background:var(--y);color:#111;}.tb-go:hover{background:#FFEB4D;}
+.tb-re{align-self:center;font:inherit;font-weight:700;color:#D8D8D8;background:none;border:0;min-height:44px;padding:8px 12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+/* 決めることの一覧：棒が進むと「済」になる */
+.tb-s{display:grid;align-content:start;gap:clamp(8px,.75vw,14px);}
+.tb-s ul{list-style:none;padding:0;display:grid;gap:clamp(8px,.75vw,14px);}
+.tb-s li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 .75em;align-items:center;}
+.tb-s li > svg{grid-row:1/3;width:clamp(34px,2.7vw,50px);height:clamp(34px,2.7vw,50px);padding:.42em;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;color:#C8C8CC;box-sizing:border-box;transition:.35s;}
+.tb-s li b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-s li em{font-style:normal;font-size:.88em;font-weight:700;color:#A8A8AC;}
+.tb-s li em::before{content:"これから";}
+.tb-s li > i,.tb-k li > i{grid-column:2/-1;height:5px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:.35em;}
+.tb-s li > i::before{content:"";display:block;height:100%;width:0;border-radius:9px;background:var(--y);transition:width .6s cubic-bezier(.2,.9,.2,1);}
+.tb[data-step="0"] .q0 > svg,.tb[data-step="1"] .q1 > svg,.tb[data-step="2"] .q2 > svg{border-color:var(--y);color:var(--y);background:rgba(255,225,0,.1);}
+.tb[data-step="0"] .q0 em,.tb[data-step="1"] .q1 em,.tb[data-step="2"] .q2 em{color:var(--y);}
+.tb[data-step="0"] .q0 em::before,.tb[data-step="1"] .q1 em::before,.tb[data-step="2"] .q2 em::before{content:"今、決める";}
+.tb[data-step="0"] .q0 > i::before,.tb[data-step="1"] .q1 > i::before,.tb[data-step="2"] .q2 > i::before{width:52%;}
+.tb:not([data-step="0"]) .q0 em::before,.tb[data-step="2"] .q1 em::before,.tb[data-step="3"] .q1 em::before,.tb[data-step="3"] .q2 em::before{content:"決めた";}
+.tb:not([data-step="0"]) .q0 em,.tb[data-step="2"] .q1 em,.tb[data-step="3"] .q1 em,.tb[data-step="3"] .q2 em{color:#fff;}
+.tb:not([data-step="0"]) .q0 > i::before,.tb[data-step="2"] .q1 > i::before,.tb[data-step="3"] .q1 > i::before,.tb[data-step="3"] .q2 > i::before{width:100%;background:#fff;}
+.tb-s .ok{position:relative;display:none;font-size:.95em;font-weight:700;line-height:1.55;background:rgba(255,255,255,.08);border-radius:10px;padding:.55em .8em .55em 2.3em;}
+.tb[data-step="1"] .ok0,.tb[data-step="2"] .ok1{display:block;animation:tbIn .4s;}
+/* お店の数字 */
+.tb-k{grid-column:1/-1;}
+.tb-k ul{list-style:none;padding:0;margin-top:.45em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,22px);}
+.tb-k li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-weight:700;color:#D8D8D8;white-space:nowrap;}
+.tb-k li b{font-family:'Inter','Noto Sans JP',sans-serif;font-size:1.25em;color:#fff;font-variant-numeric:tabular-nums;}
+.tb-k li > i{flex:0 0 100%;}.tb-k li > i::before{content:"";display:block;height:100%;width:var(--v);border-radius:9px;background:var(--c,#fff);}
+/* まわりに浮かぶパネル */
+.fl{position:absolute;right:-1.2%;width:clamp(150px,11.6vw,220px);padding:clamp(10px,.95vw,18px);border:1px solid rgba(255,255,255,.28);border-radius:clamp(10px,.8vw,16px);background:linear-gradient(140deg,rgba(64,58,54,.66),rgba(20,18,17,.66));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 44px rgba(0,0,0,.45);transform:rotateY(-15deg);font-size:clamp(12px,.86vw,16px);line-height:1.6;}
+.fl-1{top:12%;}.fl-2{top:47%;}
+.fl p{font-weight:700;color:#D8D8D8;}
+.fl ul{list-style:none;padding:0;margin-top:.4em;display:grid;gap:.35em;}
+.fl li{display:flex;justify-content:space-between;gap:.6em;font-weight:700;white-space:nowrap;}
+.fl li span::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c,#FFE100);margin-right:.55em;}
+.fl li b{font-weight:700;color:#FFE100;}
+@media (max-width:1240px) and (min-width:901px){.tb-s li b span{display:none;}.fl{display:none;}.tb-w{padding-right:0;}.tb-k ul{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:900px){
+  .dm::before{background:linear-gradient(0deg,#000 3%,rgba(0,0,0,.35) 22%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.55)),url(/assets/hero/bokeh.webp) 62% top/auto 100%;}
+  .dm-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "d" "b";padding:52px 16px 44px;row-gap:24px;}
+  section.dm{padding:0 !important;}
+  .dm-a,.dm-b{padding:0 4px;}
+  .dm-a .fv-eyebrow{margin:0 !important;}
+  .dm .fv-h{margin:10px 0 0;font-size:min(11.7vw,76px);}
+  .dm-try{font-size:clamp(18px,5vw,28px);}
+  .tb-w{padding:0;perspective:none;}
+  .tb{transform:none;grid-template-columns:minmax(0,1fr);border-width:8px;border-radius:28px;font-size:14.5px;}
+  .tb-n,.fl{display:none;}
+  .tb-m{grid-template-columns:minmax(0,1fr);padding:14px 12px 14px;gap:10px;}
+  .tb-c{padding:14px;border-radius:14px;}
+  .tb-now{order:3;}.tb-s{order:2;}.tb-k{order:4;}
+  .tb-p{display:none;}
+  .tb[data-step="0"] .p0,.tb[data-step="1"] .p1,.tb[data-step="2"] .p2,.tb[data-step="3"] .p3{display:flex;}
+  .tb-s .tb-t{display:none;}
+  .tb-s ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .tb-s li{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:3px;}
+  .tb-s li > svg{grid-row:auto;width:38px;height:38px;padding:7px;}
+  .tb-s li b{font-size:14px;}.tb-s li b span{display:none;}
+  .tb-s li em{font-size:12.5px;}
+  .tb-s li > i{grid-column:1;width:100%;margin-top:2px;}
+  .tb-q.tb-q{font-size:min(6.1vw,30px);}
+  .tb .tb-f{font-size:15.5px;}
+  .tb-a button{font-size:16.5px;min-height:56px;}
+  .tb-k ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;}
+  .dm-b .hero-lead,.dm-b .hero-note{text-align:left;}
+}
+@media (prefers-reduced-motion:reduce){.dm *,.dm *::before{animation:none !important;transition:none !important;}}
 /* つないで話すほど：ばらばらのツール → 判断の材料 → 判断 */
 .tz-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:40px 64px;align-items:center;}
 .tz{border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:26px 26px 28px;background:linear-gradient(140deg,rgba(66,66,70,.7),rgba(24,24,26,.7));box-shadow:0 26px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);}
@@ -570,49 +604,62 @@ body{margin:0;}
   </section>
 
   <!-- ===== SECTION 1-2 : つないで、判断（その場で3つ決めてみる） ===== -->
-  <section id="demo" data-screen-label="Demo" class="hero hero--glass">
-    <div class="hero-2">
-      <div class="hero-a">
-        <p class="hero-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
-        <h2 class="hero-title">つないで、<span class="hero-mark">判断</span></h2>
-        <p class="hero-try">ためしに、<u>3つ決めて</u><span class="nb">みてください。</span></p>
+  <section id="demo" data-screen-label="Demo" class="hero dm">
+    <div class="dm-in">
+      <div class="dm-a">
+        <p class="fv-eyebrow">AIkata ／ 飲食店の、判断の相方</p>
+        <h2 class="fv-h"><span><small>つないで、</small><em>判断</em><small>。</small></span></h2>
+        <p class="dm-try">ためしに、3つ決めて<span class="nb">みてください。</span></p>
       </div>
-      <div class="hd" id="hero-demo" data-step="0" role="group" aria-label="AIkataの見本：今日決めること">
-        <div class="hd-m">
-          <svg class="hd-g" viewBox="0 0 260 132" aria-hidden="true"><path class="hd-s s0" d="M42.2 109.9A88 88 0 0 1 73.4 48.6"/><path class="hd-s s1" d="M95.6 35.0A88 88 0 0 1 164.4 35.0"/><path class="hd-s s2" d="M186.6 48.6A88 88 0 0 1 217.8 109.9"/><g class="hd-n"><path d="M29 116l-17-9v18z"/></g></svg>
-          <p class="hd-c"><span class="hd-k">決めること</span><b class="n0">3</b><b class="n1">2</b><b class="n2">1</b><b class="n3">0</b><small>件</small></p>
-          <p class="hd-l" aria-hidden="true"><span class="l0">お金</span><span class="l1">シフト</span><span class="l2">スタッフ</span></p>
+      <div class="tb-w">
+        <div class="tb" id="hero-demo" data-step="0" role="group" aria-label="AIkataの見本：今日の判断">
+          <div class="tb-n" aria-hidden="true"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-4.600A8 8 0 1 1 21 12z"/></svg></div>
+          <div class="tb-m">
+            <div class="tb-h"><strong>今日の判断</strong><i aria-hidden="true"></i><span class="tb-left">残り<b class="n0">3</b><b class="n1">2</b><b class="n2">1</b><b class="n3">0</b>件</span></div>
+            <div class="tb-c tb-now" aria-live="polite">
+            <div class="tb-p p0">
+              <p class="tb-t">今、決めること</p>
+              <p class="tb-j"><span>仕入れ</span><i></i><span>メニュー</span></p>
+              <ul class="tb-f"><li><span class="nb">から揚げ定食の原価が、</span><span class="nb">30%から<b>35%</b>に。</span></li><li><span class="nb">50円上げると、お客様が<b>7%</b>減っても、</span><span class="nb">利益は減りません。</span></li></ul>
+              <p class="tb-q" tabindex="-1"><span class="nb">50円、</span><span class="nb">値上げしますか？</span></p>
+              <div class="tb-a"><button type="button" data-hd="0" data-r="お知らせの文を、用意します。">値上げする</button><button type="button" data-hd="0" data-r="待つあいだ、月に約4万円ずつ減ります。">今月は待つ</button></div>
+            </div>
+            <div class="tb-p p1">
+              <p class="tb-t">今、決めること</p>
+              <p class="tb-j"><span>シフト</span><i></i><span>スタッフ</span></p>
+              <ul class="tb-f"><li>今日のホールが、<b>1人</b>お休みです。</li><li>出られそうな人が、<b>3人</b>います。</li></ul>
+              <p class="tb-q" tabindex="-1"><span class="nb">3人に、</span><span class="nb">まとめて聞きますか？</span></p>
+              <div class="tb-a"><button type="button" data-hd="1" data-r="3人に聞きました。返事が来たら、シフトに入れます。">聞く</button><button type="button" data-hd="1" data-r="あなたが入りました。今週、6日目です。">自分が入る</button></div>
+            </div>
+            <div class="tb-p p2">
+              <p class="tb-t">今、決めること</p>
+              <p class="tb-j"><span>面談</span><i></i><span>シフト</span></p>
+              <ul class="tb-f"><li><span class="nb">「辞めたい」と言われた面談で、</span><span class="nb"><b>週4日</b>と約束しました。</span></li><li>来月のシフト案は、<b>週5日</b>です。</li></ul>
+              <p class="tb-q" tabindex="-1"><span class="nb">約束どおり、</span><span class="nb">週4日に直しますか？</span></p>
+              <div class="tb-a"><button type="button" data-hd="2" data-r="シフト案を、週4日に直しました。">直す</button><button type="button" data-hd="2" data-r="話すことを、1枚にまとめます。">もう一度話す</button></div>
+            </div>
+            <div class="tb-p p3">
+              <p class="tb-e" tabindex="-1">今日の判断は、おわり。</p>
+              <ul class="tb-o"><li><span data-hd-r="0"></span></li><li><span data-hd-r="1"></span></li><li><span data-hd-r="2"></span></li></ul>
+              <a class="hero-btn tb-go" href="https://app.foodx.co.jp/signup?from=top_hero">自分のお店で、はじめる</a>
+              <button type="button" class="tb-re" data-hd="re">もう一度ためす</button>
+            </div>
+            </div>
+            <div class="tb-c tb-s">
+              <p class="tb-t">決めることの一覧</p>
+              <ul><li class="q0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/></svg><b>お金<span>：値上げ</span></b><em></em><i></i></li><li class="q1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>シフト<span>：欠員</span></b><em></em><i></i></li><li class="q2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.300a4.500 4.500 0 0 1 3.500 4.200V20"/></svg><b>スタッフ<span>：約束</span></b><em></em><i></i></li></ul>
+              <p class="ok ok0"><span data-hd-r="0"></span></p><p class="ok ok1"><span data-hd-r="1"></span></p>
+            </div>
+            <div class="tb-c tb-k" aria-hidden="true">
+              <p class="tb-t">今月の、お店の数字</p>
+              <ul><li style="--v:74%;--c:#FFE100">売上<b>744万円</b><i></i></li><li style="--v:52%">原価率<b>26%</b><i></i></li><li style="--v:56%">人件費率<b>28%</b><i></i></li><li style="--v:18%">家賃率<b>9%</b><i></i></li></ul>
+            </div>
+          </div>
         </div>
-        <div class="hd-w" aria-live="polite">
-          <div class="hd-p p0">
-            <p class="hd-j"><span>仕入れ</span><i></i><span>メニュー</span></p>
-            <ul class="hd-f"><li><span class="nb">から揚げ定食の原価が、</span><span class="nb">30%から<b>35%</b>に。</span></li><li><span class="nb">50円上げると、お客様が<b>7%</b>減っても、</span><span class="nb">利益は減りません。</span></li></ul>
-            <p class="hd-q" tabindex="-1">50円、値上げしますか？</p>
-            <div class="hd-a"><button type="button" data-hd="0" data-r="お知らせの文を、用意します。">値上げする</button><button type="button" data-hd="0" data-r="待つあいだ、月に約4万円ずつ減ります。">今月は待つ</button></div>
-          </div>
-          <div class="hd-p p1">
-            <p class="hd-r"><span data-hd-r="0"></span></p>
-            <p class="hd-j"><span>シフト</span><i></i><span>スタッフ</span></p>
-            <ul class="hd-f"><li>今日のホールが、<b>1人</b>お休みです。</li><li>出られそうな人が、<b>3人</b>います。</li></ul>
-            <p class="hd-q" tabindex="-1"><span class="nb">3人に、</span><span class="nb">まとめて聞きますか？</span></p>
-            <div class="hd-a"><button type="button" data-hd="1" data-r="3人に聞きました。返事が来たら、シフトに入れます。">聞く</button><button type="button" data-hd="1" data-r="あなたが入りました。今週、6日目です。">自分が入る</button></div>
-          </div>
-          <div class="hd-p p2">
-            <p class="hd-r"><span data-hd-r="1"></span></p>
-            <p class="hd-j"><span>面談</span><i></i><span>シフト</span></p>
-            <ul class="hd-f"><li><span class="nb">「辞めたい」と言われた面談で、</span><span class="nb"><b>週4日</b>と約束しました。</span></li><li>来月のシフト案は、<b>週5日</b>です。</li></ul>
-            <p class="hd-q" tabindex="-1"><span class="nb">約束どおり、</span><span class="nb">週4日に直しますか？</span></p>
-            <div class="hd-a"><button type="button" data-hd="2" data-r="シフト案を、週4日に直しました。">直す</button><button type="button" data-hd="2" data-r="話すことを、1枚にまとめます。">もう一度話す</button></div>
-          </div>
-          <div class="hd-p p3">
-            <p class="hd-e" tabindex="-1">今日の判断は、おわり。</p>
-            <ul class="hd-o"><li><span data-hd-r="0"></span></li><li><span data-hd-r="1"></span></li><li><span data-hd-r="2"></span></li></ul>
-            <a class="hero-btn hd-go" href="https://app.foodx.co.jp/signup?from=top_hero">自分のお店で、はじめる</a>
-            <button type="button" class="hd-re" data-hd="re">もう一度ためす</button>
-          </div>
-        </div>
+        <div class="fl fl-1" aria-hidden="true"><p>つながった記録</p><ul><li><span>仕入れ</span><b>今朝</b></li><li><span>シフト</span><b>今日</b></li><li><span>面談</span><b>昨日</b></li></ul></div>
+        <div class="fl fl-2" aria-hidden="true"><p>決めた記録</p><ul><li style="--c:#fff"><span>ランチの値上げ</span></li><li style="--c:#fff"><span>仕入れ先の変更</span></li><li style="--c:#fff"><span>定休日を1日増</span></li></ul></div>
       </div>
-      <div class="hero-b">
+      <div class="dm-b">
         <p class="hero-lead"><span class="nb">閉店後に、数字やシフトと</span><span class="nb">にらめっこしていませんか。</span><span class="nb">お店の記録をつないで、</span><span class="nb">今日決めることだけを出します。</span><span class="nb">決めるのは、あなたです。</span></p>
         <div class="hero-ctas">
           <a class="hero-btn hero-btn--primary" href="https://app.foodx.co.jp/signup?from=top_hero">無料ではじめる</a>
