@@ -6,6 +6,7 @@ body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#1A1A1A;background:#FA
 .tp-crumb{font-size:13px;color:#888;margin:28px 0 0;}
 .tp-crumb a{color:#888;text-decoration:none;}
 .tp-crumb a:hover{color:#1A1A1A;}
+.tp-here{display:inline-block;}
 .tp-hero{padding:28px 0 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;}
 .tp-cat{display:inline-block;font-size:13px;font-weight:700;color:#BA7517;margin:0 0 10px;}
 .tp-hero h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-0.02em;margin:0 0 16px;}
